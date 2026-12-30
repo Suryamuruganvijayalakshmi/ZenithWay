@@ -37,10 +37,11 @@ export const SITE_CONFIG = {
 
     formEndpoint: import.meta.env?.VITE_CONTACT_ENDPOINT || '',
 
-    // Verified existing startup social accounts migrated from former site
+    // Verified existing startup profiles migrated from former site
     socialLinks: {
         instagram: 'https://www.instagram.com/sign_bridgee/',
         linkedin: 'https://www.linkedin.com/company/signbridgesurya',
+        github: 'https://github.com/Suryamuruganvijayalakshmi/ZenithWay',
     },
 
     showRebrandBanner: false,
@@ -76,6 +77,15 @@ export function getVerifiedStructuredData() {
         url: `${baseUrl}/`,
         logo: `${baseUrl}${SITE_CONFIG.logoPath}`,
         email: SITE_CONFIG.contact.email,
+        knowsAbout: [
+            'Software Engineering',
+            'Artificial Intelligence',
+            'Machine Learning',
+            'Cloud & Backend Infrastructure',
+            'IoT & Embedded Systems',
+            'NFC Digital Identity Cards',
+            'Agricultural Procurement Intelligence',
+        ],
         address: {
             '@type': 'PostalAddress',
             streetAddress: SITE_CONFIG.contact.streetAddress,
