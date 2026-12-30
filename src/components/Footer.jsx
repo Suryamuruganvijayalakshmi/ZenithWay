@@ -1,110 +1,107 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SITE_CONFIG } from '../data/siteConfig.js';
 
-export default function Footer({ onReplayIntro, onOpenContact }) {
-    const handleFooterNav = (id) => (e) => {
-        const el = document.getElementById(id);
-        if (el) {
-            e.preventDefault();
-            el.scrollIntoView({ behavior: 'smooth' });
-            window.history.pushState(null, '', `/#${id}`);
-        }
-    };
+export default function Footer() {
+    const year = new Date().getFullYear();
+    const hasVerifiedEmail = !SITE_CONFIG.contact.email.startsWith('[');
+    const hasVerifiedPhone = !SITE_CONFIG.contact.phone.startsWith('[');
+    const hasVerifiedAddress = !SITE_CONFIG.contact.address.startsWith('[');
+    const activeSocials = Object.entries(SITE_CONFIG.socialLinks).filter(
+        ([, url]) => typeof url === 'string' && url.startsWith('https://')
+    );
 
     return (
-        <footer className="site-footer" style={{ pointerEvents: 'auto' }}>
-            <div className="footer-inner">
-                {/* Top Row: CTA left + Link columns right */}
-                <div className="footer-top-row">
-                    {/* Left: Big CTA block */}
-                    <div className="footer-cta-block">
-                        <h2 className="footer-cta-heading">
-                            Ready to build<br />
-                            <span className="footer-cta-accent">something beyond?</span>
-                        </h2>
-                        <p className="footer-cta-sub">
-                            We transform ambitious ideas into intelligent, scalable digital products
-                            through software engineering and AI.
+        <footer className="zw-footer">
+            <div className="zw-container">
+                <div className="zw-footer__top">
+                    <div>
+                        <Link to="/" aria-label={`${SITE_CONFIG.name} — Home`} style={{ display: 'inline-block' }}>
+                            <img
+                                src={SITE_CONFIG.logoLightPath}
+                                alt={SITE_CONFIG.name}
+                                className="zw-footer__logo"
+                                width="160"
+                                height="40"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </Link>
+                        <p style={{ maxWidth: '34ch', color: '#C7D7E6', fontSize: '0.94rem', lineHeight: 1.6 }}>
+                            {SITE_CONFIG.tagline}. Structured, accessible digital presentation built for clarity and owner verification.
                         </p>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                if (onOpenContact) {
-                                    onOpenContact();
-                                } else {
-                                    window.location.href = "mailto:signbridge.aiauto@gmail.com";
-                                }
-                            }}
-                            className="footer-cta-btn"
-                        >
-                            <span>Start a Project</span>
-                            <ArrowUpRight size={18} aria-hidden="true" />
-                        </button>
                     </div>
 
-                    {/* Right: Link columns */}
-                    <div className="footer-link-columns">
-                        <div className="footer-link-col">
-                            <h3 className="footer-col-label">Products</h3>
-                            <Link to="/products/nfc-smart-card" className="footer-link">NFC Smart Card</Link>
-                            <Link to="/products/farmcargo" className="footer-link">FarmCargo</Link>
-                        </div>
-                        <div className="footer-link-col">
-                            <h3 className="footer-col-label">Expertise</h3>
-                            <Link to="/#capabilities" onClick={handleFooterNav('capabilities')} className="footer-link">Software Engineering</Link>
-                            <Link to="/#capabilities" onClick={handleFooterNav('capabilities')} className="footer-link">Artificial Intelligence</Link>
-                            <Link to="/#capabilities" onClick={handleFooterNav('capabilities')} className="footer-link">Cloud &amp; IoT Systems</Link>
-                            <Link to="/#process" onClick={handleFooterNav('process')} className="footer-link">Rapid Prototyping &amp; MVPs</Link>
-                        </div>
-                        <div className="footer-link-col">
-                            <h3 className="footer-col-label">Socials</h3>
-                            <a
-                                href="https://www.instagram.com/sign_bridgee/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="footer-link footer-link--magenta"
-                            >
-                                Instagram
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/company/signbridgesurya"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="footer-link footer-link--cyan"
-                            >
-                                LinkedIn
-                            </a>
-                        </div>
+                    <div>
+                        <h2 className="zw-footer__heading">Navigation</h2>
+                        <ul className="zw-footer__links">
+                            <li><Link to="/">Home</Link></li>
+                            <li><Link to="/solutions">Solutions</Link></li>
+                            <li><Link to="/approach">Our Approach</Link></li>
+                            <li><Link to="/about">About Us</Link></li>
+                            <li><Link to="/contact">Contact</Link></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 className="zw-footer__heading">Policies</h2>
+                        <ul className="zw-footer__links">
+                            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+                            <li><Link to="/terms-of-use">Terms of Use</Link></li>
+                            <li><Link to="/accessibility">Accessibility Statement</Link></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 className="zw-footer__heading">Contact Details</h2>
+                        <ul className="zw-footer__links">
+                            <li>
+                                {hasVerifiedEmail ? (
+                                    <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
+                                ) : (
+                                    <span style={{ color: '#F0D089', fontSize: '0.88rem' }}>
+                                        Email: {SITE_CONFIG.contact.email}
+                                    </span>
+                                )}
+                            </li>
+                            <li>
+                                {hasVerifiedPhone ? (
+                                    <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}>{SITE_CONFIG.contact.phone}</a>
+                                ) : (
+                                    <span style={{ color: '#F0D089', fontSize: '0.88rem' }}>
+                                        Phone: {SITE_CONFIG.contact.phone}
+                                    </span>
+                                )}
+                            </li>
+                            <li>
+                                {hasVerifiedAddress ? (
+                                    <span style={{ color: '#C7D7E6', fontSize: '0.88rem' }}>{SITE_CONFIG.contact.address}</span>
+                                ) : (
+                                    <span style={{ color: '#F0D089', fontSize: '0.88rem' }}>
+                                        Location: {SITE_CONFIG.contact.address}
+                                    </span>
+                                )}
+                            </li>
+                            {activeSocials.length > 0 ? (
+                                activeSocials.map(([network, url]) => (
+                                    <li key={network}>
+                                        <a href={url} target="_blank" rel="noopener noreferrer" style={{ textTransform: 'capitalize' }}>
+                                            {network}
+                                        </a>
+                                    </li>
+                                ))
+                            ) : (
+                                <li style={{ color: '#B9CDDF', fontSize: '0.86rem' }}>
+                                    Social profiles: [Add verified URLs]
+                                </li>
+                            )}
+                        </ul>
                     </div>
                 </div>
 
-                {/* Bottom: Brand wordmark + copyright */}
-                <div className="footer-brand-row">
-                    <div className="footer-divider" />
-                    <p className="footer-wordmark" aria-hidden="true">SIGNBRIDGE</p>
-                    <div className="footer-meta-bar">
-                        <span>© 2026 SIGNBRIDGE. ALL RIGHTS RESERVED.</span>
-                        {onReplayIntro && (
-                            <button
-                                type="button"
-                                onClick={onReplayIntro}
-                                className="footer-replay-link"
-                                style={{
-                                    background: 'none',
-                                    border: 'none',
-                                    color: '#a5b4fc',
-                                    cursor: 'pointer',
-                                    fontFamily: 'inherit',
-                                    fontSize: '0.85rem'
-                                }}
-                                title="Replay starting loader animation"
-                            >
-                                ↺ Replay Starting Loader
-                            </button>
-                        )}
-                        <span>BEYOND DIGITAL // INNOVATION STUDIO</span>
-                    </div>
+                <div className="zw-footer__bottom">
+                    <span>© {year} {SITE_CONFIG.name}. All rights reserved.</span>
+                    <span className="zw-footer__tagline">{SITE_CONFIG.tagline}</span>
                 </div>
             </div>
         </footer>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="290" viewBox="76 86 1160 290" role="img" aria-labelledby="zw-logo-light-title zw-logo-light-desc">
+  <title id="zw-logo-light-title">ZenithWay Solutions</title>
+  <desc id="zw-logo-light-desc">A reversed horizontal ZenithWay Solutions logo for dark navy backgrounds.</desc>
+  <defs>
+    <linearGradient id="zw-globe-l" x1="25" y1="240" x2="125" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17A99E"/>
+      <stop offset="1" stop-color="#42C4B2"/>
+    </linearGradient>
+    <linearGradient id="zw-tower-l" x1="120" y1="235" x2="240" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#7CB0FF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(86 96)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 18C63 37 27 88 27 143c0 42 17 78 46 101h46Z" fill="rgba(66,196,178,0.16)"/>
+    <g fill="none" stroke="url(#zw-globe-l)">
+      <path d="M119 18C63 37 27 88 27 143c0 42 17 78 46 101" stroke-width="8"/>
+      <path d="M119 44C82 62 59 99 59 143c0 37 13 69 37 92M119 72C99 88 89 114 89 143c0 35 9 66 30 92" stroke-width="5"/>
+      <path d="M37 101c23 12 50 18 82 18M27 143h92M40 185c22-11 49-17 79-17" stroke-width="5"/>
+    </g>
+    <path d="M119 235V66l63-37v206Z" fill="url(#zw-tower-l)"/>
+    <path d="M182 229V91l56 31v107Z" fill="#F0B84B"/>
+    <path d="M139 75v142M160 62v155" stroke="#DCEBFF" stroke-width="5"/>
+    <path d="M200 111v106M220 123v94" stroke="#FFF4D9" stroke-width="5"/>
+    <path d="M18 235h248" stroke="#FFFFFF" stroke-width="8"/>
+  </g>
+  <text x="405" y="254" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, Arial, Helvetica, sans-serif" font-size="102" font-weight="600" letter-spacing="-4">ZenithWay</text>
+  <path d="M411 286h490" stroke="#42C4B2" stroke-width="3"/>
+  <text x="414" y="333" fill="#B8D4E4" font-family="Plus Jakarta Sans, Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="600" letter-spacing="9">SOLUTIONS</text>
+</svg>

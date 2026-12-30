@@ -1,35 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, ArrowUpRight, Menu, X, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { SITE_CONFIG } from '../data/siteConfig.js';
 
 const NAV_ITEMS = [
-    { label: 'Capabilities', hash: '#capabilities' },
-    { label: 'Products', hash: '#products' },
-    { label: 'R&D Lab', hash: '#research' },
-    { label: 'Process', hash: '#process' },
-    { label: 'Contact', hash: '#contact' },
+    { label: 'Solutions', to: '/solutions' },
+    { label: 'Approach', to: '/approach' },
+    { label: 'About', to: '/about' },
+    { label: 'Contact', to: '/contact' },
 ];
 
-export default function Navbar({ soundEnabled, onToggleSound, onOpenContact, onReplayIntro }) {
+export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const { pathname } = useLocation();
 
-    const handleNavClick = (hash) => (e) => {
-        const id = hash.replace('#', '');
-        const target = document.getElementById(id);
-        if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-            window.history.pushState(null, '', `/${hash}`);
-        }
-    };
+    useEffect(() => {
+        setMobileOpen(false);
+    }, [pathname]);
 
-    const handleLogoClick = (e) => {
-        if (window.location.pathname === '/' || window.location.pathname === '') {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            window.history.pushState(null, '', '/');
-        }
-    };
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 12);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     useEffect(() => {
         if (!mobileOpen) return;
@@ -41,135 +36,89 @@ export default function Navbar({ soundEnabled, onToggleSound, onOpenContact, onR
     }, [mobileOpen]);
 
     return (
-        <header className="lumina-header" role="banner">
-            {/* Left: SignBridge Logo */}
-            <Link to="/" onClick={handleLogoClick} className="logo-container" aria-label="SIGNBRIDGE home">
-                <img
-                    src="/signbridge-emblem.webp"
-                    alt="SignBridge Logo"
-                    className="logo-emblem-img"
-                    width="32"
-                    height="20"
-                    decoding="async"
-                />
-                <span className="logo-text">SignBridge<sup>®</sup></span>
-            </Link>
-
-            {/* Center: Desktop Links */}
-            <nav className="nav-links-center" aria-label="Primary Navigation">
-                {NAV_ITEMS.map((item) => (
-                    <Link
-                        key={item.label}
-                        to={`/${item.hash}`}
-                        onClick={handleNavClick(item.hash)}
-                        className="nav-link"
-                    >
-                        {item.label}
-                    </Link>
-                ))}
-            </nav>
-
-            {/* Right: Sound Toggle, Intro Loader & Contact CTA */}
-            <div className="header-actions">
-                <button
-                    type="button"
-                    onClick={onToggleSound}
-                    className={`sound-toggle-btn ${soundEnabled ? 'is-playing' : 'is-muted'}`}
-                    aria-label={soundEnabled ? 'Mute Ambient Soundtrack (M)' : 'Unmute Ambient Soundtrack (M)'}
-                    title={soundEnabled ? 'Mute Soundtrack (M)' : 'Unmute Soundtrack (M)'}
+        <header className={`zw-header ${scrolled ? 'is-scrolled' : ''}`}>
+            <div className="zw-container zw-header__inner">
+                <Link
+                    to="/"
+                    className="zw-brand-link"
+                    aria-label={`${SITE_CONFIG.name} — Home`}
                 >
-                    {soundEnabled ? (
-                        <Volume2 size={16} />
-                    ) : (
-                        <VolumeX size={16} />
-                    )}
-                </button>
+                    <img
+                        src={SITE_CONFIG.logoPath}
+                        alt={SITE_CONFIG.name}
+                        className="zw-brand-logo"
+                        width="144"
+                        height="36"
+                        decoding="async"
+                    />
+                </Link>
 
-                <button
-                    type="button"
-                    onClick={onReplayIntro}
-                    className="sound-toggle-btn replay-intro-nav-btn"
-                    aria-label="Replay Starting Loader"
-                    title="Replay Starting Loader"
-                >
-                    <Sparkles size={16} />
-                </button>
-
-                <button
-                    type="button"
-                    onClick={onOpenContact}
-                    className="btn-get-in-touch"
-                    aria-haspopup="dialog"
-                >
-                    <span>Start a project</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                </button>
-
-                {/* Mobile Menu Button */}
-                <button
-                    type="button"
-                    className="mobile-menu-btn"
-                    onClick={() => setMobileOpen(!mobileOpen)}
-                    aria-label={mobileOpen ? 'Close Menu' : 'Open Menu'}
-                    aria-expanded={mobileOpen}
-                >
-                    {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-            </div>
-
-            {/* Mobile Dropdown */}
-            {mobileOpen && (
-                <div className="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+                <nav className="zw-nav" aria-label="Primary navigation">
                     {NAV_ITEMS.map((item) => (
-                        <Link
-                            key={item.label}
-                            to={`/${item.hash}`}
-                            className="mobile-nav-link"
-                            onClick={(e) => {
-                                setMobileOpen(false);
-                                handleNavClick(item.hash)(e);
-                            }}
+                        <NavLink
+                            key={item.to}
+                            to={item.to}
+                            className={({ isActive }) =>
+                                `zw-nav-link ${isActive ? 'is-active' : ''}`
+                            }
                         >
                             {item.label}
-                        </Link>
+                        </NavLink>
                     ))}
+                </nav>
+
+                <div className="zw-header__actions">
+                    <Link to="/contact" className="zw-btn zw-btn--primary zw-btn--sm zw-btn--desktop">
+                        <span>Get in Touch</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+
                     <button
                         type="button"
-                        onClick={() => {
-                            setMobileOpen(false);
-                            onReplayIntro?.();
-                        }}
-                        className="mobile-nav-link"
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', width: '100%', color: '#18181b' }}
+                        className="zw-mobile-toggle"
+                        aria-expanded={mobileOpen}
+                        aria-controls="zw-mobile-navigation"
+                        aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        onClick={() => setMobileOpen((prev) => !prev)}
                     >
-                        <Sparkles size={16} />
-                        <span>Intro Loader</span>
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            onToggleSound?.();
-                        }}
-                        className="mobile-nav-link"
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', width: '100%', color: soundEnabled ? '#18181b' : '#71717a' }}
-                    >
-                        {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                        <span>{soundEnabled ? 'Ambient Sound: On' : 'Ambient Sound: Muted'}</span>
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setMobileOpen(false);
-                            onOpenContact();
-                        }}
-                        className="btn-get-in-touch"
-                        style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}
-                    >
-                        <span>Start a project</span>
-                        <ArrowUpRight size={16} />
+                        {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
                     </button>
                 </div>
-            )}
+            </div>
+
+            <nav
+                id="zw-mobile-navigation"
+                className={`zw-mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
+                aria-label="Mobile navigation"
+                hidden={!mobileOpen}
+            >
+                <div className="zw-mobile-nav-list">
+                    <NavLink
+                        to="/"
+                        end
+                        className={({ isActive }) =>
+                            `zw-mobile-nav-link ${isActive ? 'is-active' : ''}`
+                        }
+                    >
+                        Home
+                    </NavLink>
+                    {NAV_ITEMS.map((item) => (
+                        <NavLink
+                            key={item.to}
+                            to={item.to}
+                            className={({ isActive }) =>
+                                `zw-mobile-nav-link ${isActive ? 'is-active' : ''}`
+                            }
+                        >
+                            {item.label}
+                        </NavLink>
+                    ))}
+                </div>
+                <Link to="/contact" className="zw-btn zw-btn--primary" style={{ width: '100%' }}>
+                    <span>Get in Touch</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+            </nav>
         </header>
     );
 }

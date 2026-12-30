@@ -1,0 +1,13 @@
+# Single-hop 301 redirects from deprecated legacy routes to ZenithWay Solutions pages
+/products/nfc-smart-card     /solutions  301
+/products/nfc-business-card  /solutions  301
+/products/nfc-portfolio-card /solutions  301
+/products/farmcargo          /solutions  301
+/products                    /solutions  301
+/products/*                  /solutions  301
+/owner                       /           301
+/owner/*                     /           301
+/portal                      /           301
+/portal/*                    /           301
+/orders                      /           301
+/orders/*                    /           301
