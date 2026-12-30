@@ -1,23 +1,14 @@
-# Direct single-hop 301 redirects from legacy domain and old URLs to zenithway.online
-https://signbridge.click/products/*       https://zenithway.online/solutions  301
-https://www.signbridge.click/products/*   https://zenithway.online/solutions  301
-https://signbridge.click/owner/*          https://zenithway.online/           301
-https://signbridge.click/portal/*         https://zenithway.online/           301
-https://signbridge.click/orders/*         https://zenithway.online/           301
-https://signbridge.click/*                https://zenithway.online/:splat     301
-https://www.signbridge.click/*            https://zenithway.online/:splat     301
-https://orders.signbridge.click/*         https://zenithway.online/           301
-
-# Path-level fallback redirects (single-hop)
-/products/nfc-smart-card                  /solutions  301
-/products/nfc-business-card               /solutions  301
-/products/nfc-portfolio-card              /solutions  301
-/products/farmcargo                       /solutions  301
-/products                                 /solutions  301
-/products/*                               /solutions  301
-/owner                                    /           301
-/owner/*                                  /           301
-/portal                                   /           301
-/portal/*                                 /           301
-/orders                                   /           301
-/orders/*                                 /           301
+# Single-hop relative 301 redirects (Cloudflare Workers Static Assets compatible).
+# Host-level redirects (signbridge.click -> zenithway.online) are handled in src/worker.js.
+/products/nfc-smart-card     /solutions  301
+/products/nfc-business-card  /solutions  301
+/products/nfc-portfolio-card /solutions  301
+/products/farmcargo          /solutions  301
+/products                    /solutions  301
+/products/*                  /solutions  301
+/owner                       /           301
+/owner/*                     /           301
+/portal                      /           301
+/portal/*                    /           301
+/orders                      /           301
+/orders/*                    /           301
