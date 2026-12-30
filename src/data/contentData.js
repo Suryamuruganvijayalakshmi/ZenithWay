@@ -9,13 +9,13 @@ export const PAGE_META = {
         path: '/',
         title: 'ZenithWay Solutions — Software, AI, Cloud, IoT & Smart Products',
         description:
-            'ZenithWay Solutions (formerly SignBridge) builds NFC Smart Cards, FarmCargo agricultural procurement intelligence, AI systems, cloud software, IoT hardware, and rapid startup MVPs.',
+            'ZenithWay Solutions (formerly SignBridge) builds NFC Smart Cards, FarmCargo, ToolSaga, AI systems, cloud software, IoT hardware, and rapid startup MVPs.',
     },
     products: {
         path: '/products',
         title: 'Products | ZenithWay Solutions',
         description:
-            'Explore ZenithWay Solutions products: contactless NFC Smart Card (₹199 / ₹349 / ₹499 packs) and FarmCargo agricultural procurement intelligence.',
+            'Explore ZenithWay Solutions products: NFC Smart Card (₹199 / ₹349 / ₹499 packs), FarmCargo agricultural procurement intelligence, and ToolSaga browser-private Indian daily utilities.',
     },
     solutions: {
         path: '/solutions',

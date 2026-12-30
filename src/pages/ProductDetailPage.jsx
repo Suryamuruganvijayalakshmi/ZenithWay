@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, ShoppingBag, Mail, Info, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ShoppingBag, Mail, Info, Users } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
@@ -31,10 +31,10 @@ export default function ProductDetailPage() {
         const canonicalUrl = getCanonicalUrl(`/products/${product.slug}`);
         const ld = {
             '@context': 'https://schema.org',
-            '@type': product.hasCheckout ? 'Product' : 'SoftwareApplication',
-            name: `${SITE_CONFIG.name} ${product.name}`,
+            '@type': product.hasCheckout ? 'Product' : product.externalUrl ? 'WebApplication' : 'SoftwareApplication',
+            name: product.externalUrl ? product.name : `${SITE_CONFIG.name} ${product.name}`,
             description: product.shortDescription,
-            url: canonicalUrl,
+            url: product.externalUrl || canonicalUrl,
             image: `${SITE_CONFIG.siteUrl}${product.image}`,
             brand: {
                 '@type': 'Brand',
@@ -43,7 +43,6 @@ export default function ProductDetailPage() {
         };
 
         if (product.hasCheckout && product.packs.length > 0) {
-            // Verified pack prices only — omits availability & ratings since not verified
             ld.offers = product.packs.map((pack) => ({
                 '@type': 'Offer',
                 name: pack.label,
@@ -51,6 +50,10 @@ export default function ProductDetailPage() {
                 priceCurrency: 'INR',
                 url: canonicalUrl,
             }));
+        } else if (product.externalUrl) {
+            ld.applicationCategory = 'UtilitiesApplication';
+            ld.isAccessibleForFree = true;
+            ld.operatingSystem = 'Web';
         } else {
             ld.applicationCategory = 'BusinessApplication';
         }
@@ -105,6 +108,16 @@ export default function ProductDetailPage() {
                                         <ShoppingBag size={16} aria-hidden="true" />
                                         <span>Order from ₹{product.startingPrice}</span>
                                     </button>
+                                ) : product.externalUrl ? (
+                                    <a
+                                        href={product.externalUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="zw-btn zw-btn--primary"
+                                    >
+                                        <span>{product.ctaLabel}</span>
+                                        <ArrowUpRight size={16} aria-hidden="true" />
+                                    </a>
                                 ) : (
                                     <Link to="/contact" className="zw-btn zw-btn--primary">
                                         <Mail size={16} aria-hidden="true" />
@@ -268,7 +281,7 @@ export default function ProductDetailPage() {
             {/* Target Audience & Related */}
             <section className="zw-section zw-section--alt">
                 <div className="zw-container">
-                    <div className="zw-grid-2" style={{ alignItems: 'start' }}>
+                    <div className="zw-grid-3" style={{ alignItems: 'start' }}>
                         <StudioReveal className="zw-card zw-card--static">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                 <Users size={18} aria-hidden="true" style={{ color: 'var(--zw-navy)' }} />

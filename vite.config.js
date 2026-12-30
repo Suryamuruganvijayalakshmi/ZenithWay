@@ -13,7 +13,7 @@ const STATIC_ROUTE_META = [
     route: 'products',
     title: 'Products | ZenithWay Solutions',
     description:
-      'Explore ZenithWay Solutions products: contactless NFC Smart Card (₹199 / ₹349 / ₹499 packs via Razorpay) and FarmCargo agricultural procurement intelligence.',
+      'Explore ZenithWay Solutions products: NFC Smart Card (₹199 / ₹349 / ₹499 packs), FarmCargo agricultural procurement intelligence, and ToolSaga browser-private Indian daily utilities.',
   },
   {
     route: 'products/nfc-smart-card',
@@ -26,6 +26,12 @@ const STATIC_ROUTE_META = [
     title: 'FarmCargo | ZenithWay Solutions',
     description:
       'Agricultural procurement intelligence and operations management platform transforming harvest planning, arrival prediction, slot scheduling, weighing, and payment tracking.',
+  },
+  {
+    route: 'products/toolsaga',
+    title: 'ToolSaga | ZenithWay Solutions',
+    description:
+      'Free, 100% browser-private Indian daily utility hub (toolsaga.in): Exam Photo & PDF Resizer, Passport Photo Maker, EMI/GST/Age/CGPA/Land/Salary Calculators, ATS Resume, GST Invoice, Gold & Fuel Rates, and Govt Exam Alerts.',
   },
   {
     route: 'solutions',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ShoppingBag, Info } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, ShoppingBag, Info } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
@@ -27,7 +27,7 @@ export default function ProductsPage() {
                         </span>
                         <KineticHeading as="h1" text="Built for real-world use." className="zw-h1" />
                         <p className="zw-lead">
-                            Explore the two products migrated from our former identity to <strong>{SITE_CONFIG.name}</strong>: contactless NFC digital identity cards and FarmCargo agricultural procurement intelligence.
+                            Explore {SITE_CONFIG.name}’s products: contactless NFC digital identity cards, FarmCargo agricultural procurement intelligence, and ToolSaga — our free, browser-private Indian daily utility hub.
                         </p>
                     </div>
                 </div>
@@ -75,6 +75,16 @@ export default function ProductsPage() {
                                                 <ShoppingBag size={15} aria-hidden="true" />
                                                 <span>Order from ₹{product.startingPrice}</span>
                                             </button>
+                                        ) : product.externalUrl ? (
+                                            <a
+                                                href={product.externalUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="zw-btn zw-btn--primary"
+                                            >
+                                                <span>{product.ctaLabel}</span>
+                                                <ArrowUpRight size={15} aria-hidden="true" />
+                                            </a>
                                         ) : (
                                             <Link to="/contact" className="zw-btn zw-btn--primary">
                                                 <span>{product.ctaLabel}</span>

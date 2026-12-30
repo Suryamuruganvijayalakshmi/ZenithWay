@@ -171,7 +171,7 @@ export default function HomePage() {
                         </span>
                         <KineticHeading id="products-heading" text="Built for real-world scale." className="zw-h2" />
                         <p className="zw-lead">
-                            Two focused {SITE_CONFIG.name} products engineered across contactless NFC digital identity and data-driven agricultural procurement intelligence.
+                            Focused {SITE_CONFIG.name} products engineered across contactless NFC digital identity, agricultural procurement intelligence, and browser-private Indian daily utilities.
                         </p>
                     </div>
 
@@ -215,6 +215,16 @@ export default function HomePage() {
                                                         <ShoppingBag size={15} aria-hidden="true" />
                                                         <span>Buy Card — ₹{product.startingPrice}</span>
                                                     </button>
+                                                ) : product.externalUrl ? (
+                                                    <a
+                                                        href={product.externalUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="zw-btn zw-btn--primary"
+                                                    >
+                                                        <span>{product.ctaLabel}</span>
+                                                        <ArrowUpRight size={15} aria-hidden="true" />
+                                                    </a>
                                                 ) : (
                                                     <Link to="/contact" className="zw-btn zw-btn--primary">
                                                         <span>{product.ctaLabel}</span>

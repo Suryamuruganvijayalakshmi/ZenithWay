@@ -193,8 +193,83 @@ export const PRODUCTS_DATA = [
         imageAlt: 'FarmCargo agricultural procurement intelligence dashboard mockup displaying lifecycle stages',
         accent: 'teal',
         hasCheckout: false,
+        externalUrl: null,
         packs: [],
         ctaLabel: 'Request FarmCargo Demo',
+    },
+    {
+        id: 'toolsaga',
+        number: '03',
+        slug: 'toolsaga',
+        family: 'Daily Utility Platform',
+        name: 'ToolSaga',
+        category: 'Consumer Web Utilities | Browser-Private Tools',
+        tagline: 'Fast, Private Indian Daily Utility Hub.',
+        availabilityNote: 'Live free web platform at toolsaga.in — no sign-ups and no watermarks.',
+        startingPrice: null,
+        currency: null,
+        shortDescription:
+            'A free, 100% browser-private Indian daily utility hub bringing together exam photo & PDF tools, passport sheet generation, audio studio, everyday calculators, ATS resume & GST invoice makers, rates, and govt exam alerts.',
+        description:
+            'ToolSaga (toolsaga.in) is a free, 100% browser-private online utility hub built for Indian students, competitive exam aspirants, job seekers, and small businesses. Every utility runs with privacy first—requiring no sign-ups and adding no watermarks—across exam preparation, PDF workflows, audio editing, financial calculations, business documents, daily rates, and government exam notifications.',
+        problemStatement:
+            'Students, job seekers, and small businesses routinely juggle cluttered, ad-heavy, or watermarked sites just to resize a 20KB exam photo, merge PDFs, build an ATS resume, generate a GST invoice, or check daily city rates.',
+        ourSolution:
+            'ToolSaga consolidates essential Indian daily utilities into one fast, privacy-friendly web platform—covering exam photo & PDF resizers, a 300 DPI passport photo maker, 5-in-1 audio studio, regional & financial calculators, resume/invoice generators, daily gold & fuel rates, and exam alerts.',
+        highlightedFeatures: [
+            '100% browser-private, free, no sign-ups or watermarks',
+            'Exam Photo & PDF Resizer + 13 PDF management tools',
+            'EMI, SIP, GST, Age, CGPA, TN Land & Salary calculators',
+            'ATS Resume Maker, GST Invoice PDF, Rates & Exam Alerts',
+        ],
+        features: [
+            'Exam Photo & Signature Resizer (including 20KB requirements for TNPSC / SSC)',
+            '13 browser-based PDF management tools',
+            'Passport Photo Maker (300 DPI passport & stamp sheet generator)',
+            '5-in-1 Audio Studio (ringtone cutting, audio boosting & video-to-MP3)',
+            'EMI, SIP & GST financial calculators',
+            'Exam Age, CGPA, Salary & Tamil Nadu Land calculators',
+            'Free zero-watermark ATS-friendly Resume Maker',
+            'Quick GST Invoice PDF Generator for small businesses',
+            'Daily Gold & Fuel Rates across Indian cities',
+            'Government Exam Alerts (TNPSC, SSC, UPSC, RRB)',
+        ],
+        howItWorks: [
+            {
+                step: '01',
+                title: 'Open ToolSaga in Your Browser',
+                desc: 'Visit toolsaga.in directly on mobile or desktop with zero account creation or login required.',
+            },
+            {
+                step: '02',
+                title: 'Pick the Utility You Need',
+                desc: 'Choose from exam photo/PDF tools, passport sheets, audio studio, calculators, resume/invoice makers, or daily rates.',
+            },
+            {
+                step: '03',
+                title: 'Process Privately on Device',
+                desc: 'Browser-private processing keeps files and everyday calculations fast without forced uploads or watermarks.',
+            },
+            {
+                step: '04',
+                title: 'Download or Share Immediately',
+                desc: 'Export exam-ready photos, PDFs, ATS resumes, GST invoices, or audio clips ready for immediate submission.',
+            },
+        ],
+        targetAudience: [
+            'Indian Students & College Applicants',
+            'Competitive Exam Aspirants (TNPSC, SSC, UPSC, RRB)',
+            'Job Seekers & Professionals',
+            'Small Businesses & Freelancers',
+            'Everyday Indian Users',
+        ],
+        image: '/images/zenithway-toolsaga-platform.svg',
+        imageAlt: 'ToolSaga browser-private Indian daily utility hub dashboard mockup listing exam, PDF, calculator, resume, audio, rate, and alert tools',
+        accent: 'gold',
+        hasCheckout: false,
+        externalUrl: 'https://toolsaga.in',
+        packs: [],
+        ctaLabel: 'Launch ToolSaga',
     },
 ];
 
