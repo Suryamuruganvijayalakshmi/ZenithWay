@@ -125,8 +125,8 @@ export default function ErrandHero() {
           <ClayRobot
             clear
             neutral
-            background={{ top: "#E9E8E4", bottom: "#DCDAD5", shadow: "#56524B", shadowDepth: 55 }}
-            colors={{ clay: "#F4F2EE", visor: "#18324D", eyes: "#42C4B2" }}
+            background={{ top: "#F6F8FA", bottom: "#EAEFF4", shadow: "#18324D", shadowDepth: 36 }}
+            colors={{ clay: "#F7F8FA", visor: "#18324D", eyes: "#42C4B2" }}
             scale={narrow ? 148 : 96}
             placement={narrow ? { x: 0, y: 6, angle: 0, tilt: 0 } : { x: 0, y: -4, angle: 0, tilt: 0 }}
             animate
