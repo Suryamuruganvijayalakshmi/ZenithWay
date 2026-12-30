@@ -10,6 +10,24 @@ const SITE_URL = 'https://zenithway.online';
 
 const STATIC_ROUTE_META = [
   {
+    route: 'products',
+    title: 'Products | ZenithWay Solutions',
+    description:
+      'Explore ZenithWay Solutions products: contactless NFC Smart Card (₹199 / ₹349 / ₹499 packs via Razorpay) and FarmCargo agricultural procurement intelligence.',
+  },
+  {
+    route: 'products/nfc-smart-card',
+    title: 'NFC Smart Card | ZenithWay Solutions',
+    description:
+      'Unified contactless NFC Smart Card for dual-mode business and personal profiles. Order Single (₹199), Duo (₹349), or Team (₹499) packs via Razorpay.',
+  },
+  {
+    route: 'products/farmcargo',
+    title: 'FarmCargo | ZenithWay Solutions',
+    description:
+      'Agricultural procurement intelligence and operations management platform transforming harvest planning, arrival prediction, slot scheduling, weighing, and payment tracking.',
+  },
+  {
     route: 'solutions',
     title: 'Solutions | ZenithWay Solutions',
     description:

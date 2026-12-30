@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import HomePage from './pages/HomePage.jsx';
+import ProductsPage from './pages/ProductsPage.jsx';
+import ProductDetailPage from './pages/ProductDetailPage.jsx';
 import SolutionsPage from './pages/SolutionsPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import ApproachPage from './pages/ApproachPage.jsx';
@@ -35,6 +37,10 @@ export default function App() {
             <Layout>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/products" element={<ProductsPage />} />
+                    <Route path="/products/nfc-business-card" element={<Navigate to="/products/nfc-smart-card" replace />} />
+                    <Route path="/products/nfc-portfolio-card" element={<Navigate to="/products/nfc-smart-card" replace />} />
+                    <Route path="/products/:slug" element={<ProductDetailPage />} />
                     <Route path="/solutions" element={<SolutionsPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/approach" element={<ApproachPage />} />
@@ -43,8 +49,7 @@ export default function App() {
                     <Route path="/terms-of-use" element={<TermsOfUsePage />} />
                     <Route path="/accessibility" element={<AccessibilityPage />} />
 
-                    {/* Client-side fallback redirects for legacy URLs */}
-                    <Route path="/products/*" element={<Navigate to="/solutions" replace />} />
+                    {/* Legacy portal redirects */}
                     <Route path="/owner/*" element={<Navigate to="/" replace />} />
                     <Route path="/portal/*" element={<Navigate to="/" replace />} />
                     <Route path="/orders/*" element={<Navigate to="/" replace />} />

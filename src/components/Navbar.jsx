@@ -6,6 +6,7 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
 import { SOFT } from './MotionPrimitives.jsx';
 
 const NAV_ITEMS = [
+    { label: 'Products', to: '/products' },
     { label: 'Solutions', to: '/solutions' },
     { label: 'Approach', to: '/approach' },
     { label: 'About', to: '/about' },

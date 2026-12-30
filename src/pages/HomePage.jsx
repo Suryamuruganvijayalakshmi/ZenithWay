@@ -1,30 +1,17 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Compass, Layers, ShieldCheck, Sparkles, Edit3 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Layers, ShieldCheck, Sparkles, ShoppingBag } from 'lucide-react';
 import ErrandHeroSection from '@/components/originkit/hero-86';
 import ClayRobot from '@/components/originkit/ui/hero-86/clay-robot';
 import SeoHead from '../components/SeoHead.jsx';
 import Navbar from '../components/Navbar.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
+import BuyCardModal from '../components/BuyCardModal.jsx';
 import { KineticHeading, KineticRule, SOFT, StudioReveal } from '../components/MotionPrimitives.jsx';
 import { SITE_CONFIG } from '../data/siteConfig.js';
-import { PAGE_META, SOLUTION_SLOTS, CORE_PRINCIPLES, APPROACH_STEPS } from '../data/contentData.js';
-
-const VISUAL_MAP = {
-    architecture: {
-        src: '/images/zenithway-solutions-architecture.svg',
-        alt: 'Layered glass panels representing structured ZenithWay Solutions offerings',
-    },
-    foundation: {
-        src: '/images/zenithway-global-foundation.svg',
-        alt: 'Half globe paired with blue and gold architectural towers reflecting the ZenithWay Solutions emblem',
-    },
-    precision: {
-        src: '/images/zenithway-approach-precision.svg',
-        alt: 'Balanced four-tile planning layout representing methodical project execution',
-    },
-};
+import { PAGE_META, CORE_PRINCIPLES, APPROACH_STEPS } from '../data/contentData.js';
+import { PRODUCTS_DATA } from '../data/products.js';
 
 const PRINCIPLE_ICONS = {
     clarity: Compass,
@@ -43,6 +30,7 @@ const ACCENT_HEX = {
 export default function HomePage() {
     const [robotHop, setRobotHop] = useState(0);
     const [robotWave, setRobotWave] = useState(0);
+    const [checkoutOpen, setCheckoutOpen] = useState(false);
 
     return (
         <>
@@ -198,54 +186,68 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* Solutions Overview — Editable Slots */}
-            <section className="zw-section zw-section--alt" aria-labelledby="solutions-preview-heading">
+            {/* Migrated Products & Platforms Showcase */}
+            <section className="zw-section zw-section--alt" aria-labelledby="products-preview-heading">
                 <div className="zw-container">
                     <div className="zw-section-header">
                         <span className="zw-eyebrow">
                             <span className="zw-eyebrow-dot" style={{ background: '#F0B84B' }} aria-hidden="true" />
-                            Solutions Framework
+                            Products &amp; Platforms
                         </span>
-                        <KineticHeading id="solutions-preview-heading" text="Structured around confirmed offerings." className="zw-h2" />
+                        <KineticHeading id="products-preview-heading" text="Built for real-world scale." className="zw-h2" />
                         <p className="zw-lead">
-                            Bracketed entries below are editable placeholders in <code>src/data/contentData.js</code> awaiting confirmation from {SITE_CONFIG.name}.
+                            Our existing products migrated directly to {SITE_CONFIG.name} — contactless NFC digital identity cards and FarmCargo agricultural procurement intelligence.
                         </p>
                     </div>
 
                     <div className="zw-feature-stack">
-                        {SOLUTION_SLOTS.map((slot, index) => {
-                            const visual = VISUAL_MAP[slot.visualKey];
+                        {PRODUCTS_DATA.map((product, index) => {
                             const isReverse = index % 2 === 1;
                             return (
-                                <div key={slot.id}>
+                                <div key={product.id}>
                                     <article className={`zw-split ${isReverse ? 'zw-split--reverse' : ''}`}>
                                         <StudioReveal className="zw-split__body">
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                                                <span className="zw-num-display" style={{ color: ACCENT_HEX[slot.accent] }}>
-                                                    {slot.index}
+                                                <span className="zw-num-display" style={{ color: ACCENT_HEX[product.accent] }}>
+                                                    {product.number}
                                                 </span>
-                                                <span className="zw-placeholder-badge">
-                                                    <Edit3 size={11} aria-hidden="true" />
-                                                    Editable Slot
-                                                </span>
+                                                <span className="zw-placeholder-badge">{product.family}</span>
                                             </div>
-                                            <h3 className="zw-h2" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)' }}>
-                                                {slot.title}
+                                            <h3 className="zw-h2" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
+                                                {product.name}
                                             </h3>
+                                            <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--zw-navy)' }}>
+                                                {product.tagline}
+                                            </p>
                                             <p style={{ color: 'var(--zw-body)', fontSize: '1rem' }}>
-                                                {slot.summary}
+                                                {product.shortDescription}
                                             </p>
                                             <ul className="zw-check-list">
-                                                {slot.deliverables.map((deliv) => (
-                                                    <li key={deliv}>
+                                                {product.highlightedFeatures.map((feat) => (
+                                                    <li key={feat}>
                                                         <CheckCircle2 size={16} aria-hidden="true" />
-                                                        <span>{deliv}</span>
+                                                        <span>{feat}</span>
                                                     </li>
                                                 ))}
                                             </ul>
-                                            <div style={{ marginTop: '10px' }}>
-                                                <Link to="/solutions" className="zw-text-link">
-                                                    <span>View solutions framework</span>
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '10px' }}>
+                                                {product.hasCheckout ? (
+                                                    <button
+                                                        type="button"
+                                                        className="zw-btn zw-btn--primary"
+                                                        onClick={() => setCheckoutOpen(true)}
+                                                    >
+                                                        <ShoppingBag size={15} aria-hidden="true" />
+                                                        <span>Order from ₹{product.startingPrice}</span>
+                                                    </button>
+                                                ) : (
+                                                    <Link to="/contact" className="zw-btn zw-btn--primary">
+                                                        <span>{product.ctaLabel}</span>
+                                                        <ArrowRight size={15} aria-hidden="true" />
+                                                    </Link>
+                                                )}
+                                                <Link to={`/products/${product.slug}`} className="zw-btn zw-btn--secondary">
+                                                    <span>View Specifications</span>
                                                     <ArrowRight size={15} aria-hidden="true" />
                                                 </Link>
                                             </div>
@@ -253,16 +255,16 @@ export default function HomePage() {
 
                                         <StudioReveal className="zw-split__media" delay={0.1}>
                                             <img
-                                                src={visual.src}
-                                                alt={visual.alt}
-                                                width="800"
-                                                height="600"
+                                                src={product.image}
+                                                alt={product.imageAlt}
+                                                width="960"
+                                                height="720"
                                                 loading="lazy"
                                                 decoding="async"
                                             />
                                         </StudioReveal>
                                     </article>
-                                    {index < SOLUTION_SLOTS.length - 1 && (
+                                    {index < PRODUCTS_DATA.length - 1 && (
                                         <div style={{ marginTop: 'clamp(44px, 6vw, 72px)' }}>
                                             <KineticRule />
                                         </div>
@@ -314,6 +316,8 @@ export default function HomePage() {
             </section>
 
             <CtaBanner />
+
+            <BuyCardModal isOpen={checkoutOpen} onClose={() => setCheckoutOpen(false)} />
         </>
     );
 }

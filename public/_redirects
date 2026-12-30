@@ -1,14 +1,11 @@
 # Single-hop relative 301 redirects (Cloudflare Workers Static Assets compatible).
-# Host-level redirects (signbridge.click -> zenithway.online) are handled in src/worker.js.
-/products/nfc-smart-card     /solutions  301
-/products/nfc-business-card  /solutions  301
-/products/nfc-portfolio-card /solutions  301
-/products/farmcargo          /solutions  301
-/products                    /solutions  301
-/products/*                  /solutions  301
-/owner                       /           301
-/owner/*                     /           301
-/portal                      /           301
-/portal/*                    /           301
-/orders                      /           301
-/orders/*                    /           301
+# Host-level redirects (signbridge.click -> zenithway.online) and live product
+# routing (/products/nfc-smart-card, /products/farmcargo) are handled in src/worker.js.
+/products/nfc-business-card  /products/nfc-smart-card  301
+/products/nfc-portfolio-card /products/nfc-smart-card  301
+/owner                       /                         301
+/owner/*                     /                         301
+/portal                      /                         301
+/portal/*                    /                         301
+/orders                      /                         301
+/orders/*                    /                         301

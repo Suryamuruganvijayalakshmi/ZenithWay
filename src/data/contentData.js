@@ -11,7 +11,13 @@ export const PAGE_META = {
         path: '/',
         title: 'ZenithWay Solutions — Your path to what’s next.',
         description:
-            'Official website of ZenithWay Solutions (formerly SignBridge) at zenithway.online. Explore our approach, editable solutions framework, and verified Erode contact details.',
+            'Official website of ZenithWay Solutions (formerly SignBridge) at zenithway.online. Explore NFC Smart Card, FarmCargo, our approach, and verified Erode contact details.',
+    },
+    products: {
+        path: '/products',
+        title: 'Products | ZenithWay Solutions',
+        description:
+            'Explore ZenithWay Solutions products: contactless NFC Smart Card (₹199 / ₹349 / ₹499 packs via Razorpay) and FarmCargo agricultural procurement intelligence.',
     },
     solutions: {
         path: '/solutions',

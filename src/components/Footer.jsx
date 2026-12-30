@@ -33,13 +33,14 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="zw-footer__heading">Navigation</h2>
+                        <h2 className="zw-footer__heading">Products</h2>
                         <ul className="zw-footer__links">
-                            <li><Link to="/">Home</Link></li>
+                            <li><Link to="/products">All Products</Link></li>
+                            <li><Link to="/products/nfc-smart-card">NFC Smart Card</Link></li>
+                            <li><Link to="/products/farmcargo">FarmCargo</Link></li>
                             <li><Link to="/solutions">Solutions</Link></li>
-                            <li><Link to="/approach">Our Approach</Link></li>
                             <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/contact">Contact</Link></li>
+                            <li><Link to="/approach">Our Approach</Link></li>
                         </ul>
                     </div>
 

@@ -263,8 +263,8 @@ export default function ErrandHero() {
           transition={{ ...SOFT, delay: 0.1 }}
         >
           <nav aria-label="Hero primary links">
+            <Link to="/products">Products</Link>
             <Link to="/solutions">Solutions</Link>
-            <Link to="/approach">Approach</Link>
             <Link to="/about">About</Link>
           </nav>
           <Link
