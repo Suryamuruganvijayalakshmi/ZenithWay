@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SITE_CONFIG } from '../data/siteConfig.js';
+import { SOFT } from './MotionPrimitives.jsx';
 
 const NAV_ITEMS = [
     { label: 'Solutions', to: '/solutions' },
@@ -47,8 +49,8 @@ export default function Navbar() {
                         src={SITE_CONFIG.logoPath}
                         alt={SITE_CONFIG.name}
                         className="zw-brand-logo"
-                        width="144"
-                        height="36"
+                        width="128"
+                        height="32"
                         decoding="async"
                     />
                 </Link>
@@ -70,7 +72,7 @@ export default function Navbar() {
                 <div className="zw-header__actions">
                     <Link to="/contact" className="zw-btn zw-btn--primary zw-btn--sm zw-btn--desktop">
                         <span>Get in Touch</span>
-                        <ArrowRight size={15} aria-hidden="true" />
+                        <ArrowRight size={14} aria-hidden="true" />
                     </Link>
 
                     <button
@@ -81,44 +83,39 @@ export default function Navbar() {
                         aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                         onClick={() => setMobileOpen((prev) => !prev)}
                     >
-                        {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+                        {mobileOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
-            <nav
-                id="zw-mobile-navigation"
-                className={`zw-mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
-                aria-label="Mobile navigation"
-                hidden={!mobileOpen}
-            >
-                <div className="zw-mobile-nav-list">
-                    <NavLink
-                        to="/"
-                        end
-                        className={({ isActive }) =>
-                            `zw-mobile-nav-link ${isActive ? 'is-active' : ''}`
-                        }
+            <AnimatePresence>
+                {mobileOpen && (
+                    <motion.nav
+                        id="zw-mobile-navigation"
+                        className="zw-mobile-drawer is-open"
+                        aria-label="Mobile navigation"
+                        initial={{ opacity: 0, y: -12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                        transition={SOFT}
                     >
-                        Home
-                    </NavLink>
-                    {NAV_ITEMS.map((item) => (
-                        <NavLink
-                            key={item.to}
-                            to={item.to}
-                            className={({ isActive }) =>
-                                `zw-mobile-nav-link ${isActive ? 'is-active' : ''}`
-                            }
-                        >
-                            {item.label}
-                        </NavLink>
-                    ))}
-                </div>
-                <Link to="/contact" className="zw-btn zw-btn--primary" style={{ width: '100%' }}>
-                    <span>Get in Touch</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-            </nav>
+                        <div className="zw-mobile-nav-list">
+                            <NavLink to="/" end className="zw-mobile-nav-link">
+                                Home
+                            </NavLink>
+                            {NAV_ITEMS.map((item) => (
+                                <NavLink key={item.to} to={item.to} className="zw-mobile-nav-link">
+                                    {item.label}
+                                </NavLink>
+                            ))}
+                        </div>
+                        <Link to="/contact" className="zw-btn zw-btn--primary" style={{ width: '100%' }}>
+                            <span>Get in Touch</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                    </motion.nav>
+                )}
+            </AnimatePresence>
         </header>
     );
 }

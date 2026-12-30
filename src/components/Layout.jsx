@@ -1,38 +1,49 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Info } from 'lucide-react';
+import { MotionConfig } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
+import { FLUID, ScrollProgressBar } from './MotionPrimitives.jsx';
 
 export default function Layout({ children }) {
+    const { pathname } = useLocation();
+    const isHome = pathname === '/';
+
     return (
-        <div className="zw-shell">
-            <a href="#main-content" className="skip-link">
-                Skip to main content
-            </a>
+        <MotionConfig reducedMotion="user" transition={FLUID}>
+            <div className="zw-shell">
+                <ScrollProgressBar />
+                <div className="zw-global-grain" aria-hidden="true" />
 
-            {SITE_CONFIG.showPlaceholderNotice && (
-                <div className="zw-notice-strip" role="region" aria-label="Review notice">
-                    <div className="zw-container zw-notice-strip__inner">
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                            <Info size={15} aria-hidden="true" style={{ color: '#F0B84B', flexShrink: 0 }} />
+                <a href="#main-content" className="skip-link">
+                    Skip to main content
+                </a>
+
+                {!isHome && SITE_CONFIG.showRebrandBanner && (
+                    <div className="zw-notice-strip" role="region" aria-label="Brand transition notice">
+                        <div className="zw-container zw-notice-strip__inner">
                             <span>
-                                Preview draft: Bracketed fields indicate editable placeholders awaiting verified {SITE_CONFIG.name} details.
+                                <strong>{SITE_CONFIG.name}</strong>, formerly {SITE_CONFIG.formerName} — now at{' '}
+                                <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{SITE_CONFIG.domain}</span>.
                             </span>
-                        </span>
-                        <Link to="/contact">Review contact placeholders</Link>
+                            <Link to="/about#rebrand" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                <span>About the update</span>
+                                <ArrowRight size={13} aria-hidden="true" />
+                            </Link>
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
 
-            <Navbar />
+                {!isHome && <Navbar />}
 
-            <main id="main-content" className="zw-main" tabIndex={-1}>
-                {children}
-            </main>
+                <main id="main-content" className="zw-main" tabIndex={-1}>
+                    {children}
+                </main>
 
-            <Footer />
-        </div>
+                <Footer />
+            </div>
+        </MotionConfig>
     );
 }

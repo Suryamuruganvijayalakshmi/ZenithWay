@@ -17,7 +17,7 @@ export default function AccessibilityPage() {
                         <span className="zw-eyebrow">Accessibility</span>
                         <h1 className="zw-h1">Accessibility Statement</h1>
                         <p className="zw-lead">
-                            {SITE_CONFIG.name} is committed to making this website clear, usable, and navigable across devices and assistive technologies.
+                            {SITE_CONFIG.name} is committed to making {SITE_CONFIG.domain} clear, usable, and navigable across devices and assistive technologies.
                         </p>
                     </div>
                 </div>
@@ -49,7 +49,9 @@ export default function AccessibilityPage() {
                             <h2>Feedback &amp; Assistance</h2>
                             <p>
                                 If you encounter an accessibility barrier on this website, please contact {SITE_CONFIG.name} via the{' '}
-                                <Link to="/contact">Contact page</Link> or at {SITE_CONFIG.contact.email}.
+                                <Link to="/contact">Contact page</Link>, email{' '}
+                                <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>, or call{' '}
+                                <a href="tel:9715915555">9715915555</a> / <a href="tel:9842253267">9842253267</a>.
                             </p>
                         </section>
                     </div>

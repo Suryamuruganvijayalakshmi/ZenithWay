@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
                         <span className="zw-eyebrow">Legal · Draft Template</span>
                         <h1 className="zw-h1">Privacy Policy</h1>
                         <p className="zw-lead">
-                            Effective Date: {SITE_CONFIG.legalEffectiveDate} · Entity: {SITE_CONFIG.legalName}
+                            Effective Date: {SITE_CONFIG.legalEffectiveDate} · Entity: {SITE_CONFIG.name}
                         </p>
                     </div>
                 </div>
@@ -25,21 +25,21 @@ export default function PrivacyPolicyPage() {
             <section className="zw-section">
                 <div className="zw-container">
                     <div className="zw-alert zw-alert--warning" style={{ maxWidth: '78ch', marginBottom: '32px' }}>
-                        <strong>Review before publishing:</strong> This Privacy Policy is a clean draft template for {SITE_CONFIG.name}. Replace all bracketed placeholders and have legal counsel verify compliance with applicable privacy laws in your jurisdiction.
+                        <strong>Review before publishing:</strong> This Privacy Policy is a draft template for {SITE_CONFIG.name} ({SITE_CONFIG.domain}). Replace remaining bracketed placeholders and confirm compliance with applicable privacy laws.
                     </div>
 
                     <div className="zw-prose">
                         <section>
                             <h2>1. Overview</h2>
                             <p>
-                                This Privacy Policy describes how {SITE_CONFIG.name} ({SITE_CONFIG.legalName}) handles information submitted through {SITE_CONFIG.siteUrl}.
+                                This Privacy Policy describes how {SITE_CONFIG.name} (formerly {SITE_CONFIG.formerName}) handles information submitted through {SITE_CONFIG.domain}.
                             </p>
                         </section>
 
                         <section>
                             <h2>2. Information You Provide</h2>
                             <p>
-                                When using the contact form once connected to a live endpoint, you may provide your name, email address, organization, inquiry topic, and message. This website preview does not transmit form submissions to a third-party backend unless <code>VITE_CONTACT_ENDPOINT</code> is configured by the site owner.
+                                When using the contact form or contacting us directly, you may provide your name, email address, phone number, organization, inquiry topic, and message. If <code>VITE_CONTACT_ENDPOINT</code> is not configured, the form prepares a message for you to send from your own email app rather than storing data on a backend server.
                             </p>
                         </section>
 
@@ -69,8 +69,9 @@ export default function PrivacyPolicyPage() {
                         <section>
                             <h2>6. Contact for Privacy Requests</h2>
                             <p>
-                                Questions or data requests may be directed to:<br />
-                                Email: {SITE_CONFIG.contact.email}<br />
+                                {SITE_CONFIG.name}<br />
+                                Email: <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a><br />
+                                Phone: <a href="tel:9715915555">9715915555</a>, <a href="tel:9842253267">9842253267</a><br />
                                 Address: {SITE_CONFIG.contact.address}
                             </p>
                         </section>

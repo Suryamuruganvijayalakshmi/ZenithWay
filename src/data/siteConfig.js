@@ -1,45 +1,46 @@
 /**
- * ZenithWay Solutions — Central Site Configuration & Editable Placeholders
+ * ZenithWay Solutions — Central Site Configuration
  *
- * IMPORTANT: Replace every bracketed placeholder value below with verified
- * ZenithWay Solutions business information before publishing to production.
- * No fabricated addresses, emails, phone numbers, domains, ratings, or social
- * URLs are included here. Structured data (JSON-LD) only emits verified fields.
+ * Verified business details provided by the site owner are populated below.
+ * Optional fields not yet confirmed remain clearly marked as editable
+ * placeholders and are excluded from structured data until verified.
  */
 
 export const SITE_CONFIG = {
-    // Verified from approved ZenithWay Solutions logo files
+    // Verified brand identity
     name: 'ZenithWay Solutions',
+    formerName: 'SignBridge',
     shortName: 'ZenithWay',
-    tagline: 'Your Path to What’s Next',
+    tagline: 'Your path to what’s next.',
+    domain: 'zenithway.online',
+    siteUrl: 'https://zenithway.online',
+    isDomainConfigured: true,
+
+    // Approved logo & social preview assets
     logoPath: '/images/zenithway-solutions-logo.svg',
     logoLightPath: '/images/zenithway-solutions-logo-light.svg',
     ogImagePath: '/images/zenithway-og-card.svg',
 
-    // Domain — replace with your live production domain (no trailing slash)
-    // Example: 'https://www.zenithwaysolutions.com'
-    siteUrl: '[YOUR_DOMAIN_URL]',
-    isDomainConfigured: false,
-
-    // Legal & entity details (verify with owner before launch)
-    legalName: '[LEGAL_ENTITY_NAME]',
+    // Legal placeholders (confirm with owner/counsel before publishing final policies)
+    legalName: 'ZenithWay Solutions',
     jurisdiction: '[JURISDICTION]',
     legalEffectiveDate: '[EFFECTIVE_DATE]',
 
-    // Contact details (replace placeholders with verified contact channels)
+    // Confirmed business contact details (verbatim)
     contact: {
-        email: '[CONTACT_EMAIL]',
-        phone: '[PHONE_NUMBER]',
-        address: '[STREET_ADDRESS, CITY, STATE, POSTAL_CODE, COUNTRY]',
+        email: 'signbridge.aiauto@gmail.com',
+        phones: ['9715915555', '9842253267'],
+        address: '188/2, Kokkarayanpettai, Pappalayam, Erode',
+        streetAddress: '188/2, Kokkarayanpettai, Pappalayam',
+        locality: 'Erode',
         serviceRegions: '[SERVICE_LOCATIONS]',
         businessHours: '[BUSINESS_HOURS]',
     },
 
-    // Optional contact form endpoint (e.g. Cloudflare Worker / Formspree / custom API)
-    // Set VITE_CONTACT_ENDPOINT in your environment variables to enable live form delivery.
+    // Optional contact form endpoint (set VITE_CONTACT_ENDPOINT to enable direct API delivery)
     formEndpoint: import.meta.env?.VITE_CONTACT_ENDPOINT || '',
 
-    // Social profiles — populate with verified URLs only (leave empty string to keep hidden/placeholder)
+    // Social profiles — populate with verified https:// URLs only
     socialLinks: {
         linkedin: '',
         x: '',
@@ -47,18 +48,14 @@ export const SITE_CONFIG = {
         github: '',
     },
 
-    // Review / launch banner indicator (set to false once all placeholders are filled in)
-    showPlaceholderNotice: true,
+    // Brief transition announcement for existing SignBridge visitors
+    showRebrandBanner: true,
 };
 
 /**
- * Returns a clean canonical URL if a real domain has been configured,
- * otherwise returns null so no fake URLs are emitted to crawlers.
+ * Returns the canonical URL for a given route on https://zenithway.online.
  */
 export function getCanonicalUrl(path = '/') {
-    if (!SITE_CONFIG.isDomainConfigured || !SITE_CONFIG.siteUrl.startsWith('http')) {
-        return null;
-    }
     const base = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
     const normalizedPath = path.startsWith('/') ? path : `/${path}`;
     return normalizedPath === '/' ? `${base}/` : `${base}${normalizedPath}`;
@@ -66,47 +63,50 @@ export function getCanonicalUrl(path = '/') {
 
 /**
  * Builds verified-only Organization & WebSite JSON-LD structured data.
- * Never fabricates addresses, phone numbers, reviews, ratings, or social links.
+ * Uses only confirmed business details; omits unverified fields, ratings, and reviews.
  */
 export function getVerifiedStructuredData() {
-    const org = {
+    const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+
+    const organization = {
         '@type': 'Organization',
+        '@id': `${baseUrl}/#organization`,
         name: SITE_CONFIG.name,
         slogan: SITE_CONFIG.tagline,
+        url: `${baseUrl}/`,
+        logo: `${baseUrl}${SITE_CONFIG.logoPath}`,
+        email: SITE_CONFIG.contact.email,
+        address: {
+            '@type': 'PostalAddress',
+            streetAddress: SITE_CONFIG.contact.streetAddress,
+            addressLocality: SITE_CONFIG.contact.locality,
+        },
+        contactPoint: SITE_CONFIG.contact.phones.map((phone) => ({
+            '@type': 'ContactPoint',
+            telephone: phone,
+            contactType: 'customer support',
+        })),
     };
-
-    const canonicalBase = getCanonicalUrl('/');
-    if (canonicalBase) {
-        org.url = canonicalBase;
-        org.logo = `${canonicalBase.replace(/\/$/, '')}${SITE_CONFIG.logoPath}`;
-    }
-
-    if (!SITE_CONFIG.contact.email.startsWith('[')) {
-        org.email = SITE_CONFIG.contact.email;
-    }
-    if (!SITE_CONFIG.contact.phone.startsWith('[')) {
-        org.telephone = SITE_CONFIG.contact.phone;
-    }
 
     const verifiedSocials = Object.values(SITE_CONFIG.socialLinks).filter(
         (url) => typeof url === 'string' && url.startsWith('https://')
     );
     if (verifiedSocials.length > 0) {
-        org.sameAs = verifiedSocials;
+        organization.sameAs = verifiedSocials;
     }
 
-    const graph = [org];
-
-    if (canonicalBase) {
-        graph.push({
-            '@type': 'WebSite',
-            name: SITE_CONFIG.name,
-            url: canonicalBase,
-        });
-    }
+    const website = {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        name: SITE_CONFIG.name,
+        url: `${baseUrl}/`,
+        publisher: {
+            '@id': `${baseUrl}/#organization`,
+        },
+    };
 
     return {
         '@context': 'https://schema.org',
-        '@graph': graph,
+        '@graph': [organization, website],
     };
 }

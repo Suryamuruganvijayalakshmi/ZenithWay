@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace [YOUR_DOMAIN_URL] with your verified production domain before publishing
-# Sitemap: https://[YOUR_DOMAIN_URL]/sitemap.xml
+Sitemap: https://zenithway.online/sitemap.xml

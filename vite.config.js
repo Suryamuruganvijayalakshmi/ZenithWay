@@ -6,49 +6,50 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE_URL = 'https://zenithway.online';
 
 const STATIC_ROUTE_META = [
   {
     route: 'solutions',
     title: 'Solutions | ZenithWay Solutions',
     description:
-      'Overview of ZenithWay Solutions offerings, focus areas, and engagement structure. Confirm exact service lines with the site owner prior to launch.',
+      'Overview of ZenithWay Solutions offerings and engagement framework. Bracketed placeholders mark service details awaiting owner confirmation.',
   },
   {
     route: 'about',
     title: 'About Us | ZenithWay Solutions',
     description:
-      'Learn about ZenithWay Solutions, our brand principles, visual identity, and commitment to clear, thoughtful delivery.',
+      'Learn about ZenithWay Solutions, formerly SignBridge—our brand identity, tagline, transition to zenithway.online, and Erode contact location.',
   },
   {
     route: 'approach',
     title: 'Our Approach | ZenithWay Solutions',
     description:
-      'Discover how ZenithWay Solutions moves from discovery and planning through execution, quality review, and ongoing support.',
+      'See how ZenithWay Solutions organizes work from discovery and planning through execution, quality checks, and ongoing care.',
   },
   {
     route: 'contact',
     title: 'Contact | ZenithWay Solutions',
     description:
-      'Get in touch with ZenithWay Solutions. Send an inquiry or view business contact details and office placeholders.',
+      'Contact ZenithWay Solutions at 9715915555, 9842253267, or signbridge.aiauto@gmail.com. Located at 188/2, Kokkarayanpettai, Pappalayam, Erode.',
   },
   {
     route: 'privacy-policy',
     title: 'Privacy Policy | ZenithWay Solutions',
     description:
-      'Draft privacy policy template for ZenithWay Solutions covering website inquiries, data handling, and editable legal placeholders.',
+      'Draft privacy policy template for ZenithWay Solutions (zenithway.online) covering inquiries, contact details, and editable legal placeholders.',
   },
   {
     route: 'terms-of-use',
     title: 'Terms of Use | ZenithWay Solutions',
     description:
-      'Draft terms of use template for the ZenithWay Solutions website with editable legal jurisdiction and contact placeholders.',
+      'Draft terms of use template for the ZenithWay Solutions website at zenithway.online with editable legal jurisdiction placeholders.',
   },
   {
     route: 'accessibility',
     title: 'Accessibility Statement | ZenithWay Solutions',
     description:
-      'Learn about accessibility standards, keyboard navigation, contrast, and responsive design practices on the ZenithWay Solutions website.',
+      'Accessibility commitment and implemented practices on zenithway.online, with verified contact channels for reporting barriers.',
   },
 ];
 
@@ -67,11 +68,20 @@ function staticRouteMetaPlugin() {
       const template = fs.readFileSync(indexPath, 'utf8');
 
       for (const page of STATIC_ROUTE_META) {
+        const canonical = `${SITE_URL}/${page.route}`;
         const html = template
           .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
           .replace(
             /<meta name="description" content="[^"]*">/,
             `<meta name="description" content="${escapeAttr(page.description)}">`
+          )
+          .replace(
+            /<link rel="canonical" href="[^"]*">/,
+            `<link rel="canonical" href="${canonical}">`
+          )
+          .replace(
+            /<meta property="og:url" content="[^"]*">/,
+            `<meta property="og:url" content="${canonical}">`
           )
           .replace(
             /<meta property="og:title" content="[^"]*">/,
@@ -95,10 +105,11 @@ function staticRouteMetaPlugin() {
         fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
       }
 
-      // Generate noindex 404 fallback page
+      // Generate noindex 404 fallback page without canonical tag
       const notFoundHtml = template
         .replace(/<title>[^<]*<\/title>/, '<title>Page Not Found | ZenithWay Solutions</title>')
-        .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+        .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">')
+        .replace(/<link rel="canonical" href="[^"]*">\s*/, '');
       fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
     },
   };

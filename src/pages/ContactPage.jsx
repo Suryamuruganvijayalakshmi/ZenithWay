@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Clock, Send, Copy, Check, Edit3 } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, Copy, Check, Globe } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
+import { KineticHeading, SOFT, StudioReveal } from '../components/MotionPrimitives.jsx';
 import { PAGE_META } from '../data/contentData.js';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import {
@@ -27,27 +29,17 @@ export default function ContactPage() {
     const [submitting, setSubmitting] = useState(false);
     const [feedback, setFeedback] = useState(null);
     const [summaryText, setSummaryText] = useState('');
+    const [mailtoUrl, setMailtoUrl] = useState('');
     const [copied, setCopied] = useState(false);
 
-    const hasVerifiedEmail = !SITE_CONFIG.contact.email.startsWith('[');
-    const hasVerifiedPhone = !SITE_CONFIG.contact.phone.startsWith('[');
-    const hasVerifiedAddress = !SITE_CONFIG.contact.address.startsWith('[');
     const hasVerifiedHours = !SITE_CONFIG.contact.businessHours.startsWith('[');
 
     const validate = () => {
         const nextErrors = {};
-        if (!isValidName(sanitizeInput(name))) {
-            nextErrors.name = 'Please enter your full name (2–100 characters).';
-        }
-        if (!isValidEmail(sanitizeInput(email))) {
-            nextErrors.email = 'Please enter a valid email address.';
-        }
-        if (!isValidMessage(sanitizeInput(message))) {
-            nextErrors.message = 'Please share a brief message (at least 10 characters).';
-        }
-        if (!consent) {
-            nextErrors.consent = 'Please confirm you acknowledge the Privacy Policy notice.';
-        }
+        if (!isValidName(sanitizeInput(name))) nextErrors.name = 'Please enter your full name (2–100 characters).';
+        if (!isValidEmail(sanitizeInput(email))) nextErrors.email = 'Please enter a valid email address.';
+        if (!isValidMessage(sanitizeInput(message))) nextErrors.message = 'Please share a brief message (at least 10 characters).';
+        if (!consent) nextErrors.consent = 'Please confirm you acknowledge the Privacy Policy notice.';
         setErrors(nextErrors);
         return Object.keys(nextErrors).length === 0;
     };
@@ -62,19 +54,13 @@ export default function ContactPage() {
         }
 
         if (!validate()) {
-            setFeedback({
-                type: 'error',
-                text: 'Please review the highlighted fields before submitting.',
-            });
+            setFeedback({ type: 'error', text: 'Please review the highlighted fields before submitting.' });
             return;
         }
 
         const rate = checkRateLimit();
         if (!rate.allowed) {
-            setFeedback({
-                type: 'error',
-                text: `Please wait ${rate.remainingSeconds} seconds before sending another message.`,
-            });
+            setFeedback({ type: 'error', text: `Please wait ${rate.remainingSeconds} seconds before sending another message.` });
             return;
         }
 
@@ -97,9 +83,13 @@ export default function ContactPage() {
             .filter(Boolean)
             .join('\n');
 
-        setSummaryText(formattedSummary);
+        const generatedMailto = `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
+            `${SITE_CONFIG.name} Inquiry: ${cleanPayload.topic} — ${cleanPayload.name}`
+        )}&body=${encodeURIComponent(formattedSummary)}`;
 
-        // If owner has configured a real backend endpoint, submit to it.
+        setSummaryText(formattedSummary);
+        setMailtoUrl(generatedMailto);
+
         if (SITE_CONFIG.formEndpoint) {
             setSubmitting(true);
             try {
@@ -108,14 +98,9 @@ export default function ContactPage() {
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                     body: JSON.stringify(cleanPayload),
                 });
-                if (!res.ok) {
-                    throw new Error(`HTTP ${res.status}`);
-                }
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 recordSubmission();
-                setFeedback({
-                    type: 'success',
-                    text: 'Thank you — your message has been submitted to ZenithWay Solutions.',
-                });
+                setFeedback({ type: 'success', text: 'Thank you — your message has been submitted to ZenithWay Solutions.' });
                 setName('');
                 setEmail('');
                 setOrganization('');
@@ -124,7 +109,7 @@ export default function ContactPage() {
             } catch {
                 setFeedback({
                     type: 'error',
-                    text: 'We could not deliver your inquiry right now. Please copy the summary below and retry once the contact endpoint is confirmed.',
+                    text: `We could not submit online right now. Please use the direct email button below to reach ${SITE_CONFIG.contact.email}, or call 9715915555 / 9842253267.`,
                 });
             } finally {
                 setSubmitting(false);
@@ -132,11 +117,10 @@ export default function ContactPage() {
             return;
         }
 
-        // Honest preview mode when no contact endpoint is configured yet
         recordSubmission();
         setFeedback({
-            type: 'warning',
-            text: 'Inquiry validated in preview mode: no live email endpoint is connected yet. Configure VITE_CONTACT_ENDPOINT (or verified email in src/data/siteConfig.js) to enable live submissions. You can copy your formatted inquiry below.',
+            type: 'info',
+            text: `Your inquiry is ready. Click “Open in Email App” below to send directly to ${SITE_CONFIG.contact.email}, or copy the summary text.`,
         });
     };
 
@@ -159,12 +143,13 @@ export default function ContactPage() {
                 <div className="zw-container">
                     <Breadcrumb current="Contact" />
                     <div className="zw-page-hero__content">
-                        <span className="zw-eyebrow">Contact</span>
-                        <h1 className="zw-h1">
-                            Start a conversation.
-                        </h1>
+                        <span className="zw-eyebrow">
+                            <span className="zw-eyebrow-dot" style={{ background: '#13A89E' }} aria-hidden="true" />
+                            Contact
+                        </span>
+                        <KineticHeading as="h1" text="Start a conversation." className="zw-h1" />
                         <p className="zw-lead">
-                            Share your inquiry with {SITE_CONFIG.name}. Update the editable contact placeholders in <code>src/data/siteConfig.js</code> and connect <code>VITE_CONTACT_ENDPOINT</code> before going live.
+                            Reach {SITE_CONFIG.name} directly by phone, email, or in person in Erode—or prepare your inquiry below.
                         </p>
                     </div>
                 </div>
@@ -173,95 +158,46 @@ export default function ContactPage() {
             <section className="zw-section" aria-labelledby="contact-form-heading">
                 <div className="zw-container">
                     <div className="zw-grid-2" style={{ alignItems: 'start' }}>
-                        {/* Inquiry Form */}
-                        <div className="zw-card zw-card--static zw-card--accent-blue">
-                            <h2 id="contact-form-heading" className="zw-h2" style={{ fontSize: '1.55rem' }}>
+                        <StudioReveal className="zw-card zw-card--static zw-card--accent-blue">
+                            <h2 id="contact-form-heading" className="zw-h2" style={{ fontSize: '1.85rem' }}>
                                 Send an inquiry
                             </h2>
-                            <p style={{ color: 'var(--zw-muted)', fontSize: '0.94rem' }}>
+                            <p style={{ color: 'var(--zw-muted)', fontSize: '0.92rem' }}>
                                 Fields marked with <span aria-hidden="true">*</span><span className="sr-only">an asterisk</span> are required.
                             </p>
 
                             {feedback && (
-                                <div
-                                    role={feedback.type === 'error' ? 'alert' : 'status'}
-                                    aria-live="polite"
-                                    className={`zw-alert zw-alert--${feedback.type}`}
-                                >
+                                <div role={feedback.type === 'error' ? 'alert' : 'status'} aria-live="polite" className={`zw-alert zw-alert--${feedback.type}`}>
                                     {feedback.text}
                                 </div>
                             )}
 
                             <form className="zw-form" onSubmit={handleSubmit} noValidate>
-                                {/* Honeypot field hidden from assistive tech & humans */}
                                 <div style={{ display: 'none' }} aria-hidden="true">
                                     <label htmlFor="zw-company-website">Leave blank</label>
-                                    <input
-                                        id="zw-company-website"
-                                        type="text"
-                                        value={honeypot}
-                                        onChange={(e) => setHoneypot(e.target.value)}
-                                        tabIndex={-1}
-                                        autoComplete="off"
-                                    />
+                                    <input id="zw-company-website" type="text" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" />
                                 </div>
 
                                 <div className="zw-field">
                                     <label className="zw-label" htmlFor="zw-name">Full name *</label>
-                                    <input
-                                        id="zw-name"
-                                        name="name"
-                                        type="text"
-                                        className="zw-input"
-                                        autoComplete="name"
-                                        value={name}
-                                        onChange={(e) => setName(e.target.value)}
-                                        aria-invalid={Boolean(errors.name)}
-                                        aria-describedby={errors.name ? 'zw-name-err' : undefined}
-                                        required
-                                    />
+                                    <input id="zw-name" name="name" type="text" className="zw-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'zw-name-err' : undefined} required />
                                     {errors.name && <span id="zw-name-err" className="zw-field-error">{errors.name}</span>}
                                 </div>
 
                                 <div className="zw-field">
-                                    <label className="zw-label" htmlFor="zw-email">Work or personal email *</label>
-                                    <input
-                                        id="zw-email"
-                                        name="email"
-                                        type="email"
-                                        className="zw-input"
-                                        autoComplete="email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        aria-invalid={Boolean(errors.email)}
-                                        aria-describedby={errors.email ? 'zw-email-err' : undefined}
-                                        required
-                                    />
+                                    <label className="zw-label" htmlFor="zw-email">Email *</label>
+                                    <input id="zw-email" name="email" type="email" className="zw-input" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'zw-email-err' : undefined} required />
                                     {errors.email && <span id="zw-email-err" className="zw-field-error">{errors.email}</span>}
                                 </div>
 
                                 <div className="zw-field">
                                     <label className="zw-label" htmlFor="zw-org">Organization (optional)</label>
-                                    <input
-                                        id="zw-org"
-                                        name="organization"
-                                        type="text"
-                                        className="zw-input"
-                                        autoComplete="organization"
-                                        value={organization}
-                                        onChange={(e) => setOrganization(e.target.value)}
-                                    />
+                                    <input id="zw-org" name="organization" type="text" className="zw-input" autoComplete="organization" value={organization} onChange={(e) => setOrganization(e.target.value)} />
                                 </div>
 
                                 <div className="zw-field">
                                     <label className="zw-label" htmlFor="zw-topic">Topic</label>
-                                    <select
-                                        id="zw-topic"
-                                        name="topic"
-                                        className="zw-select"
-                                        value={topic}
-                                        onChange={(e) => setTopic(e.target.value)}
-                                    >
+                                    <select id="zw-topic" name="topic" className="zw-select" value={topic} onChange={(e) => setTopic(e.target.value)}>
                                         <option value="General Inquiry">General Inquiry</option>
                                         <option value="Solutions Information">Solutions Information</option>
                                         <option value="Partnership">Partnership</option>
@@ -271,136 +207,101 @@ export default function ContactPage() {
 
                                 <div className="zw-field">
                                     <label className="zw-label" htmlFor="zw-message">Message *</label>
-                                    <textarea
-                                        id="zw-message"
-                                        name="message"
-                                        rows={5}
-                                        className="zw-textarea"
-                                        value={message}
-                                        onChange={(e) => setMessage(e.target.value)}
-                                        aria-invalid={Boolean(errors.message)}
-                                        aria-describedby={errors.message ? 'zw-message-err' : undefined}
-                                        required
-                                    />
+                                    <textarea id="zw-message" name="message" rows={4} className="zw-textarea" value={message} onChange={(e) => setMessage(e.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'zw-message-err' : undefined} required />
                                     {errors.message && <span id="zw-message-err" className="zw-field-error">{errors.message}</span>}
                                 </div>
 
                                 <div>
                                     <label className="zw-checkbox-row" htmlFor="zw-consent">
-                                        <input
-                                            id="zw-consent"
-                                            type="checkbox"
-                                            checked={consent}
-                                            onChange={(e) => setConsent(e.target.checked)}
-                                            aria-invalid={Boolean(errors.consent)}
-                                            aria-describedby={errors.consent ? 'zw-consent-err' : undefined}
-                                        />
-                                        <span>
-                                            I acknowledge the{' '}
-                                            <Link to="/privacy-policy">Privacy Policy</Link> draft regarding how inquiry details should be handled. *
-                                        </span>
+                                        <input id="zw-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? 'zw-consent-err' : undefined} />
+                                        <span>I acknowledge the <Link to="/privacy-policy">Privacy Policy</Link> notice regarding how inquiry details are handled. *</span>
                                     </label>
                                     {errors.consent && <span id="zw-consent-err" className="zw-field-error" style={{ display: 'block', marginTop: '6px' }}>{errors.consent}</span>}
                                 </div>
 
                                 <div>
-                                    <button type="submit" className="zw-btn zw-btn--primary" disabled={submitting}>
-                                        <Send size={16} aria-hidden="true" />
-                                        <span>{submitting ? 'Submitting…' : 'Prepare / Send Inquiry'}</span>
-                                    </button>
+                                    <motion.button type="submit" className="zw-btn zw-btn--primary" disabled={submitting} whileTap={{ scale: 0.96 }} transition={SOFT}>
+                                        <Send size={15} aria-hidden="true" />
+                                        <span>{submitting ? 'Sending…' : SITE_CONFIG.formEndpoint ? 'Send Inquiry' : 'Prepare Inquiry'}</span>
+                                    </motion.button>
                                 </div>
                             </form>
 
                             {summaryText && (
-                                <div style={{ marginTop: '12px', paddingTop: '16px', borderTop: '1px solid var(--zw-border)' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-                                        <strong style={{ fontSize: '0.88rem', color: 'var(--zw-navy)' }}>Formatted Inquiry Summary</strong>
-                                        <button type="button" className="zw-btn zw-btn--secondary zw-btn--sm" onClick={handleCopy}>
-                                            {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                                            <span>{copied ? 'Copied' : 'Copy text'}</span>
-                                        </button>
+                                <div style={{ marginTop: '14px', paddingTop: '16px', borderTop: '1px solid var(--zw-rule)' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '10px' }}>
+                                        <strong style={{ fontSize: '0.84rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Prepared Inquiry</strong>
+                                        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                                            <a href={mailtoUrl} className="zw-btn zw-btn--primary zw-btn--sm">
+                                                <Mail size={14} aria-hidden="true" />
+                                                <span>Open in Email App</span>
+                                            </a>
+                                            <button type="button" className="zw-btn zw-btn--secondary zw-btn--sm" onClick={handleCopy}>
+                                                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                                                <span>{copied ? 'Copied' : 'Copy text'}</span>
+                                            </button>
+                                        </div>
                                     </div>
-                                    <pre
-                                        style={{
-                                            margin: 0,
-                                            padding: '14px',
-                                            background: 'var(--zw-mist)',
-                                            borderRadius: '10px',
-                                            border: '1px solid var(--zw-border)',
-                                            fontSize: '0.84rem',
-                                            whiteSpace: 'pre-wrap',
-                                            color: 'var(--zw-ink)',
-                                            fontFamily: 'inherit',
-                                        }}
-                                    >
+                                    <pre style={{ margin: 0, padding: '14px', background: 'rgba(255,255,255,0.55)', borderRadius: '10px', border: '1px solid var(--zw-rule)', fontSize: '0.84rem', whiteSpace: 'pre-wrap', fontFamily: 'inherit' }}>
                                         {summaryText}
                                     </pre>
                                 </div>
                             )}
-                        </div>
+                        </StudioReveal>
 
-                        {/* Contact Details Placeholders */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <div className="zw-card zw-card--static zw-card--accent-teal">
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                                    <h2 className="zw-h2" style={{ fontSize: '1.35rem' }}>Business details</h2>
-                                    <span className="zw-placeholder-badge">
-                                        <Edit3 size={11} aria-hidden="true" />
-                                        Editable
-                                    </span>
-                                </div>
+                        <StudioReveal delay={0.1} className="zw-obsidian-card">
+                            <span className="zw-status-pill">
+                                <span className="zw-pulse-dot" style={{ color: '#42C4B2' }} aria-hidden="true" />
+                                Verified Business Contact
+                            </span>
+                            <h2 className="zw-h2" style={{ fontSize: '1.7rem' }}>Direct lines</h2>
 
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', marginTop: '6px' }}>
-                                    <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                                        <div className="zw-icon-chip zw-icon-chip--teal" aria-hidden="true"><Mail size={19} /></div>
-                                        <div>
-                                            <div style={{ fontWeight: 600, color: 'var(--zw-navy)', fontSize: '0.92rem' }}>Email</div>
-                                            {hasVerifiedEmail ? (
-                                                <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
-                                            ) : (
-                                                <span style={{ color: 'var(--zw-muted)', fontSize: '0.93rem' }}>{SITE_CONFIG.contact.email}</span>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                                        <div className="zw-icon-chip zw-icon-chip--blue" aria-hidden="true"><Phone size={19} /></div>
-                                        <div>
-                                            <div style={{ fontWeight: 600, color: 'var(--zw-navy)', fontSize: '0.92rem' }}>Phone</div>
-                                            {hasVerifiedPhone ? (
-                                                <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}>{SITE_CONFIG.contact.phone}</a>
-                                            ) : (
-                                                <span style={{ color: 'var(--zw-muted)', fontSize: '0.93rem' }}>{SITE_CONFIG.contact.phone}</span>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                                        <div className="zw-icon-chip zw-icon-chip--navy" aria-hidden="true"><MapPin size={19} /></div>
-                                        <div>
-                                            <div style={{ fontWeight: 600, color: 'var(--zw-navy)', fontSize: '0.92rem' }}>Office Address</div>
-                                            <span style={{ color: hasVerifiedAddress ? 'var(--zw-body)' : 'var(--zw-muted)', fontSize: '0.93rem' }}>
-                                                {SITE_CONFIG.contact.address}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                                        <div className="zw-icon-chip zw-icon-chip--gold" aria-hidden="true"><Clock size={19} /></div>
-                                        <div>
-                                            <div style={{ fontWeight: 600, color: 'var(--zw-navy)', fontSize: '0.92rem' }}>Business Hours</div>
-                                            <span style={{ color: hasVerifiedHours ? 'var(--zw-body)' : 'var(--zw-muted)', fontSize: '0.93rem' }}>
-                                                {SITE_CONFIG.contact.businessHours}
-                                            </span>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '6px' }}>
+                                <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                                    <div className="zw-icon-chip zw-icon-chip--teal" aria-hidden="true"><Phone size={17} /></div>
+                                    <div>
+                                        <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.5)' }}>Phone</div>
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '4px' }}>
+                                            {SITE_CONFIG.contact.phones.map((phone) => (
+                                                <a key={phone} href={`tel:${phone}`} style={{ color: '#FFFFFF', fontSize: '1.05rem', fontWeight: 500 }}>{phone}</a>
+                                            ))}
                                         </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div className="zw-alert zw-alert--info">
-                                <strong>Owner Checklist:</strong> Update <code>siteUrl</code>, <code>contact</code>, <code>legalName</code>, and <code>socialLinks</code> inside <code>src/data/siteConfig.js</code>, then set <code>showPlaceholderNotice: false</code> once all verified business details are complete.
+                                <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                                    <div className="zw-icon-chip zw-icon-chip--blue" aria-hidden="true"><Mail size={17} /></div>
+                                    <div>
+                                        <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.5)' }}>Email</div>
+                                        <a href={`mailto:${SITE_CONFIG.contact.email}`} style={{ color: '#FFFFFF', fontSize: '1rem', fontWeight: 500 }}>{SITE_CONFIG.contact.email}</a>
+                                    </div>
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                                    <div className="zw-icon-chip zw-icon-chip--gold" aria-hidden="true"><MapPin size={17} /></div>
+                                    <div>
+                                        <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.5)' }}>Address</div>
+                                        <span style={{ color: 'rgba(243,241,236,0.9)', fontSize: '0.96rem' }}>{SITE_CONFIG.contact.address}</span>
+                                    </div>
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                                    <div className="zw-icon-chip zw-icon-chip--navy" aria-hidden="true"><Globe size={17} /></div>
+                                    <div>
+                                        <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.5)' }}>Website</div>
+                                        <a href={SITE_CONFIG.siteUrl}>{SITE_CONFIG.domain}</a>
+                                    </div>
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                                    <div className="zw-icon-chip" style={{ background: 'rgba(255,255,255,0.1)', color: '#F3F1EC' }} aria-hidden="true"><Clock size={17} /></div>
+                                    <div>
+                                        <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.5)' }}>Business Hours</div>
+                                        <span style={{ color: hasVerifiedHours ? '#FFFFFF' : 'rgba(243,241,236,0.65)', fontSize: '0.94rem' }}>{SITE_CONFIG.contact.businessHours}</span>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        </StudioReveal>
                     </div>
                 </div>
             </section>

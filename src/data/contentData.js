@@ -1,65 +1,64 @@
 /**
  * ZenithWay Solutions — Page Metadata & Editable Content Modules
  *
- * Notice: No legacy products, customer names, testimonials, metrics,
- * certifications, or unverified service claims are included here.
- * Any section marked with `placeholder: true` or bracketed `[EDIT: ...]`
- * text is an intentional editable slot for the site owner to confirm.
+ * Notice: No fabricated services, customer names, testimonials, statistics,
+ * certifications, or unsupported claims are included here. Bracketed entries
+ * are intentional editable placeholders for the site owner to confirm.
  */
 
 export const PAGE_META = {
     home: {
         path: '/',
-        title: 'ZenithWay Solutions — Your Path to What’s Next',
+        title: 'ZenithWay Solutions — Your path to what’s next.',
         description:
-            'Official website for ZenithWay Solutions. Explore our structured approach, planned solutions, and contact options to start a conversation.',
+            'Official website of ZenithWay Solutions (formerly SignBridge) at zenithway.online. Explore our approach, editable solutions framework, and verified Erode contact details.',
     },
     solutions: {
         path: '/solutions',
         title: 'Solutions | ZenithWay Solutions',
         description:
-            'Overview of ZenithWay Solutions offerings, focus areas, and engagement structure. Confirm exact service lines with the site owner prior to launch.',
+            'Overview of ZenithWay Solutions offerings and engagement framework. Bracketed placeholders mark service details awaiting owner confirmation.',
     },
     about: {
         path: '/about',
         title: 'About Us | ZenithWay Solutions',
         description:
-            'Learn about ZenithWay Solutions, our brand principles, visual identity, and commitment to clear, thoughtful delivery.',
+            'Learn about ZenithWay Solutions, formerly SignBridge—our brand identity, tagline, transition to zenithway.online, and Erode contact location.',
     },
     approach: {
         path: '/approach',
         title: 'Our Approach | ZenithWay Solutions',
         description:
-            'Discover how ZenithWay Solutions moves from discovery and planning through execution, quality review, and ongoing support.',
+            'See how ZenithWay Solutions organizes work from discovery and planning through execution, quality checks, and ongoing care.',
     },
     contact: {
         path: '/contact',
         title: 'Contact | ZenithWay Solutions',
         description:
-            'Get in touch with ZenithWay Solutions. Send an inquiry or view business contact details and office placeholders.',
+            'Contact ZenithWay Solutions at 9715915555, 9842253267, or signbridge.aiauto@gmail.com. Located at 188/2, Kokkarayanpettai, Pappalayam, Erode.',
     },
     privacy: {
         path: '/privacy-policy',
         title: 'Privacy Policy | ZenithWay Solutions',
         description:
-            'Draft privacy policy template for ZenithWay Solutions covering website inquiries, data handling, and editable legal placeholders.',
+            'Draft privacy policy template for ZenithWay Solutions (zenithway.online) covering inquiries, contact details, and editable legal placeholders.',
     },
     terms: {
         path: '/terms-of-use',
         title: 'Terms of Use | ZenithWay Solutions',
         description:
-            'Draft terms of use template for the ZenithWay Solutions website with editable legal jurisdiction and contact placeholders.',
+            'Draft terms of use template for the ZenithWay Solutions website at zenithway.online with editable legal jurisdiction placeholders.',
     },
     accessibility: {
         path: '/accessibility',
         title: 'Accessibility Statement | ZenithWay Solutions',
         description:
-            'Learn about accessibility standards, keyboard navigation, contrast, and responsive design practices on the ZenithWay Solutions website.',
+            'Accessibility commitment and implemented practices on zenithway.online, with verified contact channels for reporting barriers.',
     },
     notFound: {
         path: '/404',
         title: 'Page Not Found | ZenithWay Solutions',
-        description: 'The requested page could not be found on the ZenithWay Solutions website.',
+        description: 'The requested page could not be found on zenithway.online.',
         noindex: true,
     },
 };
@@ -141,7 +140,7 @@ export const CORE_PRINCIPLES = [
         id: 'transparency',
         title: 'Honest Communication',
         description:
-            'We keep claims grounded in confirmed facts—clearly distinguishing verified details from items still in review.',
+            'We keep claims grounded in confirmed facts—clearly distinguishing verified details from items awaiting owner review.',
         accent: 'gold',
     },
 ];
@@ -157,7 +156,7 @@ export const APPROACH_STEPS = [
         step: '02',
         title: 'Plan',
         description:
-            'Organize priorities, milestones, responsibilities, and measurable acceptance criteria with clear owners.',
+            'Organize priorities, milestones, responsibilities, and clear acceptance criteria with defined owners.',
     },
     {
         step: '03',
@@ -175,23 +174,23 @@ export const APPROACH_STEPS = [
 
 export const APPROACH_FAQS = [
     {
-        question: 'How do we initiate a conversation with ZenithWay Solutions?',
+        question: 'Is ZenithWay Solutions the same company as SignBridge?',
         answer:
-            'Visit the Contact page to submit an inquiry brief or use the verified contact channels once published by the site owner in siteConfig.js.',
+            'Yes. ZenithWay Solutions (formerly SignBridge) is our updated brand identity at zenithway.online. Existing phone numbers, email, and our Erode address remain active so current contacts can reach us without interruption.',
+    },
+    {
+        question: 'How can we contact ZenithWay Solutions directly?',
+        answer:
+            'Call 9715915555 or 9842253267, email signbridge.aiauto@gmail.com, or visit the Contact page to prepare an inquiry message.',
     },
     {
         question: 'Are the solution categories on this preview final?',
         answer:
-            'No. Items displayed inside square brackets such as [Solution Area One — Confirm Title] are intentional editable placeholders so ZenithWay Solutions can publish only accurate, confirmed services without fabricated claims.',
+            'Bracketed items such as [Solution Area One — Confirm Title] are intentional editable placeholders so ZenithWay Solutions can publish only accurate, confirmed services without fabricated claims.',
     },
     {
-        question: 'Which locations and industries does ZenithWay Solutions serve?',
+        question: 'Does this website include fabricated testimonials or certifications?',
         answer:
-            'Confirmed service regions and primary industries should be entered in the site configuration ([SERVICE_LOCATIONS]) and reflected on the Solutions and About pages prior to launch.',
-    },
-    {
-        question: 'Does this website include verified client testimonials or certifications?',
-        answer:
-            'Not yet. No quotes, customer logos, awards, statistics, or certifications have been fabricated. Verified stories and credentials can be added when approved for publication.',
+            'No. No quotes, customer names, ratings, statistics, or certifications have been invented. Verified stories and credentials can be added once approved for publication.',
     },
 ];

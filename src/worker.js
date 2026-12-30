@@ -1,8 +1,17 @@
 /**
- * Cloudflare Worker Entry Point for ZenithWay Solutions
- * Serves static assets, enforces security headers, and applies single-hop
- * 301 redirects from deprecated legacy URLs to their closest relevant pages.
+ * Cloudflare Worker Entry Point for ZenithWay Solutions (zenithway.online)
+ * Handles single-hop 301 redirects from legacy domains (signbridge.click) and
+ * deprecated URLs directly to their canonical destination on zenithway.online.
  */
+
+const CANONICAL_ORIGIN = 'https://zenithway.online';
+
+const LEGACY_HOSTS = new Set([
+    'signbridge.click',
+    'www.signbridge.click',
+    'orders.signbridge.click',
+    'www.zenithway.online',
+]);
 
 const EXACT_REDIRECTS = new Map([
     ['/products', '/solutions'],
@@ -31,25 +40,41 @@ const SECURITY_HEADERS = {
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https:;",
 };
 
+function resolveMappedPath(cleanPath, hostname) {
+    if (hostname === 'orders.signbridge.click') {
+        return '/';
+    }
+    if (EXACT_REDIRECTS.has(cleanPath)) {
+        return EXACT_REDIRECTS.get(cleanPath);
+    }
+    for (const rule of PREFIX_REDIRECTS) {
+        if (cleanPath.startsWith(rule.prefix)) {
+            return rule.target;
+        }
+    }
+    return null;
+}
+
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
+        const hostname = url.hostname.toLowerCase();
         const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+        const mappedPath = resolveMappedPath(cleanPath, hostname);
 
-        // 1. Direct single-hop 301 redirects from legacy URLs
-        if (EXACT_REDIRECTS.has(cleanPath)) {
-            const destination = new URL(EXACT_REDIRECTS.get(cleanPath), url.origin);
-            return Response.redirect(destination.toString(), 301);
+        // 1. Single-hop 301 redirect for legacy domains or www -> canonical origin + mapped path
+        if (LEGACY_HOSTS.has(hostname)) {
+            const finalPath = mappedPath || cleanPath;
+            const destination = `${CANONICAL_ORIGIN}${finalPath}${mappedPath ? '' : url.search}`;
+            return Response.redirect(destination, 301);
         }
 
-        for (const rule of PREFIX_REDIRECTS) {
-            if (cleanPath.startsWith(rule.prefix)) {
-                const destination = new URL(rule.target, url.origin);
-                return Response.redirect(destination.toString(), 301);
-            }
+        // 2. Single-hop 301 redirect for deprecated paths on the canonical domain
+        if (mappedPath) {
+            return Response.redirect(`${CANONICAL_ORIGIN}${mappedPath}`, 301);
         }
 
-        // 2. Serve static assets & per-route pre-rendered metadata HTML
+        // 3. Serve static assets & per-route pre-rendered metadata HTML
         if (env.ASSETS && typeof env.ASSETS.fetch === 'function') {
             let response = await env.ASSETS.fetch(request);
 

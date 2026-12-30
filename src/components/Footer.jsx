@@ -4,9 +4,6 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export default function Footer() {
     const year = new Date().getFullYear();
-    const hasVerifiedEmail = !SITE_CONFIG.contact.email.startsWith('[');
-    const hasVerifiedPhone = !SITE_CONFIG.contact.phone.startsWith('[');
-    const hasVerifiedAddress = !SITE_CONFIG.contact.address.startsWith('[');
     const activeSocials = Object.entries(SITE_CONFIG.socialLinks).filter(
         ([, url]) => typeof url === 'string' && url.startsWith('https://')
     );
@@ -28,7 +25,10 @@ export default function Footer() {
                             />
                         </Link>
                         <p style={{ maxWidth: '34ch', color: '#C7D7E6', fontSize: '0.94rem', lineHeight: 1.6 }}>
-                            {SITE_CONFIG.tagline}. Structured, accessible digital presentation built for clarity and owner verification.
+                            {SITE_CONFIG.tagline}
+                        </p>
+                        <p style={{ maxWidth: '34ch', color: '#9BB4CB', fontSize: '0.84rem', marginTop: '8px' }}>
+                            Formerly {SITE_CONFIG.formerName} · {SITE_CONFIG.domain}
                         </p>
                     </div>
 
@@ -53,48 +53,34 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="zw-footer__heading">Contact Details</h2>
+                        <h2 className="zw-footer__heading">Contact</h2>
                         <ul className="zw-footer__links">
                             <li>
-                                {hasVerifiedEmail ? (
-                                    <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
-                                ) : (
-                                    <span style={{ color: '#F0D089', fontSize: '0.88rem' }}>
-                                        Email: {SITE_CONFIG.contact.email}
-                                    </span>
-                                )}
+                                <a href={`mailto:${SITE_CONFIG.contact.email}`}>
+                                    {SITE_CONFIG.contact.email}
+                                </a>
                             </li>
-                            <li>
-                                {hasVerifiedPhone ? (
-                                    <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}>{SITE_CONFIG.contact.phone}</a>
-                                ) : (
-                                    <span style={{ color: '#F0D089', fontSize: '0.88rem' }}>
-                                        Phone: {SITE_CONFIG.contact.phone}
-                                    </span>
-                                )}
+                            {SITE_CONFIG.contact.phones.map((phone) => (
+                                <li key={phone}>
+                                    <a href={`tel:${phone}`}>{phone}</a>
+                                </li>
+                            ))}
+                            <li style={{ color: '#C7D7E6', fontSize: '0.9rem', lineHeight: 1.5 }}>
+                                {SITE_CONFIG.contact.address}
                             </li>
-                            <li>
-                                {hasVerifiedAddress ? (
-                                    <span style={{ color: '#C7D7E6', fontSize: '0.88rem' }}>{SITE_CONFIG.contact.address}</span>
-                                ) : (
-                                    <span style={{ color: '#F0D089', fontSize: '0.88rem' }}>
-                                        Location: {SITE_CONFIG.contact.address}
-                                    </span>
-                                )}
-                            </li>
-                            {activeSocials.length > 0 ? (
+                            {activeSocials.length > 0 &&
                                 activeSocials.map(([network, url]) => (
                                     <li key={network}>
-                                        <a href={url} target="_blank" rel="noopener noreferrer" style={{ textTransform: 'capitalize' }}>
+                                        <a
+                                            href={url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style={{ textTransform: 'capitalize' }}
+                                        >
                                             {network}
                                         </a>
                                     </li>
-                                ))
-                            ) : (
-                                <li style={{ color: '#B9CDDF', fontSize: '0.86rem' }}>
-                                    Social profiles: [Add verified URLs]
-                                </li>
-                            )}
+                                ))}
                         </ul>
                     </div>
                 </div>
