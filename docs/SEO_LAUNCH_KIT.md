@@ -90,6 +90,6 @@ Paste this clean footer link on **ToolSaga** (`toolsaga.in`), **LostPoll** (`pol
 ## 6. Social & GitHub Profile Alignment
 
 Update every profile to show **exact consistent branding** pointing to `https://zenithway.online/`:
-- **LinkedIn** (`https://www.linkedin.com/company/signbridgesurya`): Update company name to **ZenithWay Solutions**, tagline **“Your path to what’s next.”**, website `https://zenithway.online/`, location **Erode**.
-- **Instagram** (`https://www.instagram.com/sign_bridgee/`): Add bio line `ZenithWay Solutions (formerly SignBridge) — Software, AI, Cloud & IoT` and link `https://zenithway.online/`.
+- **LinkedIn** (`https://www.linkedin.com/company/zenithway`): Confirm company name is **ZenithWay Solutions**, tagline **“Your path to what’s next.”**, website `https://zenithway.online/`, location **Erode**.
+- **Instagram** (`https://www.instagram.com/zenithway.solutions`): Confirm bio line `ZenithWay Solutions (formerly SignBridge) — Software, AI, Cloud & IoT` and link `https://zenithway.online/`.
 - **GitHub** (`https://github.com/Suryamuruganvijayalakshmi/ZenithWay`): Set repo **Website** to `https://zenithway.online/` and add description matching the site.

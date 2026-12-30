@@ -47,10 +47,10 @@ export const SITE_CONFIG = {
 
     formEndpoint: import.meta.env?.VITE_CONTACT_ENDPOINT || '',
 
-    // Verified existing startup profiles migrated from former site
+    // Verified existing startup profiles
     socialLinks: {
-        instagram: 'https://www.instagram.com/sign_bridgee/',
-        linkedin: 'https://www.linkedin.com/company/signbridgesurya',
+        instagram: 'https://www.instagram.com/zenithway.solutions',
+        linkedin: 'https://www.linkedin.com/company/zenithway',
         github: 'https://github.com/Suryamuruganvijayalakshmi/ZenithWay',
     },
 
