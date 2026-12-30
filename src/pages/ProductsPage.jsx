@@ -86,12 +86,12 @@ export default function ProductsPage() {
                                                 <ArrowUpRight size={15} aria-hidden="true" />
                                             </a>
                                         ) : (
-                                            <Link to="/contact" className="zw-btn zw-btn--primary">
+                                            <Link to="/contact/" className="zw-btn zw-btn--primary">
                                                 <span>{product.ctaLabel}</span>
                                                 <ArrowRight size={15} aria-hidden="true" />
                                             </Link>
                                         )}
-                                        <Link to={`/products/${product.slug}`} className="zw-btn zw-btn--secondary">
+                                        <Link to={`/products/${product.slug}/`} className="zw-btn zw-btn--secondary">
                                             <span>View Specifications</span>
                                             <ArrowRight size={15} aria-hidden="true" />
                                         </Link>

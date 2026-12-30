@@ -9,9 +9,9 @@ export default function CtaBanner({
     heading = `Ready for what’s next?`,
     description = `Connect with ${SITE_CONFIG.name} (formerly ${SITE_CONFIG.formerName}) via ${SITE_CONFIG.contact.email}, or call 9715915555 / 9842253267.`,
     primaryLabel = 'Contact Us',
-    primaryTo = '/contact',
+    primaryTo = '/contact/',
     secondaryLabel = 'Our Approach',
-    secondaryTo = '/approach',
+    secondaryTo = '/approach/',
 }) {
     return (
         <section className="zw-section">

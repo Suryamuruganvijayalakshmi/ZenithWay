@@ -26,7 +26,7 @@ export default function NotFoundPage() {
                             <ArrowLeft size={15} aria-hidden="true" />
                             <span>Back to Home</span>
                         </Link>
-                        <Link to="/solutions" className="zw-btn zw-btn--secondary">
+                        <Link to="/solutions/" className="zw-btn zw-btn--secondary">
                             <span>Explore Solutions</span>
                             <ArrowRight size={15} aria-hidden="true" />
                         </Link>

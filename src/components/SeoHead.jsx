@@ -25,10 +25,17 @@ function upsertLink(rel, href) {
 }
 
 /**
- * Updates document title, meta description, canonical URL, Open Graph,
- * Twitter Card metadata, robots directive, and verified-only JSON-LD.
+ * Updates document title, meta description, canonical URL (trailing-slash 200 OK),
+ * Open Graph, Twitter Card metadata, robots directive, and verified-only JSON-LD.
  */
-export default function SeoHead({ title, description, path = '/', noindex = false }) {
+export default function SeoHead({
+    title,
+    description,
+    path = '/',
+    noindex = false,
+    ogType = 'website',
+    imagePath = null,
+}) {
     useEffect(() => {
         document.title = title;
 
@@ -37,7 +44,7 @@ export default function SeoHead({ title, description, path = '/', noindex = fals
 
         // Open Graph metadata
         upsertMeta('property', 'og:site_name', SITE_CONFIG.name);
-        upsertMeta('property', 'og:type', 'website');
+        upsertMeta('property', 'og:type', ogType);
         upsertMeta('property', 'og:title', title);
         upsertMeta('property', 'og:description', description);
 
@@ -51,12 +58,16 @@ export default function SeoHead({ title, description, path = '/', noindex = fals
 
         if (canonicalUrl) {
             upsertMeta('property', 'og:url', canonicalUrl);
-            const ogImageAbsolute = `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}${SITE_CONFIG.ogImagePath}`;
+            const ogImageAbsolute = `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}${
+                imagePath || SITE_CONFIG.ogImagePath
+            }`;
             upsertMeta('property', 'og:image', ogImageAbsolute);
             upsertMeta('name', 'twitter:image', ogImageAbsolute);
+        } else {
+            document.head.querySelector('meta[property="og:url"]')?.remove();
         }
 
-        // Verified-only structured data JSON-LD
+        // Verified-only Organization & WebSite JSON-LD
         const ldId = 'zenithway-jsonld';
         let scriptEl = document.getElementById(ldId);
         if (!scriptEl) {
@@ -66,7 +77,7 @@ export default function SeoHead({ title, description, path = '/', noindex = fals
             document.head.appendChild(scriptEl);
         }
         scriptEl.textContent = JSON.stringify(getVerifiedStructuredData());
-    }, [title, description, path, noindex]);
+    }, [title, description, path, noindex, ogType, imagePath]);
 
     return null;
 }

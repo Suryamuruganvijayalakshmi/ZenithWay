@@ -38,8 +38,8 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/products" element={<ProductsPage />} />
-                    <Route path="/products/nfc-business-card" element={<Navigate to="/products/nfc-smart-card" replace />} />
-                    <Route path="/products/nfc-portfolio-card" element={<Navigate to="/products/nfc-smart-card" replace />} />
+                    <Route path="/products/nfc-business-card" element={<Navigate to="/products/nfc-smart-card/" replace />} />
+                    <Route path="/products/nfc-portfolio-card" element={<Navigate to="/products/nfc-smart-card/" replace />} />
                     <Route path="/products/:slug" element={<ProductDetailPage />} />
                     <Route path="/solutions" element={<SolutionsPage />} />
                     <Route path="/about" element={<AboutPage />} />

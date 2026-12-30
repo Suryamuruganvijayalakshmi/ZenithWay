@@ -1,6 +1,7 @@
 /**
  * ZenithWay Solutions — Central Site Configuration
  * Formerly SignBridge · Official domain: zenithway.online
+ * Canonical URL convention: trailing slash (matches Cloudflare Assets 200 OK).
  */
 
 export const SITE_CONFIG = {
@@ -18,10 +19,12 @@ export const SITE_CONFIG = {
     logoLightPath: '/images/zenithway-solutions-logo-light.svg',
     ogImagePath: '/images/zenithway-og-card.svg',
 
+    // Note: confirm final legal entity, governing jurisdiction, and effective date with counsel
     legalName: 'ZenithWay Solutions',
     jurisdiction: 'Erode, Tamil Nadu, India',
     legalEffectiveDate: '2026-12-30',
 
+    // Confirmed business contact details (verbatim — no fabricated postal code, state, or country in JSON-LD)
     contact: {
         email: 'signbridge.aiauto@gmail.com',
         phones: ['9715915555', '9842253267'],
@@ -43,12 +46,23 @@ export const SITE_CONFIG = {
     showRebrandBanner: false,
 };
 
+/**
+ * Returns the final 200 OK canonical URL with trailing slash (matches
+ * Cloudflare Workers Static Assets `html_handling: "auto-trailing-slash"`).
+ */
 export function getCanonicalUrl(path = '/') {
     const base = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-    return normalizedPath === '/' ? `${base}/` : `${base}${normalizedPath}`;
+    const cleaned = String(path || '/').split('?')[0].split('#')[0];
+    if (cleaned === '/' || cleaned === '') return `${base}/`;
+    const withLeading = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+    return withLeading.endsWith('/') ? `${base}${withLeading}` : `${base}${withLeading}/`;
 }
 
+/**
+ * Builds verified-only Organization & WebSite JSON-LD structured data.
+ * Uses only confirmed details: omits postalCode, addressRegion, addressCountry,
+ * ratings, reviews, and unverified claims.
+ */
 export function getVerifiedStructuredData() {
     const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
 
@@ -56,6 +70,7 @@ export function getVerifiedStructuredData() {
         '@type': 'Organization',
         '@id': `${baseUrl}/#organization`,
         name: SITE_CONFIG.name,
+        alternateName: SITE_CONFIG.formerName,
         slogan: SITE_CONFIG.tagline,
         description: SITE_CONFIG.studioSummary,
         url: `${baseUrl}/`,

@@ -151,9 +151,9 @@ export default function ErrandHero() {
         >
           <nav aria-label="Hero primary links">
             <Link to="/#capabilities">Capabilities</Link>
-            <Link to="/products">Products</Link>
+            <Link to="/products/">Products</Link>
             <Link to="/#research">R&amp;D Lab</Link>
-            <Link to="/about">About</Link>
+            <Link to="/about/">About</Link>
           </nav>
           <Link
             to="/"
@@ -170,7 +170,7 @@ export default function ErrandHero() {
           </Link>
           <nav className="er-nav-end" aria-label="Hero contact links">
             <a href="tel:9715915555">9715915555</a>
-            <Link to="/contact">Contact</Link>
+            <Link to="/contact/">Contact</Link>
           </nav>
         </motion.header>
 

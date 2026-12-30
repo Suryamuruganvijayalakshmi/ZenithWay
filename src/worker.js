@@ -25,8 +25,8 @@ const AUTHORITATIVE_PACKS = Object.freeze({
 });
 
 const EXACT_REDIRECTS = new Map([
-    ['/products/nfc-business-card', '/products/nfc-smart-card'],
-    ['/products/nfc-portfolio-card', '/products/nfc-smart-card'],
+    ['/products/nfc-business-card', '/products/nfc-smart-card/'],
+    ['/products/nfc-portfolio-card', '/products/nfc-smart-card/'],
     ['/owner', '/'],
     ['/portal', '/'],
     ['/orders', '/'],
@@ -213,9 +213,9 @@ export default {
         // 2. Single-hop 301 redirect for legacy domains / www -> zenithway.online
         const mappedPath = resolveMappedPath(cleanPath, hostname);
         if (LEGACY_HOSTS.has(hostname)) {
-            const finalPath = mappedPath || cleanPath;
+            const normalizedPath = mappedPath || (cleanPath === '/' ? '/' : `${cleanPath}/`);
             return Response.redirect(
-                `${CANONICAL_ORIGIN}${finalPath}${mappedPath ? '' : url.search}`,
+                `${CANONICAL_ORIGIN}${normalizedPath}${mappedPath ? '' : url.search}`,
                 301
             );
         }

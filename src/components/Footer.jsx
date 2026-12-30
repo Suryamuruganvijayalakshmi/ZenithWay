@@ -32,11 +32,11 @@ export default function Footer({ onReplayIntro }) {
                     <div>
                         <h2 className="zw-footer__heading">Products &amp; Expertise</h2>
                         <ul className="zw-footer__links">
-                            <li><Link to="/products">All Products</Link></li>
-                            <li><Link to="/products/nfc-smart-card">NFC Smart Card</Link></li>
-                            <li><Link to="/products/farmcargo">FarmCargo</Link></li>
-                            <li><Link to="/products/toolsaga">ToolSaga</Link></li>
-                            <li><Link to="/products/lostpoll">LostPoll</Link></li>
+                            <li><Link to="/products/">All Products</Link></li>
+                            <li><Link to="/products/nfc-smart-card/">NFC Smart Card</Link></li>
+                            <li><Link to="/products/farmcargo/">FarmCargo</Link></li>
+                            <li><Link to="/products/toolsaga/">ToolSaga</Link></li>
+                            <li><Link to="/products/lostpoll/">LostPoll</Link></li>
                             <li><Link to="/#capabilities">Software &amp; AI</Link></li>
                         </ul>
                     </div>
@@ -54,9 +54,9 @@ export default function Footer({ onReplayIntro }) {
                                     LinkedIn
                                 </a>
                             </li>
-                            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-                            <li><Link to="/terms-of-use">Terms of Use</Link></li>
-                            <li><Link to="/accessibility">Accessibility</Link></li>
+                            <li><Link to="/privacy-policy/">Privacy Policy</Link></li>
+                            <li><Link to="/terms-of-use/">Terms of Use</Link></li>
+                            <li><Link to="/accessibility/">Accessibility</Link></li>
                         </ul>
                     </div>
 

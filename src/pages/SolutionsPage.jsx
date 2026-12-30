@@ -69,11 +69,11 @@ export default function SolutionsPage() {
                     </div>
 
                     <div style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                        <Link to="/products" className="zw-btn zw-btn--primary">
+                        <Link to="/products/" className="zw-btn zw-btn--primary">
                             <span>Explore Products</span>
                             <ArrowRight size={15} aria-hidden="true" />
                         </Link>
-                        <Link to="/approach" className="zw-btn zw-btn--secondary">
+                        <Link to="/approach/" className="zw-btn zw-btn--secondary">
                             <span>View Our 8-Step Process</span>
                             <ArrowRight size={15} aria-hidden="true" />
                         </Link>

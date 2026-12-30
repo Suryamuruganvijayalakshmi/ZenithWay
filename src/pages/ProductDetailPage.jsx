@@ -79,7 +79,9 @@ export default function ProductDetailPage() {
             <SeoHead
                 title={`${product.name} | ${SITE_CONFIG.name}`}
                 description={product.shortDescription}
-                path={`/products/${product.slug}`}
+                path={`/products/${product.slug}/`}
+                ogType={product.hasCheckout ? 'product' : 'website'}
+                imagePath={product.image}
             />
 
             <section className="zw-page-hero">
@@ -119,12 +121,12 @@ export default function ProductDetailPage() {
                                         <ArrowUpRight size={16} aria-hidden="true" />
                                     </a>
                                 ) : (
-                                    <Link to="/contact" className="zw-btn zw-btn--primary">
+                                    <Link to="/contact/" className="zw-btn zw-btn--primary">
                                         <Mail size={16} aria-hidden="true" />
                                         <span>{product.ctaLabel}</span>
                                     </Link>
                                 )}
-                                <Link to="/products" className="zw-btn zw-btn--secondary">
+                                <Link to="/products/" className="zw-btn zw-btn--secondary">
                                     <ArrowLeft size={15} aria-hidden="true" />
                                     <span>All Products</span>
                                 </Link>
@@ -303,7 +305,7 @@ export default function ProductDetailPage() {
                                 <h2 className="zw-h3" style={{ fontSize: '1.6rem' }}>{other.name}</h2>
                                 <p style={{ color: 'rgba(243,241,236,0.75)', fontSize: '0.94rem' }}>{other.shortDescription}</p>
                                 <div>
-                                    <Link to={`/products/${other.slug}`} className="zw-btn zw-btn--gold zw-btn--sm">
+                                    <Link to={`/products/${other.slug}/`} className="zw-btn zw-btn--gold zw-btn--sm">
                                         <span>Explore {other.name}</span>
                                         <ArrowRight size={14} aria-hidden="true" />
                                     </Link>

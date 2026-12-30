@@ -214,7 +214,7 @@ export default function ContactPage() {
                                 <div>
                                     <label className="zw-checkbox-row" htmlFor="zw-consent">
                                         <input id="zw-consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? 'zw-consent-err' : undefined} />
-                                        <span>I acknowledge the <Link to="/privacy-policy">Privacy Policy</Link> notice regarding how inquiry details are handled. *</span>
+                                        <span>I acknowledge the <Link to="/privacy-policy/">Privacy Policy</Link> notice regarding how inquiry details are handled. *</span>
                                     </label>
                                     {errors.consent && <span id="zw-consent-err" className="zw-field-error" style={{ display: 'block', marginTop: '6px' }}>{errors.consent}</span>}
                                 </div>

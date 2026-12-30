@@ -6,11 +6,11 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
 import { SOFT } from './MotionPrimitives.jsx';
 
 const NAV_ITEMS = [
-    { label: 'Products', to: '/products' },
-    { label: 'Solutions', to: '/solutions' },
-    { label: 'Approach', to: '/approach' },
-    { label: 'About', to: '/about' },
-    { label: 'Contact', to: '/contact' },
+    { label: 'Products', to: '/products/' },
+    { label: 'Solutions', to: '/solutions/' },
+    { label: 'Approach', to: '/approach/' },
+    { label: 'About', to: '/about/' },
+    { label: 'Contact', to: '/contact/' },
 ];
 
 export default function Navbar() {
@@ -71,7 +71,7 @@ export default function Navbar() {
                 </nav>
 
                 <div className="zw-header__actions">
-                    <Link to="/contact" className="zw-btn zw-btn--primary zw-btn--sm zw-btn--desktop">
+                    <Link to="/contact/" className="zw-btn zw-btn--primary zw-btn--sm zw-btn--desktop">
                         <span>Get in Touch</span>
                         <ArrowRight size={14} aria-hidden="true" />
                     </Link>

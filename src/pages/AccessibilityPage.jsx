@@ -49,7 +49,7 @@ export default function AccessibilityPage() {
                             <h2>Feedback &amp; Assistance</h2>
                             <p>
                                 If you encounter an accessibility barrier on this website, please contact {SITE_CONFIG.name} via the{' '}
-                                <Link to="/contact">Contact page</Link>, email{' '}
+                                <Link to="/contact/">Contact page</Link>, email{' '}
                                 <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>, or call{' '}
                                 <a href="tel:9715915555">9715915555</a> / <a href="tel:9842253267">9842253267</a>.
                             </p>
