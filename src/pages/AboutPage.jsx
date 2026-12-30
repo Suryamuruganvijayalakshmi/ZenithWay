@@ -1,10 +1,10 @@
 import React from 'react';
-import { Edit3, Globe, Building2, Sun } from 'lucide-react';
+import { Globe, Building2, Sun } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
 import { KineticHeading, StudioReveal } from '../components/MotionPrimitives.jsx';
-import { PAGE_META, CORE_PRINCIPLES } from '../data/contentData.js';
+import { PAGE_META, PHILOSOPHY_PILLARS } from '../data/contentData.js';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export default function AboutPage() {
@@ -22,14 +22,13 @@ export default function AboutPage() {
                         </span>
                         <KineticHeading as="h1" text={SITE_CONFIG.tagline} className="zw-h1" />
                         <p className="zw-lead">
-                            {SITE_CONFIG.name}, formerly {SITE_CONFIG.formerName}, is now online at{' '}
-                            <strong>{SITE_CONFIG.domain}</strong>. Explore our brand identity, transition notice, and verified contact details below.
+                            {SITE_CONFIG.name}, formerly {SITE_CONFIG.formerName}, is a software engineering, AI, cloud, and IoT startup based in Erode — now online at{' '}
+                            <strong>{SITE_CONFIG.domain}</strong>.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* Brand Identity Split */}
             <section className="zw-section" aria-labelledby="identity-heading">
                 <div className="zw-container">
                     <div className="zw-split">
@@ -37,7 +36,7 @@ export default function AboutPage() {
                             <span className="zw-eyebrow">Brand Identity</span>
                             <KineticHeading id="identity-heading" text="Globe, building, and forward path." className="zw-h2" />
                             <p style={{ color: 'var(--zw-body)' }}>
-                                The {SITE_CONFIG.name} logo joins a teal half-globe with a modern blue and gold office building anchored on deep navy—expressing perspective, dependability, and momentum.
+                                Our approved emblem joins a teal half-globe with a rising blue and gold office building anchored on deep navy—expressing global perspective, solid engineering structure, and forward momentum.
                             </p>
                             <div className="zw-grid-3" style={{ gap: '14px', marginTop: '8px' }}>
                                 <div className="zw-card zw-card--static" style={{ padding: '18px' }}>
@@ -72,7 +71,6 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Rebrand Transition Obsidian Section */}
             <section id="rebrand" className="zw-section zw-section--alt" aria-labelledby="rebrand-heading">
                 <div className="zw-container">
                     <StudioReveal className="zw-obsidian-card" style={{ maxWidth: '940px' }}>
@@ -84,86 +82,42 @@ export default function AboutPage() {
                             {SITE_CONFIG.name}, formerly {SITE_CONFIG.formerName}.
                         </h2>
                         <p style={{ color: 'rgba(243,241,236,0.78)' }}>
-                            Our web identity has moved from {SITE_CONFIG.formerName} to <strong>{SITE_CONFIG.name}</strong> at{' '}
-                            <strong>{SITE_CONFIG.domain}</strong>. Legacy links redirect in a single step to their closest matching pages so existing contacts reach us effortlessly.
+                            Our startup has transitioned from {SITE_CONFIG.formerName} to <strong>{SITE_CONFIG.name}</strong> at{' '}
+                            <strong>{SITE_CONFIG.domain}</strong>. All products, R&amp;D initiatives, phone numbers, email, and our Erode office remain the same.
                         </p>
                         <p style={{ color: 'rgba(243,241,236,0.78)', fontSize: '0.95rem' }}>
-                            Verified phone numbers: <a href="tel:9715915555">9715915555</a>, <a href="tel:9842253267">9842253267</a> · Email:{' '}
+                            Phone: <a href="tel:9715915555">9715915555</a>, <a href="tel:9842253267">9842253267</a> · Email:{' '}
                             <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a> · Address: {SITE_CONFIG.contact.address}
                         </p>
                     </StudioReveal>
                 </div>
             </section>
 
-            {/* Verified Details & Editable Profile Sections */}
-            <section className="zw-section" aria-labelledby="profile-heading">
+            <section className="zw-section">
                 <div className="zw-container">
-                    <div className="zw-section-header">
-                        <span className="zw-eyebrow">Organization Profile</span>
-                        <KineticHeading id="profile-heading" text="Verified details and editable slots." className="zw-h2" />
-                    </div>
-
                     <div className="zw-grid-2">
-                        <StudioReveal className="zw-card zw-card--static zw-card--accent-gold">
-                            <h3 className="zw-h3">Verified Location &amp; Contact</h3>
+                        <StudioReveal className="zw-card zw-card--static zw-card--accent-teal">
+                            <h2 className="zw-h3">What We Build</h2>
+                            <p style={{ color: 'var(--zw-body)' }}>
+                                {SITE_CONFIG.studioSummary}
+                            </p>
+                            <div className="zw-tag-row">
+                                {PHILOSOPHY_PILLARS.map((pillar) => (
+                                    <span key={pillar} className="zw-tag">{pillar}</span>
+                                ))}
+                            </div>
+                        </StudioReveal>
+
+                        <StudioReveal delay={0.08} className="zw-card zw-card--static zw-card--accent-gold">
+                            <h2 className="zw-h3">Studio Details</h2>
                             <p style={{ color: 'var(--zw-body)', fontSize: '0.96rem', lineHeight: 1.85 }}>
                                 <strong>Company:</strong> {SITE_CONFIG.name}<br />
                                 <strong>Address:</strong> {SITE_CONFIG.contact.address}<br />
                                 <strong>Phone:</strong> <a href="tel:9715915555">9715915555</a>, <a href="tel:9842253267">9842253267</a><br />
                                 <strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a><br />
-                                <strong>Service regions:</strong> {SITE_CONFIG.contact.serviceRegions}
+                                <strong>Website:</strong> <a href={SITE_CONFIG.siteUrl}>{SITE_CONFIG.domain}</a>
                             </p>
                         </StudioReveal>
-
-                        <StudioReveal delay={0.08} className="zw-card zw-card--static zw-card--accent-teal">
-                            <span className="zw-placeholder-badge" style={{ width: 'fit-content' }}>
-                                <Edit3 size={11} aria-hidden="true" />
-                                Editable Statement
-                            </span>
-                            <h3 className="zw-h3">Mission Statement</h3>
-                            <p style={{ color: 'var(--zw-body)' }}>
-                                [Insert ZenithWay Solutions’ confirmed mission statement describing who you serve and the value you deliver.]
-                            </p>
-                        </StudioReveal>
-
-                        <StudioReveal delay={0.14} className="zw-card zw-card--static zw-card--accent-blue">
-                            <span className="zw-placeholder-badge" style={{ width: 'fit-content' }}>
-                                <Edit3 size={11} aria-hidden="true" />
-                                Editable Statement
-                            </span>
-                            <h3 className="zw-h3">Company Story</h3>
-                            <p style={{ color: 'var(--zw-body)' }}>
-                                [Insert a brief, factual overview of how ZenithWay Solutions evolved, its core focus, and verified milestones.]
-                            </p>
-                        </StudioReveal>
-
-                        <StudioReveal delay={0.2} className="zw-card zw-card--static zw-card--accent-navy">
-                            <span className="zw-placeholder-badge" style={{ width: 'fit-content' }}>
-                                <Edit3 size={11} aria-hidden="true" />
-                                Editable Details
-                            </span>
-                            <h3 className="zw-h3">Leadership &amp; Team</h3>
-                            <p style={{ color: 'var(--zw-body)' }}>
-                                [Add verified leader names, roles, and concise biographies—or remove this section until profiles are ready.]
-                            </p>
-                        </StudioReveal>
-                    </div>
-                </div>
-            </section>
-
-            <section className="zw-section zw-section--alt" aria-labelledby="values-heading">
-                <div className="zw-container">
-                    <div className="zw-section-header">
-                        <span className="zw-eyebrow">Working Values</span>
-                        <KineticHeading id="values-heading" text="Principles guiding the work." className="zw-h2" />
-                    </div>
-                    <div className="zw-grid-4">
-                        {CORE_PRINCIPLES.map((item, idx) => (
-                            <StudioReveal key={item.id} delay={idx * 0.08} className={`zw-card zw-card--accent-${item.accent}`}>
-                                <h3 className="zw-h3">{item.title}</h3>
-                                <p style={{ fontSize: '0.94rem', color: 'var(--zw-muted)' }}>{item.description}</p>
-                            </StudioReveal>
-                        ))}
                     </div>
                 </div>
             </section>

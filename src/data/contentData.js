@@ -1,65 +1,63 @@
 /**
- * ZenithWay Solutions — Page Metadata & Editable Content Modules
- *
- * Notice: No fabricated services, customer names, testimonials, statistics,
- * certifications, or unsupported claims are included here. Bracketed entries
- * are intentional editable placeholders for the site owner to confirm.
+ * ZenithWay Solutions — Startup Content & SEO Metadata
+ * Migrated cleanly from the former SignBridge site and rebranded for
+ * ZenithWay Solutions (zenithway.online).
  */
 
 export const PAGE_META = {
     home: {
         path: '/',
-        title: 'ZenithWay Solutions — Your path to what’s next.',
+        title: 'ZenithWay Solutions — Software, AI, Cloud, IoT & Smart Products',
         description:
-            'Official website of ZenithWay Solutions (formerly SignBridge) at zenithway.online. Explore NFC Smart Card, FarmCargo, our approach, and verified Erode contact details.',
+            'ZenithWay Solutions (formerly SignBridge) builds NFC Smart Cards, FarmCargo agricultural procurement intelligence, AI systems, cloud software, IoT hardware, and rapid startup MVPs.',
     },
     products: {
         path: '/products',
         title: 'Products | ZenithWay Solutions',
         description:
-            'Explore ZenithWay Solutions products: contactless NFC Smart Card (₹199 / ₹349 / ₹499 packs via Razorpay) and FarmCargo agricultural procurement intelligence.',
+            'Explore ZenithWay Solutions products: contactless NFC Smart Card (₹199 / ₹349 / ₹499 packs) and FarmCargo agricultural procurement intelligence.',
     },
     solutions: {
         path: '/solutions',
-        title: 'Solutions | ZenithWay Solutions',
+        title: 'Capabilities & Solutions | ZenithWay Solutions',
         description:
-            'Overview of ZenithWay Solutions offerings and engagement framework. Bracketed placeholders mark service details awaiting owner confirmation.',
+            'Full-stack software engineering, AI & machine learning, cloud infrastructure, IoT & embedded systems, signal processing, and rapid product development by ZenithWay Solutions.',
     },
     about: {
         path: '/about',
         title: 'About Us | ZenithWay Solutions',
         description:
-            'Learn about ZenithWay Solutions, formerly SignBridge—our brand identity, tagline, transition to zenithway.online, and Erode contact location.',
+            'About ZenithWay Solutions, formerly SignBridge—engineering philosophy, brand identity, transition to zenithway.online, and Erode studio details.',
     },
     approach: {
         path: '/approach',
-        title: 'Our Approach | ZenithWay Solutions',
+        title: 'Our Process | ZenithWay Solutions',
         description:
-            'See how ZenithWay Solutions organizes work from discovery and planning through execution, quality checks, and ongoing care.',
+            'Our 8-step engineering process from problem discovery, research, and prototyping through production build, testing, MVP launch, and deployment.',
     },
     contact: {
         path: '/contact',
         title: 'Contact | ZenithWay Solutions',
         description:
-            'Contact ZenithWay Solutions at 9715915555, 9842253267, or signbridge.aiauto@gmail.com. Located at 188/2, Kokkarayanpettai, Pappalayam, Erode.',
+            'Start a project with ZenithWay Solutions. Call 9715915555 or 9842253267, email signbridge.aiauto@gmail.com, or visit 188/2, Kokkarayanpettai, Pappalayam, Erode.',
     },
     privacy: {
         path: '/privacy-policy',
         title: 'Privacy Policy | ZenithWay Solutions',
         description:
-            'Draft privacy policy template for ZenithWay Solutions (zenithway.online) covering inquiries, contact details, and editable legal placeholders.',
+            'Privacy policy for ZenithWay Solutions (zenithway.online) covering website inquiries, orders, and contact details.',
     },
     terms: {
         path: '/terms-of-use',
         title: 'Terms of Use | ZenithWay Solutions',
         description:
-            'Draft terms of use template for the ZenithWay Solutions website at zenithway.online with editable legal jurisdiction placeholders.',
+            'Terms of use for ZenithWay Solutions (zenithway.online), products, and engineering engagements.',
     },
     accessibility: {
         path: '/accessibility',
         title: 'Accessibility Statement | ZenithWay Solutions',
         description:
-            'Accessibility commitment and implemented practices on zenithway.online, with verified contact channels for reporting barriers.',
+            'Accessibility practices on zenithway.online and direct contact details for reporting barriers.',
     },
     notFound: {
         path: '/404',
@@ -69,134 +67,168 @@ export const PAGE_META = {
     },
 };
 
-export const SOLUTION_SLOTS = [
-    {
-        id: 'solution-area-1',
-        index: '01',
-        eyebrow: 'Solution Pillar · Editable',
-        title: '[Solution Area One — Confirm Title]',
-        summary:
-            '[Add a concise 2-sentence description of your primary confirmed service, product line, or advisory area and the outcome it supports.]',
-        audience: '[Target audience — e.g., team or industry]',
-        deliverables: [
-            '[Key capability or deliverable 1]',
-            '[Key capability or deliverable 2]',
-            '[Key capability or deliverable 3]',
-        ],
-        accent: 'teal',
-        visualKey: 'architecture',
-    },
-    {
-        id: 'solution-area-2',
-        index: '02',
-        eyebrow: 'Solution Pillar · Editable',
-        title: '[Solution Area Two — Confirm Title]',
-        summary:
-            '[Describe your second confirmed offering in plain, outcome-focused language without unsupported metrics or unverifiable claims.]',
-        audience: '[Target audience — e.g., organization type]',
-        deliverables: [
-            '[Key capability or deliverable 1]',
-            '[Key capability or deliverable 2]',
-            '[Key capability or deliverable 3]',
-        ],
-        accent: 'blue',
-        visualKey: 'foundation',
-    },
-    {
-        id: 'solution-area-3',
-        index: '03',
-        eyebrow: 'Solution Pillar · Editable',
-        title: '[Solution Area Three — Confirm Title]',
-        summary:
-            '[Summarize a third confirmed focus area, ongoing support program, or implementation capability—or remove this card if not needed.]',
-        audience: '[Target audience — e.g., stakeholder group]',
-        deliverables: [
-            '[Key capability or deliverable 1]',
-            '[Key capability or deliverable 2]',
-            '[Key capability or deliverable 3]',
-        ],
-        accent: 'gold',
-        visualKey: 'precision',
-    },
+export const DISCIPLINES = [
+    'AI',
+    'SOFTWARE',
+    'WEB',
+    'CLOUD',
+    'IoT',
+    'EDGE AI',
+    'AUTOMATION',
+    'INNOVATION',
+    'COMPUTER VISION',
+    'TINYML',
+    'EMBEDDED',
+    'REST APIS',
+    'SPATIAL COMPUTE',
 ];
 
-export const CORE_PRINCIPLES = [
+export const CAPABILITIES = [
     {
-        id: 'clarity',
-        title: 'Clarity First',
-        description:
-            'Every engagement, page, and recommendation is structured in plain language so stakeholders know what happens next.',
-        accent: 'teal',
-    },
-    {
-        id: 'foundations',
-        title: 'Thoughtful Foundations',
-        description:
-            'We favor maintainable decisions, clean documentation, and scalable organization over unnecessary complexity.',
+        num: '01',
+        id: 'software',
+        title: 'Software Engineering',
+        desc: 'Scalable web applications, APIs, backend architectures, dashboards, and digital platforms.',
+        tags: ['HTML5', 'React', 'Next.js', 'Node.js', 'TypeScript'],
         accent: 'blue',
     },
     {
-        id: 'accessibility',
-        title: 'Accessible by Design',
-        description:
-            'Readable typography, strong contrast, keyboard navigation, and responsive layouts are treated as baseline standards.',
+        num: '02',
+        id: 'ai',
+        title: 'AI & Machine Learning',
+        desc: 'Intelligent systems using machine learning, computer vision, and real-time inference models.',
+        tags: ['Python', 'TensorFlow', 'MediaPipe', 'TinyML', 'OpenCV'],
+        accent: 'teal',
+    },
+    {
+        num: '03',
+        id: 'cloud',
+        title: 'Cloud & Backend',
+        desc: 'Cloud-connected applications, authentication, databases, microservices, and real-time infrastructure.',
+        tags: ['Firebase', 'Firestore', 'PostgreSQL', 'REST APIs'],
         accent: 'navy',
     },
     {
-        id: 'transparency',
-        title: 'Honest Communication',
-        description:
-            'We keep claims grounded in confirmed facts—clearly distinguishing verified details from items awaiting owner review.',
+        num: '04',
+        id: 'iot',
+        title: 'IoT & Embedded Systems',
+        desc: 'Connected hardware systems combining sensors, microcontrollers, and intelligent edge computing.',
+        tags: ['ESP32', 'Arduino', 'Raspberry Pi', 'MicroPython'],
         accent: 'gold',
+    },
+    {
+        num: '05',
+        id: 'data',
+        title: 'Data & Signal Processing',
+        desc: 'Real-time data telemetry processing, current-signal analysis, and machine-learning feature extraction.',
+        tags: ['FFT', 'Signal Analysis', 'Telemetry', 'Visualization'],
+        accent: 'teal',
+    },
+    {
+        num: '06',
+        id: 'product',
+        title: 'Product Development',
+        desc: 'Transforming early concepts into functional prototypes, deployable MVPs, and production digital products.',
+        tags: ['Rapid Prototyping', 'UI/UX', 'System Architecture'],
+        accent: 'blue',
+    },
+];
+
+export const RESEARCH_PROJECTS = [
+    {
+        id: 'shopcart',
+        num: '01',
+        domain: 'WEB & COMMERCE',
+        title: 'ShopCart',
+        tagline: 'Student technology marketplace and shopping experience',
+        image: '/images/shopcart.webp',
+        imageAlt: 'ShopCart student technology marketplace interface',
+        tags: ['Product UI', 'Responsive Web', 'E-Commerce'],
+        href: null,
+        accent: 'blue',
+    },
+    {
+        id: 'indianoil-sales-hub',
+        num: '02',
+        domain: 'RETAIL OPERATIONS',
+        title: 'IndianOil Sales Hub',
+        tagline: 'Sales reporting, filtering, and automated business intelligence',
+        image: '/images/salestracker.webp',
+        imageAlt: 'IndianOil lubricant sales dashboard',
+        tags: ['Dashboard UI', 'Data Tables', 'Reporting'],
+        href: null,
+        accent: 'gold',
+    },
+    {
+        id: 'ecoclamp',
+        num: '03',
+        domain: 'IoT & EDGE AI',
+        title: 'EcoClamp',
+        tagline: 'Smart motor-monitoring system using localized TinyML anomaly detection',
+        image: null,
+        visual: 'ecoclamp',
+        tags: ['ESP32', 'FFT Signal', 'Predictive Maint'],
+        href: 'https://ecoclamp.vercel.app',
+        accent: 'teal',
+    },
+    {
+        id: 'space-debris',
+        num: '04',
+        domain: 'AEROSPACE TECH',
+        title: 'Autonomous Space Debris',
+        tagline: 'Sensor fusion, trajectory prediction, and companion spacecraft architecture',
+        image: null,
+        visual: 'orbital',
+        tags: ['Sensor Fusion', 'AI Tracking', 'Orbital Kinematics'],
+        href: null,
+        accent: 'navy',
     },
 ];
 
 export const APPROACH_STEPS = [
-    {
-        step: '01',
-        title: 'Discover',
-        description:
-            'Clarify objectives, constraints, audience needs, and verified requirements before defining scope.',
-    },
-    {
-        step: '02',
-        title: 'Plan',
-        description:
-            'Organize priorities, milestones, responsibilities, and clear acceptance criteria with defined owners.',
-    },
-    {
-        step: '03',
-        title: 'Execute',
-        description:
-            'Deliver focused increments with consistent quality checks, accessible presentation, and steady progress updates.',
-    },
-    {
-        step: '04',
-        title: 'Refine & Support',
-        description:
-            'Review outcomes after launch, incorporate feedback, and document handover steps clearly for long-term care.',
-    },
+    { step: '01', title: 'Problem', desc: 'Identify the real-world bottleneck or market friction.' },
+    { step: '02', title: 'Research', desc: 'Study users, evaluate technology feasibility, and select the stack.' },
+    { step: '03', title: 'Idea', desc: 'Define system architecture, data models, and technical direction.' },
+    { step: '04', title: 'Prototype', desc: 'Build and validate the initial interactive experience or circuit.' },
+    { step: '05', title: 'Build', desc: 'Develop production software, ML models, APIs, and infrastructure.' },
+    { step: '06', title: 'Test', desc: 'Stress-test reliability, latency, edge performance, and security.' },
+    { step: '07', title: 'MVP', desc: 'Package and deploy the minimal viable product for real users.' },
+    { step: '08', title: 'Deploy', desc: 'Launch scalable cloud backends, IoT devices, and ongoing monitoring.' },
+];
+
+export const PHILOSOPHY_PILLARS = [
+    'Software Engineering',
+    'Artificial Intelligence',
+    'Computer Vision',
+    'Edge Hardware',
+    'Cloud Architecture',
+    'Spatial Compute',
 ];
 
 export const APPROACH_FAQS = [
     {
+        question: 'What kind of projects does ZenithWay Solutions take on?',
+        answer:
+            'We engineer full-stack digital products, custom AI & machine learning systems, interactive web platforms, IoT and embedded hardware solutions, and rapid startup MVPs from concept to deployment.',
+    },
+    {
         question: 'Is ZenithWay Solutions the same company as SignBridge?',
         answer:
-            'Yes. ZenithWay Solutions (formerly SignBridge) is our updated brand identity at zenithway.online. Existing phone numbers, email, and our Erode address remain active so current contacts can reach us without interruption.',
+            'Yes. ZenithWay Solutions (formerly SignBridge) is our updated startup identity at zenithway.online. Existing phone numbers (9715915555, 9842253267), email (signbridge.aiauto@gmail.com), and our Erode office address remain unchanged.',
     },
     {
-        question: 'How can we contact ZenithWay Solutions directly?',
+        question: 'Can you work with or upgrade an existing product?',
         answer:
-            'Call 9715915555 or 9842253267, email signbridge.aiauto@gmail.com, or visit the Contact page to prepare an inquiry message.',
+            'Yes. We audit, redesign, accelerate performance, integrate custom AI models, or extend existing digital platforms and hardware architectures.',
     },
     {
-        question: 'Are the solution categories on this preview final?',
+        question: 'How do we get started on a collaboration?',
         answer:
-            'Bracketed items such as [Solution Area One — Confirm Title] are intentional editable placeholders so ZenithWay Solutions can publish only accurate, confirmed services without fabricated claims.',
+            'Reach out via the Contact page, call 9715915555 / 9842253267, or email signbridge.aiauto@gmail.com. We will arrange a focused architecture call to discuss your requirements, bottlenecks, and delivery milestones.',
     },
     {
-        question: 'Does this website include fabricated testimonials or certifications?',
+        question: 'Can ZenithWay Solutions develop on-device custom AI solutions?',
         answer:
-            'No. No quotes, customer names, ratings, statistics, or certifications have been invented. Verified stories and credentials can be added once approved for publication.',
+            'Yes. We build embedded TinyML for microcontrollers (such as ESP32), computer vision models, real-time gesture & object recognition, and high-throughput cloud inference pipelines.',
     },
 ];

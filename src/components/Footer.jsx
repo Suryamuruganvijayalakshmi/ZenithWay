@@ -4,9 +4,6 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export default function Footer() {
     const year = new Date().getFullYear();
-    const activeSocials = Object.entries(SITE_CONFIG.socialLinks).filter(
-        ([, url]) => typeof url === 'string' && url.startsWith('https://')
-    );
 
     return (
         <footer className="zw-footer">
@@ -33,23 +30,33 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="zw-footer__heading">Products</h2>
+                        <h2 className="zw-footer__heading">Products &amp; Expertise</h2>
                         <ul className="zw-footer__links">
                             <li><Link to="/products">All Products</Link></li>
                             <li><Link to="/products/nfc-smart-card">NFC Smart Card</Link></li>
                             <li><Link to="/products/farmcargo">FarmCargo</Link></li>
-                            <li><Link to="/solutions">Solutions</Link></li>
-                            <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/approach">Our Approach</Link></li>
+                            <li><Link to="/#capabilities">Software &amp; AI</Link></li>
+                            <li><Link to="/#research">R&amp;D Lab</Link></li>
+                            <li><Link to="/#process">Process</Link></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h2 className="zw-footer__heading">Policies</h2>
+                        <h2 className="zw-footer__heading">Social &amp; Policies</h2>
                         <ul className="zw-footer__links">
+                            <li>
+                                <a href={SITE_CONFIG.socialLinks.instagram} target="_blank" rel="noopener noreferrer">
+                                    Instagram
+                                </a>
+                            </li>
+                            <li>
+                                <a href={SITE_CONFIG.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
+                                    LinkedIn
+                                </a>
+                            </li>
                             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
                             <li><Link to="/terms-of-use">Terms of Use</Link></li>
-                            <li><Link to="/accessibility">Accessibility Statement</Link></li>
+                            <li><Link to="/accessibility">Accessibility</Link></li>
                         </ul>
                     </div>
 
@@ -69,22 +76,11 @@ export default function Footer() {
                             <li style={{ color: '#C7D7E6', fontSize: '0.9rem', lineHeight: 1.5 }}>
                                 {SITE_CONFIG.contact.address}
                             </li>
-                            {activeSocials.length > 0 &&
-                                activeSocials.map(([network, url]) => (
-                                    <li key={network}>
-                                        <a
-                                            href={url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            style={{ textTransform: 'capitalize' }}
-                                        >
-                                            {network}
-                                        </a>
-                                    </li>
-                                ))}
                         </ul>
                     </div>
                 </div>
+
+                <p className="zw-footer-wordmark" aria-hidden="true">ZENITHWAY</p>
 
                 <div className="zw-footer__bottom">
                     <span>© {year} {SITE_CONFIG.name}. All rights reserved.</span>
