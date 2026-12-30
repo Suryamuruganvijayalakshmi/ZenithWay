@@ -256,6 +256,46 @@ export default function ContactPage() {
                             </span>
                             <h2 className="zw-h2" style={{ fontSize: '1.7rem' }}>Direct lines</h2>
 
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '14px',
+                                    padding: '14px 16px',
+                                    borderRadius: '14px',
+                                    background: 'rgba(255,255,255,0.06)',
+                                    border: '1px solid rgba(255,255,255,0.1)',
+                                }}
+                            >
+                                <div
+                                    aria-hidden="true"
+                                    style={{
+                                        width: '44px',
+                                        height: '44px',
+                                        borderRadius: '12px',
+                                        background: 'linear-gradient(135deg, #13A89E 0%, #2464C8 100%)',
+                                        color: '#FFFFFF',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontFamily: 'var(--font-display)',
+                                        fontWeight: 700,
+                                        fontSize: '0.95rem',
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    {SITE_CONFIG.founder.initials}
+                                </div>
+                                <div>
+                                    <div style={{ color: '#FFFFFF', fontWeight: 600, fontSize: '1rem' }}>
+                                        {SITE_CONFIG.founder.name}
+                                    </div>
+                                    <div style={{ color: '#42C4B2', fontSize: '0.74rem', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
+                                        {SITE_CONFIG.founder.role} · {SITE_CONFIG.name}
+                                    </div>
+                                </div>
+                            </div>
+
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '6px' }}>
                                 <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                                     <div className="zw-icon-chip zw-icon-chip--teal" aria-hidden="true"><Phone size={17} /></div>

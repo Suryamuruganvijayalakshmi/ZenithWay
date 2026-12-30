@@ -490,6 +490,64 @@ export default function HomePage() {
                 </div>
             </section>
 
+            {/* Founder & Direct Contact Strip */}
+            <section className="zw-section zw-section--alt" id="founder" aria-labelledby="home-founder-heading">
+                <div className="zw-container">
+                    <StudioReveal
+                        className="zw-card zw-card--static zw-card--accent-navy"
+                        style={{
+                            flexDirection: 'row',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '24px',
+                        }}
+                    >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
+                            <div
+                                aria-hidden="true"
+                                style={{
+                                    width: '58px',
+                                    height: '58px',
+                                    borderRadius: '16px',
+                                    background: 'linear-gradient(135deg, #18324D 0%, #13A89E 100%)',
+                                    color: '#FFFFFF',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontFamily: 'var(--font-display)',
+                                    fontSize: '1.2rem',
+                                    fontWeight: 700,
+                                    flexShrink: 0,
+                                }}
+                            >
+                                {SITE_CONFIG.founder.initials}
+                            </div>
+                            <div>
+                                <span className="zw-eyebrow" style={{ marginBottom: '4px' }}>Founder</span>
+                                <h2 id="home-founder-heading" className="zw-h3" style={{ fontSize: '1.45rem' }}>
+                                    {SITE_CONFIG.founder.name}
+                                </h2>
+                                <p style={{ fontSize: '0.93rem', color: 'var(--zw-muted)', marginTop: '2px' }}>
+                                    <a href="tel:9715915555">9715915555</a> · <a href="tel:9842253267">9842253267</a> ·{' '}
+                                    <a href={`mailto:${SITE_CONFIG.founder.email}`}>{SITE_CONFIG.founder.email}</a>
+                                </p>
+                            </div>
+                        </div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                            <Link to="/about/#founder" className="zw-btn zw-btn--secondary zw-btn--sm">
+                                <span>About the Founder</span>
+                                <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
+                            <Link to="/contact/" className="zw-btn zw-btn--primary zw-btn--sm">
+                                <span>Get in Touch</span>
+                                <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
+                        </div>
+                    </StudioReveal>
+                </div>
+            </section>
+
             <CtaBanner />
 
             <BuyCardModal isOpen={checkoutOpen} onClose={() => setCheckoutOpen(false)} />

@@ -1,5 +1,6 @@
+
 import React from 'react';
-import { Globe, Building2, Sun } from 'lucide-react';
+import { Globe, Building2, Sun, Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
@@ -93,30 +94,89 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="zw-section">
+            {/* Founder & Direct Contact */}
+            <section id="founder" className="zw-section" aria-labelledby="founder-heading">
                 <div className="zw-container">
-                    <div className="zw-grid-2">
-                        <StudioReveal className="zw-card zw-card--static zw-card--accent-teal">
-                            <h2 className="zw-h3">What We Build</h2>
+                    <div className="zw-section-header">
+                        <span className="zw-eyebrow">
+                            <span className="zw-eyebrow-dot" aria-hidden="true" />
+                            Leadership
+                        </span>
+                        <KineticHeading id="founder-heading" text="Founder & direct contact." className="zw-h2" />
+                    </div>
+
+                    <div className="zw-grid-2" style={{ alignItems: 'stretch' }}>
+                        <StudioReveal className="zw-card zw-card--static zw-card--accent-navy">
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+                                <div
+                                    aria-hidden="true"
+                                    style={{
+                                        width: '64px',
+                                        height: '64px',
+                                        borderRadius: '18px',
+                                        background: 'linear-gradient(135deg, #18324D 0%, #13A89E 100%)',
+                                        color: '#FFFFFF',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontFamily: 'var(--font-display)',
+                                        fontSize: '1.35rem',
+                                        fontWeight: 700,
+                                        letterSpacing: '-0.02em',
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    {SITE_CONFIG.founder.initials}
+                                </div>
+                                <div>
+                                    <h3 className="zw-h3" style={{ fontSize: '1.5rem' }}>{SITE_CONFIG.founder.name}</h3>
+                                    <p style={{ fontSize: '0.84rem', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--zw-teal-text)', marginTop: '4px' }}>
+                                        {SITE_CONFIG.founder.role} · {SITE_CONFIG.name}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px', paddingTop: '18px', borderTop: '1px solid var(--zw-rule)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.96rem' }}>
+                                    <Phone size={16} aria-hidden="true" style={{ color: 'var(--zw-navy)', flexShrink: 0 }} />
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                                        {SITE_CONFIG.founder.phones.map((phone) => (
+                                            <a key={phone} href={`tel:${phone}`} style={{ fontWeight: 500 }}>{phone}</a>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.96rem' }}>
+                                    <Mail size={16} aria-hidden="true" style={{ color: 'var(--zw-navy)', flexShrink: 0 }} />
+                                    <a href={`mailto:${SITE_CONFIG.founder.email}`} style={{ fontWeight: 500 }}>{SITE_CONFIG.founder.email}</a>
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '0.95rem', color: 'var(--zw-body)' }}>
+                                    <MapPin size={16} aria-hidden="true" style={{ color: 'var(--zw-navy)', flexShrink: 0, marginTop: '4px' }} />
+                                    <span>{SITE_CONFIG.founder.location}</span>
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: 'auto', paddingTop: '14px' }}>
+                                <a href={SITE_CONFIG.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="zw-btn zw-btn--primary zw-btn--sm">
+                                    <span>LinkedIn</span>
+                                    <ArrowUpRight size={14} aria-hidden="true" />
+                                </a>
+                                <a href={SITE_CONFIG.socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="zw-btn zw-btn--secondary zw-btn--sm">
+                                    <span>Instagram</span>
+                                    <ArrowUpRight size={14} aria-hidden="true" />
+                                </a>
+                            </div>
+                        </StudioReveal>
+
+                        <StudioReveal delay={0.08} className="zw-card zw-card--static zw-card--accent-teal">
+                            <h3 className="zw-h3">What We Build</h3>
                             <p style={{ color: 'var(--zw-body)' }}>
                                 {SITE_CONFIG.studioSummary}
                             </p>
-                            <div className="zw-tag-row">
+                            <div className="zw-tag-row" style={{ marginTop: '8px' }}>
                                 {PHILOSOPHY_PILLARS.map((pillar) => (
                                     <span key={pillar} className="zw-tag">{pillar}</span>
                                 ))}
                             </div>
-                        </StudioReveal>
-
-                        <StudioReveal delay={0.08} className="zw-card zw-card--static zw-card--accent-gold">
-                            <h2 className="zw-h3">Studio Details</h2>
-                            <p style={{ color: 'var(--zw-body)', fontSize: '0.96rem', lineHeight: 1.85 }}>
-                                <strong>Company:</strong> {SITE_CONFIG.name}<br />
-                                <strong>Address:</strong> {SITE_CONFIG.contact.address}<br />
-                                <strong>Phone:</strong> <a href="tel:9715915555">9715915555</a>, <a href="tel:9842253267">9842253267</a><br />
-                                <strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a><br />
-                                <strong>Website:</strong> <a href={SITE_CONFIG.siteUrl}>{SITE_CONFIG.domain}</a>
-                            </p>
                         </StudioReveal>
                     </div>
                 </div>

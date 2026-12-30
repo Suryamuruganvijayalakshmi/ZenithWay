@@ -24,6 +24,16 @@ export const SITE_CONFIG = {
     jurisdiction: 'Erode, Tamil Nadu, India',
     legalEffectiveDate: '2026-12-30',
 
+    // Verified founder details (name from repository author; using confirmed business contacts only)
+    founder: {
+        name: 'Surya V M',
+        role: 'Founder',
+        initials: 'SV',
+        email: 'signbridge.aiauto@gmail.com',
+        phones: ['9715915555', '9842253267'],
+        location: '188/2, Kokkarayanpettai, Pappalayam, Erode',
+    },
+
     // Confirmed business contact details (verbatim — no fabricated postal code, state, or country in JSON-LD)
     contact: {
         email: 'signbridge.aiauto@gmail.com',
@@ -77,6 +87,11 @@ export function getVerifiedStructuredData() {
         url: `${baseUrl}/`,
         logo: `${baseUrl}${SITE_CONFIG.logoPath}`,
         email: SITE_CONFIG.contact.email,
+        founder: {
+            '@type': 'Person',
+            name: SITE_CONFIG.founder.name,
+            jobTitle: SITE_CONFIG.founder.role,
+        },
         knowsAbout: [
             'Software Engineering',
             'Artificial Intelligence',
