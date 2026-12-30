@@ -34,6 +34,12 @@ const STATIC_ROUTE_META = [
       'Free, 100% browser-private Indian daily utility hub (toolsaga.in): Exam Photo & PDF Resizer, Passport Photo Maker, EMI/GST/Age/CGPA/Land/Salary Calculators, ATS Resume, GST Invoice, Gold & Fuel Rates, and Govt Exam Alerts.',
   },
   {
+    route: 'products/lostpoll',
+    title: 'LostPoll | ZenithWay Solutions',
+    description:
+      'Classroom polls with complete attendance clarity (poll.signbridge.click): separate tables per classroom, live sync, student invite links, polled & unpolled lists, and PDF reports.',
+  },
+  {
     route: 'solutions',
     title: 'Solutions | ZenithWay Solutions',
     description:

@@ -271,6 +271,77 @@ export const PRODUCTS_DATA = [
         packs: [],
         ctaLabel: 'Launch ToolSaga',
     },
+    {
+        id: 'lostpoll',
+        number: '04',
+        slug: 'lostpoll',
+        family: 'Classroom Polling Platform',
+        name: 'LostPoll',
+        category: 'Education & Campus Utilities | Polling & Reports',
+        tagline: 'Classroom polls with complete attendance clarity.',
+        availabilityNote: 'Live web workspace at poll.signbridge.click.',
+        startingPrice: null,
+        currency: null,
+        shortDescription:
+            'Everything required to run classroom polls without spreadsheets or chat follow-ups—with separate tables per classroom, live synchronization, student invite links, polled & unpolled lists, and PDF reports.',
+        description:
+            'LostPoll (poll.signbridge.click) is a live classroom polling workspace designed for schools, colleges, and student teams. Manage open and closed polls with separate classroom tables, shareable student invite links, instant polled and unpolled tracking, live synchronization, and downloadable chart-based PDF reports.',
+        problemStatement:
+            'Coordinating classroom polls across chat threads and manual spreadsheets creates confusion, duplicate responses, and missing follow-ups on who has or has not responded.',
+        ourSolution:
+            'LostPoll keeps each classroom organized in its own table with student invite links, real-time synchronization, clear polled vs. unpolled lists, and one-click charts and PDF reports.',
+        highlightedFeatures: [
+            'Separate tables per classroom',
+            'Student invite links & live synchronization',
+            'Clear polled & unpolled student lists',
+            'Charts & downloadable PDF reports',
+        ],
+        features: [
+            'Separate tables per classroom',
+            'Live synchronization across open and closed polls',
+            'Shareable student invite links',
+            'Polled and unpolled participant lists',
+            'Student register-number and name tracking',
+            'Built-in charts and downloadable PDF reports',
+            'Account security and classroom management workspace',
+            'Run polls cleanly without spreadsheets or chat follow-ups',
+        ],
+        howItWorks: [
+            {
+                step: '01',
+                title: 'Create Classroom & Poll',
+                desc: 'Set up your classroom table and launch an open poll in seconds inside LostPoll.',
+            },
+            {
+                step: '02',
+                title: 'Share Student Invite Link',
+                desc: 'Distribute the generated invite link so students respond directly using their register details.',
+            },
+            {
+                step: '03',
+                title: 'Track Responses Live',
+                desc: 'View polled and unpolled lists updating in real time with live synchronization.',
+            },
+            {
+                step: '04',
+                title: 'Export Charts & PDF Reports',
+                desc: 'Close the poll when ready and download a structured PDF summary report with charts.',
+            },
+        ],
+        targetAudience: [
+            'Colleges & University Classrooms',
+            'Faculty & Class Coordinators',
+            'Class Representatives & Student Teams',
+            'Educational Institutions',
+        ],
+        image: '/images/zenithway-lostpoll-platform.svg',
+        imageAlt: 'LostPoll classroom polling dashboard mockup showing polled/unpolled progress, live sync, and PDF report features',
+        accent: 'navy',
+        hasCheckout: false,
+        externalUrl: 'https://poll.signbridge.click',
+        packs: [],
+        ctaLabel: 'Launch LostPoll',
+    },
 ];
 
 export const NFC_COMPARISON_ROWS = [

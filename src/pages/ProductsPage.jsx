@@ -27,7 +27,7 @@ export default function ProductsPage() {
                         </span>
                         <KineticHeading as="h1" text="Built for real-world use." className="zw-h1" />
                         <p className="zw-lead">
-                            Explore {SITE_CONFIG.name}’s products: contactless NFC digital identity cards, FarmCargo agricultural procurement intelligence, and ToolSaga — our free, browser-private Indian daily utility hub.
+                            Explore {SITE_CONFIG.name}’s products: contactless NFC Smart Cards, FarmCargo agricultural procurement intelligence, ToolSaga Indian daily utilities, and LostPoll classroom polling.
                         </p>
                     </div>
                 </div>

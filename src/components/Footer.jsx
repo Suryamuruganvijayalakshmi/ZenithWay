@@ -36,8 +36,8 @@ export default function Footer() {
                             <li><Link to="/products/nfc-smart-card">NFC Smart Card</Link></li>
                             <li><Link to="/products/farmcargo">FarmCargo</Link></li>
                             <li><Link to="/products/toolsaga">ToolSaga</Link></li>
+                            <li><Link to="/products/lostpoll">LostPoll</Link></li>
                             <li><Link to="/#capabilities">Software &amp; AI</Link></li>
-                            <li><Link to="/#research">R&amp;D Lab</Link></li>
                         </ul>
                     </div>
 

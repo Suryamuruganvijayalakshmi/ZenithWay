@@ -281,7 +281,7 @@ export default function ProductDetailPage() {
             {/* Target Audience & Related */}
             <section className="zw-section zw-section--alt">
                 <div className="zw-container">
-                    <div className="zw-grid-3" style={{ alignItems: 'start' }}>
+                    <div className="zw-grid-2" style={{ alignItems: 'start' }}>
                         <StudioReveal className="zw-card zw-card--static">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                 <Users size={18} aria-hidden="true" style={{ color: 'var(--zw-navy)' }} />
