@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 
-export default function Footer() {
+export default function Footer({ onReplayIntro }) {
     const year = new Date().getFullYear();
 
     return (
@@ -84,6 +84,24 @@ export default function Footer() {
 
                 <div className="zw-footer__bottom">
                     <span>© {year} {SITE_CONFIG.name}. All rights reserved.</span>
+                    {onReplayIntro && (
+                        <button
+                            type="button"
+                            onClick={onReplayIntro}
+                            style={{
+                                background: 'none',
+                                border: 'none',
+                                color: '#42C4B2',
+                                cursor: 'pointer',
+                                fontFamily: 'inherit',
+                                fontSize: '0.76rem',
+                                letterSpacing: '0.09em',
+                                textTransform: 'uppercase',
+                            }}
+                        >
+                            ↺ Replay Intro
+                        </button>
+                    )}
                     <span className="zw-footer__tagline">{SITE_CONFIG.tagline}</span>
                 </div>
             </div>

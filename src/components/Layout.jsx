@@ -1,18 +1,29 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
+import StudioPreloader from './StudioPreloader.jsx';
 import { FLUID, ScrollProgressBar } from './MotionPrimitives.jsx';
 
 export default function Layout({ children }) {
     const { pathname } = useLocation();
     const isHome = pathname === '/';
+    const [replayKey, setReplayKey] = useState(0);
+
+    const handleReplayIntro = useCallback(() => {
+        setReplayKey((k) => k + 1);
+    }, []);
 
     return (
         <MotionConfig reducedMotion="user" transition={FLUID}>
+            <StudioPreloader
+                key={replayKey}
+                forceShow={replayKey > 0}
+            />
+
             <div className="zw-shell">
                 <ScrollProgressBar />
                 <div className="zw-global-grain" aria-hidden="true" />
@@ -42,7 +53,7 @@ export default function Layout({ children }) {
                     {children}
                 </main>
 
-                <Footer />
+                <Footer onReplayIntro={handleReplayIntro} />
             </div>
         </MotionConfig>
     );

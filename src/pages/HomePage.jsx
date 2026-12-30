@@ -20,7 +20,7 @@ import SeoHead from '../components/SeoHead.jsx';
 import Navbar from '../components/Navbar.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
 import BuyCardModal from '../components/BuyCardModal.jsx';
-import { KineticHeading, KineticRule, SOFT, StudioReveal } from '../components/MotionPrimitives.jsx';
+import { AmbientOrbitRing, KineticHeading, KineticRule, ParallaxFrame, SOFT, StudioReveal } from '../components/MotionPrimitives.jsx';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import {
     PAGE_META,
@@ -238,7 +238,7 @@ export default function HomePage() {
                                             </div>
                                         </StudioReveal>
 
-                                        <StudioReveal className="zw-split__media" delay={0.1}>
+                                        <ParallaxFrame className="zw-split__media" offset={22}>
                                             <img
                                                 src={product.image}
                                                 alt={product.imageAlt}
@@ -246,8 +246,9 @@ export default function HomePage() {
                                                 height="720"
                                                 loading="lazy"
                                                 decoding="async"
+                                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                             />
-                                        </StudioReveal>
+                                        </ParallaxFrame>
                                     </article>
                                     {index < PRODUCTS_DATA.length - 1 && (
                                         <div style={{ marginTop: 'clamp(44px, 6vw, 72px)' }}>
@@ -397,8 +398,9 @@ export default function HomePage() {
             </section>
 
             {/* 05 // Engineering Philosophy Banner */}
-            <section className="zw-section zw-section--obsidian" aria-labelledby="vision-heading">
-                <div className="zw-container" style={{ textAlign: 'center', maxWidth: '940px' }}>
+            <section className="zw-section zw-section--obsidian" style={{ overflow: 'hidden' }} aria-labelledby="vision-heading">
+                <AmbientOrbitRing />
+                <div className="zw-container" style={{ textAlign: 'center', maxWidth: '940px', position: 'relative', zIndex: 2 }}>
                     <span className="zw-eyebrow zw-eyebrow--light" style={{ justifyContent: 'center' }}>
                         <span className="zw-eyebrow-dot" style={{ background: '#F0B84B' }} aria-hidden="true" />
                         Engineering Philosophy
