@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export default function Footer({ onReplayIntro }) {
-    const year = new Date().getFullYear();
+    const year = 2025;
 
     return (
         <footer className="zw-footer">
