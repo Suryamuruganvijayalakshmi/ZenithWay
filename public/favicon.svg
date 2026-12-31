@@ -1,26 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 284 284" role="img" aria-label="ZenithWay Solutions emblem">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="ZenithWay Technologies">
   <defs>
-    <linearGradient id="zw-globe-fav" x1="25" y1="240" x2="125" y2="20" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#13A89E"/>
-      <stop offset="1" stop-color="#42C4B2"/>
+    <linearGradient id="zt-blue" x1="22" y1="98" x2="102" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#071A3E"/>
+      <stop offset="0.58" stop-color="#0052B4"/>
+      <stop offset="1" stop-color="#00A2FF"/>
     </linearGradient>
-    <linearGradient id="zw-tower-fav" x1="120" y1="235" x2="240" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2464C8"/>
-      <stop offset="1" stop-color="#4F91F7"/>
+    <linearGradient id="zt-amber" x1="18" y1="98" x2="112" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E65100"/>
+      <stop offset="0.6" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#FFD000"/>
     </linearGradient>
   </defs>
-  <rect width="284" height="284" rx="48" fill="#FAFBFC"/>
-  <g transform="translate(0 10)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M119 18C63 37 27 88 27 143c0 42 17 78 46 101h46Z" fill="#E4F6F3"/>
-    <g fill="none" stroke="url(#zw-globe-fav)">
-      <path d="M119 18C63 37 27 88 27 143c0 42 17 78 46 101" stroke-width="9"/>
-      <path d="M119 44C82 62 59 99 59 143c0 37 13 69 37 92M119 72C99 88 89 114 89 143c0 35 9 66 30 92" stroke-width="5.5"/>
-      <path d="M37 101c23 12 50 18 82 18M27 143h92M40 185c22-11 49-17 79-17" stroke-width="5.5"/>
-    </g>
-    <path d="M119 235V66l63-37v206Z" fill="url(#zw-tower-fav)"/>
-    <path d="M182 229V91l56 31v107Z" fill="#F0B84B"/>
-    <path d="M139 75v142M160 62v155" stroke="#DCEBFF" stroke-width="5.5"/>
-    <path d="M200 111v106M220 123v94" stroke="#FFF4D9" stroke-width="5.5"/>
-    <path d="M18 235h248" stroke="#18324D" stroke-width="10"/>
+  <rect width="128" height="128" rx="28" fill="#FFFFFF"/>
+  <!-- Globe arcs -->
+  <g fill="none" stroke="#0080E6" stroke-width="2.4" stroke-linecap="round" opacity="0.8">
+    <path d="M58 24a38 38 0 0 0-34 56"/>
+    <path d="M46 28a40 40 0 0 0-12 50"/>
+    <path d="M22 50h34"/>
+    <path d="M26 68h26"/>
   </g>
+  <!-- Angular Z mark -->
+  <path d="M38 32h56l-10 15H54L38 32ZM84 47L42 82l-12 16h24l36-41-6-10ZM64 82h30l-10 16H52l12-16Z" fill="url(#zt-blue)"/>
+  <!-- Dynamic amber swoosh -->
+  <path d="M22 96C38 78 68 62 104 42" fill="none" stroke="url(#zt-amber)" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- 4-point star -->
+  <path d="M104 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="url(#zt-amber)"/>
 </svg>

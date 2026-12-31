@@ -1,5 +1,5 @@
 /* eslint-disable */
-// ZenithWay Solutions (formerly SignBridge) — zenithway.online
+// ZenithWay Technologies (formerly SignBridge) — zenithway.online
 // Clean full-bleed kinetic hero with ClayRobot and rolling wordmark (bottom-right pitch/input removed).
 "use client";
 
@@ -17,8 +17,8 @@ const FLUID = { type: "spring" as const, bounce: 0, duration: 0.8 };
 const SOFT = { type: "spring" as const, bounce: 0.12, duration: 0.9 };
 
 const WORD_CYCLE = [
-  { word: "ZENITHWAY", size: 15.6, color: "#18324D" },
-  { word: "SOLUTIONS", size: 15.2, color: "#0D8A82" },
+  { word: "ZENITHWAY", size: 15.6, color: "#071A3E" },
+  { word: "TECH.", size: 22.4, color: "#0066CC" },
 ];
 
 export default function ErrandHero() {
@@ -163,9 +163,9 @@ export default function ErrandHero() {
             <img
               src={SITE_CONFIG.logoPath}
               alt={SITE_CONFIG.name}
-              width="128"
-              height="32"
-              style={{ height: "30px", width: "auto", aspectRatio: "4 / 1" }}
+              width="40"
+              height="40"
+              style={{ height: "40px", width: "40px", aspectRatio: "1 / 1", objectFit: "contain", mixBlendMode: "multiply" }}
             />
           </Link>
           <nav className="er-nav-end" aria-label="Hero contact links">
@@ -179,7 +179,7 @@ export default function ErrandHero() {
           initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { ...SOFT, delay: 1.2 } }}
         >
-          ZenithWay Solutions
+          ZenithWay Technologies
           <br />
           Formerly SignBridge
           <br />
@@ -193,7 +193,7 @@ export default function ErrandHero() {
           className="er-scroll-cue"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0, transition: { ...SOFT, delay: 1.35 } }}
-          aria-label="Scroll to explore ZenithWay Solutions"
+          aria-label="Scroll to explore ZenithWay Technologies"
           style={{
             position: "absolute",
             right: "40px",

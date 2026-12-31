@@ -64,7 +64,7 @@ export default function BuyCardModal({ isOpen, onClose, initialPackId = 'single'
         try {
             await initiateRazorpayCheckout({
                 packId: selectedPack.id,
-                description: `ZenithWay Solutions NFC Smart Card (${selectedPack.label})`,
+                description: `ZenithWay Technologies NFC Smart Card (${selectedPack.label})`,
                 customer: {
                     name: cleanName,
                     email: cleanEmail,

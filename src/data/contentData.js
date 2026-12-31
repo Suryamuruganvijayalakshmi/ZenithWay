@@ -1,67 +1,67 @@
 /**
- * ZenithWay Solutions — Startup Content & SEO Metadata
+ * ZenithWay Technologies — Startup Content & SEO Metadata
  * Migrated cleanly from the former SignBridge site and rebranded for
- * ZenithWay Solutions (zenithway.online).
+ * ZenithWay Technologies (zenithway.online).
  */
 
 export const PAGE_META = {
     home: {
         path: '/',
-        title: 'ZenithWay Solutions — Software, AI, Cloud, IoT & Smart Products',
+        title: 'ZenithWay Technologies — Software, AI, Cloud, IoT & Smart Products',
         description:
-            'ZenithWay Solutions (formerly SignBridge) builds NFC Smart Cards, FarmCargo, ToolSaga, LostPoll, AI systems, cloud software, IoT hardware, and rapid startup MVPs.',
+            'ZenithWay Technologies (formerly SignBridge) builds NFC Smart Cards, FarmCargo, ToolSaga, LostPoll, AI systems, cloud software, IoT hardware, and rapid startup MVPs.',
     },
     products: {
         path: '/products',
-        title: 'Products | ZenithWay Solutions',
+        title: 'Products | ZenithWay Technologies',
         description:
-            'Explore ZenithWay Solutions products: NFC Smart Card, FarmCargo agricultural procurement intelligence, ToolSaga Indian daily utilities, and LostPoll classroom polling.',
+            'Explore ZenithWay Technologies products: NFC Smart Card, FarmCargo agricultural procurement intelligence, ToolSaga Indian daily utilities, and LostPoll classroom polling.',
     },
     solutions: {
         path: '/solutions',
-        title: 'Capabilities & Solutions | ZenithWay Solutions',
+        title: 'Capabilities & Solutions | ZenithWay Technologies',
         description:
-            'Full-stack software engineering, AI & machine learning, cloud infrastructure, IoT & embedded systems, signal processing, and rapid product development by ZenithWay Solutions.',
+            'Full-stack software engineering, AI & machine learning, cloud infrastructure, IoT & embedded systems, signal processing, and rapid product development by ZenithWay Technologies.',
     },
     about: {
         path: '/about',
-        title: 'About Us | ZenithWay Solutions',
+        title: 'About Us | ZenithWay Technologies',
         description:
-            'About ZenithWay Solutions, formerly SignBridge—engineering philosophy, brand identity, transition to zenithway.online, and Erode studio details.',
+            'About ZenithWay Technologies, formerly SignBridge—engineering philosophy, brand identity, transition to zenithway.online, and Erode studio details.',
     },
     approach: {
         path: '/approach',
-        title: 'Our Process | ZenithWay Solutions',
+        title: 'Our Process | ZenithWay Technologies',
         description:
             'Our 8-step engineering process from problem discovery, research, and prototyping through production build, testing, MVP launch, and deployment.',
     },
     contact: {
         path: '/contact',
-        title: 'Contact | ZenithWay Solutions',
+        title: 'Contact | ZenithWay Technologies',
         description:
-            'Start a project with ZenithWay Solutions. Call 9715915555 or 9842253267, email signbridge.aiauto@gmail.com, or visit 188/2, Kokkarayanpettai, Pappalayam, Erode.',
+            'Start a project with ZenithWay Technologies. Call 9715915555 or 9842253267, email signbridge.aiauto@gmail.com, or visit 188/2, Kokkarayanpettai, Pappalayam, Erode.',
     },
     privacy: {
         path: '/privacy-policy',
-        title: 'Privacy Policy | ZenithWay Solutions',
+        title: 'Privacy Policy | ZenithWay Technologies',
         description:
-            'Privacy policy for ZenithWay Solutions (zenithway.online) covering website inquiries, orders, and contact details.',
+            'Privacy policy for ZenithWay Technologies (zenithway.online) covering website inquiries, orders, and contact details.',
     },
     terms: {
         path: '/terms-of-use',
-        title: 'Terms of Use | ZenithWay Solutions',
+        title: 'Terms of Use | ZenithWay Technologies',
         description:
-            'Terms of use for ZenithWay Solutions (zenithway.online), products, and engineering engagements.',
+            'Terms of use for ZenithWay Technologies (zenithway.online), products, and engineering engagements.',
     },
     accessibility: {
         path: '/accessibility',
-        title: 'Accessibility Statement | ZenithWay Solutions',
+        title: 'Accessibility Statement | ZenithWay Technologies',
         description:
             'Accessibility practices on zenithway.online and direct contact details for reporting barriers.',
     },
     notFound: {
         path: '/404',
-        title: 'Page Not Found | ZenithWay Solutions',
+        title: 'Page Not Found | ZenithWay Technologies',
         description: 'The requested page could not be found on zenithway.online.',
         noindex: true,
     },
@@ -207,14 +207,14 @@ export const PHILOSOPHY_PILLARS = [
 
 export const APPROACH_FAQS = [
     {
-        question: 'What kind of projects does ZenithWay Solutions take on?',
+        question: 'What kind of projects does ZenithWay Technologies take on?',
         answer:
             'We engineer full-stack digital products, custom AI & machine learning systems, interactive web platforms, IoT and embedded hardware solutions, and rapid startup MVPs from concept to deployment.',
     },
     {
-        question: 'Is ZenithWay Solutions the same company as SignBridge?',
+        question: 'Is ZenithWay Technologies the same company as SignBridge?',
         answer:
-            'Yes. ZenithWay Solutions (formerly SignBridge) is our updated startup identity at zenithway.online. Existing phone numbers (9715915555, 9842253267), email (signbridge.aiauto@gmail.com), and our Erode office address remain unchanged.',
+            'Yes. ZenithWay Technologies (formerly SignBridge) is our updated startup identity at zenithway.online. Existing phone numbers (9715915555, 9842253267), email (signbridge.aiauto@gmail.com), and our Erode office address remain unchanged.',
     },
     {
         question: 'Can you work with or upgrade an existing product?',
@@ -227,7 +227,7 @@ export const APPROACH_FAQS = [
             'Reach out via the Contact page, call 9715915555 / 9842253267, or email signbridge.aiauto@gmail.com. We will arrange a focused architecture call to discuss your requirements, bottlenecks, and delivery milestones.',
     },
     {
-        question: 'Can ZenithWay Solutions develop on-device custom AI solutions?',
+        question: 'Can ZenithWay Technologies develop on-device custom AI solutions?',
         answer:
             'Yes. We build embedded TinyML for microcontrollers (such as ESP32), computer vision models, real-time gesture & object recognition, and high-throughput cloud inference pipelines.',
     },

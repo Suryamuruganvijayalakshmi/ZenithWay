@@ -10,16 +10,33 @@ export default function Footer({ onReplayIntro }) {
             <div className="zw-container">
                 <div className="zw-footer__top">
                     <div>
-                        <Link to="/" aria-label={`${SITE_CONFIG.name} — Home`} style={{ display: 'inline-block' }}>
+                        <Link
+                            to="/"
+                            aria-label={`${SITE_CONFIG.name} — Home`}
+                            style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '10px',
+                                background: '#FFFFFF',
+                                padding: '8px 14px',
+                                borderRadius: '14px',
+                                marginBottom: '16px',
+                            }}
+                        >
                             <img
                                 src={SITE_CONFIG.logoLightPath}
                                 alt={SITE_CONFIG.name}
                                 className="zw-footer__logo"
-                                width="160"
-                                height="40"
+                                width="56"
+                                height="56"
                                 loading="lazy"
                                 decoding="async"
+                                style={{ height: '54px', width: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', marginBottom: 0 }}
                             />
+                            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.04rem', color: '#071A3E', lineHeight: 1.1 }}>
+                                ZenithWay<br />
+                                <span style={{ fontSize: '0.66rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#0066CC' }}>Technologies</span>
+                            </span>
                         </Link>
                         <p style={{ maxWidth: '34ch', color: '#C7D7E6', fontSize: '0.94rem', lineHeight: 1.6 }}>
                             {SITE_CONFIG.tagline}

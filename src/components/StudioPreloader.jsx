@@ -63,7 +63,7 @@ export default function StudioPreloader({ forceShow = false, onComplete }) {
                     className="zw-preloader"
                     role="status"
                     aria-live="polite"
-                    aria-label="Loading ZenithWay Solutions"
+                    aria-label="Loading ZenithWay Technologies"
                     initial={{ opacity: 1 }}
                     exit={{
                         opacity: 0,
@@ -80,8 +80,9 @@ export default function StudioPreloader({ forceShow = false, onComplete }) {
                             src={SITE_CONFIG.logoPath}
                             alt={SITE_CONFIG.name}
                             className="zw-preloader__logo"
-                            width="220"
-                            height="55"
+                            width="160"
+                            height="160"
+                            style={{ width: '160px', height: '160px', aspectRatio: '1 / 1', objectFit: 'contain', mixBlendMode: 'multiply' }}
                         />
 
                         <div className="zw-preloader__track" aria-hidden="true">

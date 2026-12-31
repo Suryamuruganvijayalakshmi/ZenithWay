@@ -50,10 +50,14 @@ export default function Navbar() {
                         src={SITE_CONFIG.logoPath}
                         alt={SITE_CONFIG.name}
                         className="zw-brand-logo"
-                        width="128"
-                        height="32"
+                        width="44"
+                        height="44"
                         decoding="async"
+                        style={{ height: '44px', width: 'auto', aspectRatio: '1 / 1', objectFit: 'contain', mixBlendMode: 'multiply' }}
                     />
+                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.02rem', letterSpacing: '-0.02em', color: 'var(--zw-navy)' }}>
+                        ZenithWay <span style={{ color: '#0066CC', fontWeight: 600 }}>Technologies</span>
+                    </span>
                 </Link>
 
                 <nav className="zw-nav" aria-label="Primary navigation">

@@ -22,13 +22,13 @@ function buildProductJsonLd(product, canonical) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': product.hasCheckout ? 'Product' : product.externalUrl ? 'WebApplication' : 'SoftwareApplication',
-    name: product.externalUrl ? product.name : `ZenithWay Solutions ${product.name}`,
+    name: product.externalUrl ? product.name : `ZenithWay Technologies ${product.name}`,
     description: product.shortDescription,
     url: product.externalUrl || canonical,
     image: `${SITE_URL}${product.image}`,
     brand: {
       '@type': 'Brand',
-      name: 'ZenithWay Solutions',
+      name: 'ZenithWay Technologies',
     },
   };
 
@@ -90,7 +90,7 @@ function buildStaticRoutes() {
     routes.push({
       route: `products/${product.slug}`,
       meta: {
-        title: `${product.name} | ZenithWay Solutions`,
+        title: `${product.name} | ZenithWay Technologies`,
         description: product.shortDescription,
       },
       ogType: product.hasCheckout ? 'product' : 'website',

@@ -1,11 +1,11 @@
 /**
- * ZenithWay Solutions — Central Site Configuration
+ * ZenithWay Technologies — Central Site Configuration
  * Formerly SignBridge · Official domain: zenithway.online
  * Canonical URL convention: trailing slash (matches Cloudflare Assets 200 OK).
  */
 
 export const SITE_CONFIG = {
-    name: 'ZenithWay Solutions',
+    name: 'ZenithWay Technologies',
     formerName: 'SignBridge',
     shortName: 'ZenithWay',
     tagline: 'Your path to what’s next.',
@@ -15,12 +15,12 @@ export const SITE_CONFIG = {
     siteUrl: 'https://zenithway.online',
     isDomainConfigured: true,
 
-    logoPath: '/images/zenithway-solutions-logo.svg',
-    logoLightPath: '/images/zenithway-solutions-logo-light.svg',
+    logoPath: '/images/zenithway-technologies-logo.jpg',
+    logoLightPath: '/images/zenithway-technologies-logo.jpg',
     ogImagePath: '/images/zenithway-og-card.svg',
 
     // Note: confirm final legal entity, governing jurisdiction, and effective date with counsel
-    legalName: 'ZenithWay Solutions',
+    legalName: 'ZenithWay Technologies',
     jurisdiction: 'Erode, Tamil Nadu, India',
     legalEffectiveDate: '2026-12-30',
 

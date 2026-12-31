@@ -1,11 +1,11 @@
-# ZenithWay Solutions — Official Website
+# ZenithWay Technologies — Official Website
 
-Official website for **ZenithWay Solutions** (formerly SignBridge) at **https://zenithway.online** — *“Your path to what’s next.”*
+Official website for **ZenithWay Technologies** (formerly SignBridge) at **https://zenithway.online** — *“Your path to what’s next.”*
 
 Built with React 19, Vite, React Router, and Tailwind CSS v4.
 
 ## Confirmed Business Details
-- **Company:** ZenithWay Solutions (formerly SignBridge)
+- **Company:** ZenithWay Technologies (formerly SignBridge)
 - **Tagline:** Your path to what’s next.
 - **Website:** `zenithway.online`
 - **Phone:** `9715915555`, `9842253267`
@@ -19,7 +19,7 @@ Built with React 19, Vite, React Router, and Tailwind CSS v4.
 - **Gold:** `#F0B84B` (accessible text variant `#865904` on light surfaces)
 
 ## Routes
-- `/` — Home (with brief “ZenithWay Solutions, formerly SignBridge” transition notice)
+- `/` — Home (with brief “ZenithWay Technologies, formerly SignBridge” transition notice)
 - `/solutions` — Solutions framework (editable placeholders)
 - `/approach` — Delivery lifecycle, standards, and FAQ
 - `/about` — Brand identity, `#rebrand` transition details, verified contact card, and editable profile slots

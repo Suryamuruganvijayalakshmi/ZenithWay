@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker Entry Point for ZenithWay Solutions (zenithway.online)
+ * Cloudflare Worker Entry Point for ZenithWay Technologies (zenithway.online)
  *
  * - Single-hop 301 redirects from legacy domains (signbridge.click) and
  *   deprecated URLs directly to their canonical destination on zenithway.online.
@@ -98,7 +98,7 @@ async function handleCreateOrder(request, env) {
         }
 
         const safeNotes = {
-            product: 'ZenithWay Solutions NFC Smart Card',
+            product: 'ZenithWay Technologies NFC Smart Card',
             package: pack.label,
             quantity: String(pack.qty),
             name_on_card: String(body.notes?.name_on_card || '').slice(0, 120),

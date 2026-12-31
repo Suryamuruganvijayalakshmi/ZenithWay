@@ -58,8 +58,8 @@ export default function HomePage() {
         <>
             <SeoHead {...PAGE_META.home} />
 
-            {/* Clean full-bleed Hero-86 with ClayRobot & rolling ZENITHWAY wordmark (bottom-right pitch area removed) */}
-            <section aria-label="ZenithWay Solutions hero">
+            {/* Clean full-bleed Hero-86 with ClayRobot & rolling ZENITHWAY wordmark */}
+            <section aria-label="ZenithWay Technologies hero">
                 <ErrandHeroSection />
             </section>
 

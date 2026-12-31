@@ -100,7 +100,7 @@ export default function ContactPage() {
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 recordSubmission();
-                setFeedback({ type: 'success', text: 'Thank you — your message has been submitted to ZenithWay Solutions.' });
+                setFeedback({ type: 'success', text: 'Thank you — your message has been submitted to ZenithWay Technologies.' });
                 setName('');
                 setEmail('');
                 setOrganization('');

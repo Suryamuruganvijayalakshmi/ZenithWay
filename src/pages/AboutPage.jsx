@@ -35,37 +35,38 @@ export default function AboutPage() {
                     <div className="zw-split">
                         <StudioReveal className="zw-split__body">
                             <span className="zw-eyebrow">Brand Identity</span>
-                            <KineticHeading id="identity-heading" text="Globe, building, and forward path." className="zw-h2" />
+                            <KineticHeading id="identity-heading" text="Globe, Z mark, and rising star." className="zw-h2" />
                             <p style={{ color: 'var(--zw-body)' }}>
-                                Our approved emblem joins a teal half-globe with a rising blue and gold office building anchored on deep navy—expressing global perspective, solid engineering structure, and forward momentum.
+                                The {SITE_CONFIG.name} logo pairs a global wireframe arc with a bold angular Z in deep navy and electric blue, crossed by an amber upward swoosh leading to a four-point star—expressing precision, ambition, and forward motion.
                             </p>
                             <div className="zw-grid-3" style={{ gap: '14px', marginTop: '8px' }}>
                                 <div className="zw-card zw-card--static" style={{ padding: '18px' }}>
-                                    <div className="zw-icon-chip zw-icon-chip--teal" aria-hidden="true"><Globe size={17} /></div>
-                                    <h3 className="zw-h3" style={{ fontSize: '1rem' }}>Teal</h3>
-                                    <p style={{ fontSize: '0.84rem', color: 'var(--zw-muted)' }}>Perspective &amp; clarity</p>
+                                    <div className="zw-icon-chip zw-icon-chip--navy" aria-hidden="true"><Globe size={17} /></div>
+                                    <h3 className="zw-h3" style={{ fontSize: '1rem' }}>Deep Navy</h3>
+                                    <p style={{ fontSize: '0.84rem', color: 'var(--zw-muted)' }}>Engineering depth</p>
                                 </div>
                                 <div className="zw-card zw-card--static" style={{ padding: '18px' }}>
                                     <div className="zw-icon-chip zw-icon-chip--blue" aria-hidden="true"><Building2 size={17} /></div>
-                                    <h3 className="zw-h3" style={{ fontSize: '1rem' }}>Blue &amp; Navy</h3>
-                                    <p style={{ fontSize: '0.84rem', color: 'var(--zw-muted)' }}>Structure &amp; depth</p>
+                                    <h3 className="zw-h3" style={{ fontSize: '1rem' }}>Azure Blue</h3>
+                                    <p style={{ fontSize: '0.84rem', color: 'var(--zw-muted)' }}>Connected innovation</p>
                                 </div>
                                 <div className="zw-card zw-card--static" style={{ padding: '18px' }}>
                                     <div className="zw-icon-chip zw-icon-chip--gold" aria-hidden="true"><Sun size={17} /></div>
-                                    <h3 className="zw-h3" style={{ fontSize: '1rem' }}>Gold</h3>
-                                    <p style={{ fontSize: '0.84rem', color: 'var(--zw-muted)' }}>Forward energy</p>
+                                    <h3 className="zw-h3" style={{ fontSize: '1rem' }}>Amber Gold</h3>
+                                    <p style={{ fontSize: '0.84rem', color: 'var(--zw-muted)' }}>Momentum &amp; clarity</p>
                                 </div>
                             </div>
                         </StudioReveal>
 
-                        <StudioReveal className="zw-split__media" delay={0.1}>
+                        <StudioReveal className="zw-split__media" delay={0.1} style={{ background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
                             <img
-                                src="/images/zenithway-global-foundation.svg"
-                                alt="Teal half-globe beside rising blue and gold office building anchored on navy"
-                                width="800"
-                                height="600"
+                                src={SITE_CONFIG.logoPath}
+                                alt="ZenithWay Technologies official logo featuring a globe, angular Z mark, amber swoosh, and star"
+                                width="512"
+                                height="512"
                                 loading="lazy"
                                 decoding="async"
+                                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                             />
                         </StudioReveal>
                     </div>

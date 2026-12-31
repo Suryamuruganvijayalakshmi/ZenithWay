@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "zenithway-solutions",
+  "name": "zenithway-technologies",
   "main": "./src/worker.js",
   "compatibility_date": "2026-10-19",
   "workers_dev": true,

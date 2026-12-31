@@ -1,5 +1,5 @@
 /**
- * ZenithWay Solutions — Razorpay Standard Web Checkout Integration
+ * ZenithWay Technologies — Razorpay Standard Web Checkout Integration
  *
  * Security notes:
  * - Never embeds any Razorpay key ID or secret in client code.
@@ -27,7 +27,7 @@ export function loadRazorpayScript() {
 
 export async function initiateRazorpayCheckout({
     packId,
-    description = 'ZenithWay Solutions NFC Smart Card',
+    description = 'ZenithWay Technologies NFC Smart Card',
     customer = {},
     onSuccess,
     onFailure,
@@ -76,7 +76,7 @@ export async function initiateRazorpayCheckout({
             key: orderData.key_id,
             amount: orderData.amount,
             currency: orderData.currency || 'INR',
-            name: 'ZenithWay Solutions',
+            name: 'ZenithWay Technologies',
             description,
             image: '/favicon.svg',
             order_id: orderData.order_id,

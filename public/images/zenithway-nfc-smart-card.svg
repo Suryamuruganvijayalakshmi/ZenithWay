@@ -1,48 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="ZenithWay Solutions contactless NFC Smart Card mockup featuring the approved globe and office building emblem">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="ZenithWay Technologies contactless NFC Smart Card mockup featuring the new Z globe and star emblem">
   <defs>
     <linearGradient id="nfc-bg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#E9E8E4"/>
-      <stop offset="0.58" stop-color="#E2E4E0"/>
-      <stop offset="1" stop-color="#D7D9D5"/>
+      <stop offset="0" stop-color="#F6F8FA"/>
+      <stop offset="1" stop-color="#E7EDF4"/>
     </linearGradient>
-    <linearGradient id="nfc-card-dark" x1="200" y1="180" x2="760" y2="540" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#18324D"/>
-      <stop offset="0.6" stop-color="#102438"/>
-      <stop offset="1" stop-color="#0B1623"/>
+    <linearGradient id="nfc-card-dark" x1="190" y1="220" x2="730" y2="556" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0E2A5C"/>
+      <stop offset="0.58" stop-color="#071A3E"/>
+      <stop offset="1" stop-color="#040F24"/>
     </linearGradient>
     <linearGradient id="nfc-card-back" x1="260" y1="140" x2="800" y2="480" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F7F6F2"/>
-      <stop offset="1" stop-color="#E4E9EE"/>
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EBF1F7"/>
     </linearGradient>
-    <linearGradient id="zw-g1" x1="25" y1="240" x2="125" y2="20" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#13A89E"/>
-      <stop offset="1" stop-color="#42C4B2"/>
+    <linearGradient id="nfc-blue" x1="0" y1="98" x2="102" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E6FD9"/>
+      <stop offset="1" stop-color="#38BDF8"/>
     </linearGradient>
-    <linearGradient id="zw-t1" x1="120" y1="235" x2="240" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2464C8"/>
-      <stop offset="1" stop-color="#4F91F7"/>
+    <linearGradient id="nfc-amber" x1="18" y1="98" x2="112" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F27A0A"/>
+      <stop offset="1" stop-color="#FFD000"/>
     </linearGradient>
     <filter id="nfc-sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#18324D" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#071A3E" flood-opacity="0.28"/>
     </filter>
     <filter id="nfc-sh-soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#18324D" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#071A3E" flood-opacity="0.12"/>
     </filter>
   </defs>
 
   <rect width="960" height="720" rx="28" fill="url(#nfc-bg)"/>
-  <circle cx="770" cy="170" r="200" fill="#13A89E" opacity="0.12"/>
-  <circle cx="190" cy="560" r="190" fill="#2464C8" opacity="0.1"/>
-  <circle cx="700" cy="560" r="140" fill="#F0B84B" opacity="0.14"/>
+  <circle cx="770" cy="170" r="200" fill="#0077E6" opacity="0.1"/>
+  <circle cx="190" cy="560" r="190" fill="#F59E0B" opacity="0.12"/>
 
-  <!-- Back light card (Personal / Portfolio Mode) -->
+  <!-- Back light card -->
   <g transform="rotate(-7 480 350) translate(115 -34)" filter="url(#nfc-sh-soft)">
     <rect x="200" y="190" width="520" height="320" rx="24" fill="url(#nfc-card-back)" stroke="#FFFFFF" stroke-width="2"/>
-    <rect x="236" y="230" width="76" height="12" rx="6" fill="#13A89E" opacity="0.85"/>
-    <rect x="236" y="254" width="150" height="8" rx="4" fill="#18324D" opacity="0.18"/>
+    <rect x="236" y="230" width="76" height="12" rx="6" fill="#0077E6" opacity="0.85"/>
+    <rect x="236" y="254" width="150" height="8" rx="4" fill="#071A3E" opacity="0.16"/>
     <rect x="576" y="226" width="106" height="106" rx="14" fill="#FFFFFF" stroke="#DCE4EC"/>
-    <!-- Minimalist QR motif -->
-    <g fill="#18324D">
+    <g fill="#071A3E">
       <rect x="594" y="244" width="24" height="24" rx="4"/>
       <rect x="640" y="244" width="24" height="24" rx="4"/>
       <rect x="594" y="290" width="24" height="24" rx="4"/>
@@ -50,44 +47,40 @@
       <rect x="644" y="278" width="20" height="10" rx="2"/>
       <rect x="626" y="298" width="38" height="16" rx="3"/>
     </g>
-    <text x="236" y="458" fill="#18324D" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="3">PORTFOLIO · BUSINESS</text>
-    <path d="M236 474h220" stroke="#F0B84B" stroke-width="3" stroke-linecap="round"/>
+    <text x="236" y="458" fill="#071A3E" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="3">PORTFOLIO · BUSINESS</text>
+    <path d="M236 474h220" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
   </g>
 
   <!-- Primary dark navy NFC Smart Card -->
   <g transform="rotate(3 470 390)" filter="url(#nfc-sh)">
     <rect x="190" y="222" width="540" height="334" rx="24" fill="url(#nfc-card-dark)"/>
-    <!-- Crisp diagonal accent ribbons -->
-    <path d="M530 556 L730 390 L730 532 Q730 556 706 556 Z" fill="#13A89E" opacity="0.24"/>
-    <path d="M600 556 L730 448 L730 532 Q730 556 706 556 Z" fill="#F0B84B" opacity="0.88"/>
-    <rect x="190" y="222" width="540" height="6" rx="3" fill="#42C4B2" opacity="0.9"/>
+    <path d="M525 556 L730 390 L730 532 Q730 556 706 556 Z" fill="#0077E6" opacity="0.24"/>
+    <path d="M604 556 L730 452 L730 532 Q730 556 706 556 Z" fill="url(#nfc-amber)" opacity="0.9"/>
+    <rect x="190" y="222" width="540" height="6" rx="3" fill="#0099FF"/>
 
-    <!-- Contactless NFC Wave Icon -->
-    <g transform="translate(646 266)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="4" opacity="0.86">
+    <!-- Contactless NFC Waves -->
+    <g transform="translate(646 266)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="4" opacity="0.88">
       <path d="M0 10 a14 14 0 0 1 0 24"/>
       <path d="M11 3 a24 24 0 0 1 0 38"/>
       <path d="M22 -4 a34 34 0 0 1 0 52"/>
     </g>
 
-    <!-- Approved ZenithWay Emblem inside card -->
-    <g transform="translate(238 286) scale(0.55)" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M119 18C63 37 27 88 27 143c0 42 17 78 46 101h46Z" fill="rgba(66,196,178,0.18)"/>
-      <g fill="none" stroke="url(#zw-g1)">
-        <path d="M119 18C63 37 27 88 27 143c0 42 17 78 46 101" stroke-width="9"/>
-        <path d="M119 44C82 62 59 99 59 143c0 37 13 69 37 92M119 72C99 88 89 114 89 143c0 35 9 66 30 92" stroke-width="5.5"/>
-        <path d="M37 101c23 12 50 18 82 18M27 143h92M40 185c22-11 49-17 79-17" stroke-width="5.5"/>
+    <!-- New Z Globe Star Emblem -->
+    <g transform="translate(232 284) scale(1.22)">
+      <g fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.82">
+        <path d="M58 24a38 38 0 0 0-34 56"/>
+        <path d="M46 28a40 40 0 0 0-12 50"/>
+        <path d="M22 50h34"/>
+        <path d="M26 68h26"/>
       </g>
-      <path d="M119 235V66l63-37v206Z" fill="url(#zw-t1)"/>
-      <path d="M182 229V91l56 31v107Z" fill="#F0B84B"/>
-      <path d="M139 75v142M160 62v155" stroke="#DCEBFF" stroke-width="5.5"/>
-      <path d="M200 111v106M220 123v94" stroke="#FFF4D9" stroke-width="5.5"/>
-      <path d="M18 235h248" stroke="#FFFFFF" stroke-width="9"/>
+      <path d="M38 32h56l-10 15H54L38 32ZM84 47L42 82l-12 16h24l36-41-6-10ZM64 82h30l-10 16H52l12-16Z" fill="url(#nfc-blue)"/>
+      <path d="M22 96C38 78 68 62 104 42" fill="none" stroke="url(#nfc-amber)" stroke-width="4.8" stroke-linecap="round"/>
+      <path d="M104 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="url(#nfc-amber)"/>
     </g>
 
-    <!-- Card Typography -->
-    <text x="410" y="366" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="38" font-weight="600" letter-spacing="-1.2">ZenithWay</text>
-    <path d="M412 380h180" stroke="#42C4B2" stroke-width="2.5"/>
-    <text x="413" y="402" fill="#B8D4E4" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="5">SOLUTIONS</text>
+    <text x="394" y="366" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="38" font-weight="700" letter-spacing="-1">Zenith<tspan fill="#38BDF8">Way</tspan></text>
+    <path d="M396 382h205" stroke="#F59E0B" stroke-width="2.5"/>
+    <text x="397" y="405" fill="#B8D4EE" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="5">TECHNOLOGIES</text>
 
     <text x="242" y="490" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="3.5">NFC SMART CARD</text>
     <text x="242" y="514" fill="#9BB8D1" font-family="Inter, sans-serif" font-size="13" font-weight="500">One tap. Every connection. · zenithway.online</text>

@@ -1,5 +1,5 @@
 /**
- * ZenithWay Solutions — Form Sanitization, Validation & Rate Limiting
+ * ZenithWay Technologies — Form Sanitization, Validation & Rate Limiting
  */
 
 export function sanitizeInput(value) {

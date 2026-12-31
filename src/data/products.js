@@ -1,9 +1,9 @@
 /**
- * ZenithWay Solutions — Migrated Product Catalog
+ * ZenithWay Technologies — Migrated Product Catalog
  *
  * Preserves exact product names, descriptions, features, options, and INR
  * pricing migrated from the former SignBridge site (d709778), rebranded for
- * ZenithWay Solutions (zenithway.online).
+ * ZenithWay Technologies (zenithway.online).
  *
  * Availability note flagged for owner confirmation:
  * The former products data flagged NFC Smart Card as `isComingSoon: true`
@@ -57,11 +57,11 @@ export const PRODUCTS_DATA = [
         shortDescription:
             'A unified contactless NFC identity card engineered for both business networking and personal portfolios. Share company branding, services, and enquiry forms—or your projects, skills, and resume with a single tap.',
         description:
-            'ZenithWay Solutions NFC Smart Card bridges physical interaction with instant digital connectivity. Engineered with an ultra-responsive contactless NFC chip and custom finish, one single card powers both your professional business profile and your personal portfolio. Tap against any compatible smartphone to share your services, products, resume, contact channels, and portfolio instantly—with zero apps required.',
+            'ZenithWay Technologies NFC Smart Card bridges physical interaction with instant digital connectivity. Engineered with an ultra-responsive contactless NFC chip and custom finish, one single card powers both your professional business profile and your personal portfolio. Tap against any compatible smartphone to share your services, products, resume, contact channels, and portfolio instantly—with zero apps required.',
         problemStatement:
             'Carrying traditional paper visiting cards and sharing multiple fragmented links (resumes, LinkedIn, GitHub, portfolios, WhatsApp) creates friction, leads to lost connections, and requires costly reprints whenever contact information or offerings change.',
         ourSolution:
-            'ZenithWay Solutions NFC Smart Card unifies your complete professional and personal presence into one physical contactless card backed by dual-mode digital profiles. Seamlessly toggle between your Company Business Profile and your Personal Career Portfolio from a single intuitive dashboard, and share everything with a single tap—no app download needed.',
+            'ZenithWay Technologies NFC Smart Card unifies your complete professional and personal presence into one physical contactless card backed by dual-mode digital profiles. Seamlessly toggle between your Company Business Profile and your Personal Career Portfolio from a single intuitive dashboard, and share everything with a single tap—no app download needed.',
         highlightedFeatures: [
             'For Business & Personal Use (Dual-Mode)',
             'One tap contactless NFC & unique URL',
@@ -111,7 +111,7 @@ export const PRODUCTS_DATA = [
             'Content Creators & Agencies',
         ],
         image: '/images/zenithway-nfc-smart-card.svg',
-        imageAlt: 'ZenithWay Solutions contactless NFC Smart Card mockup showing the approved globe and building emblem',
+        imageAlt: 'ZenithWay Technologies contactless NFC Smart Card mockup showing the approved globe and building emblem',
         accent: 'blue',
         hasCheckout: true,
         packs: NFC_PACK_OPTIONS,

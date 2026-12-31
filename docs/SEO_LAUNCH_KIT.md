@@ -1,7 +1,7 @@
-# ZenithWay Solutions — Off-Site SEO & Launch Action Kit
+# ZenithWay Technologies — Off-Site SEO & Launch Action Kit
 
 Everything that can be done in code is already live in this repository and pushed to `main`.
-Complete the account-gated actions below to get **`zenithway.online`** indexed in Google/Bing and maximize ranking for **“ZenithWay Solutions”**.
+Complete the account-gated actions below to get **`zenithway.online`** indexed in Google/Bing and maximize ranking for **“ZenithWay Technologies”**.
 
 ---
 
@@ -62,13 +62,13 @@ On the `zenithway.online` zone:
 ## 4. Google Business Profile (Top-of-Page Brand Panel)
 
 Create or claim your listing with the **exact same verified details** shown on the website:
-- **Business name:** `ZenithWay Solutions`
+- **Business name:** `ZenithWay Technologies`
 - **Primary category:** Software company *(secondary: Website designer / Technology consultant, if applicable)*
 - **Address:** `188/2, Kokkarayanpettai, Pappalayam, Erode`
 - **Phone:** `9715915555` (secondary: `9842253267`)
 - **Website:** `https://zenithway.online/`
 - **Description:**
-  > ZenithWay Solutions (formerly SignBridge) is a software engineering and AI startup based in Erode. We build NFC Smart Cards, FarmCargo agricultural procurement intelligence, ToolSaga, LostPoll, cloud platforms, and IoT systems. Your path to what’s next.
+  > ZenithWay Technologies (formerly SignBridge) is a software engineering and AI startup based in Erode. We build NFC Smart Cards, FarmCargo agricultural procurement intelligence, ToolSaga, LostPoll, cloud platforms, and IoT systems. Your path to what’s next.
 
 ---
 
@@ -79,17 +79,17 @@ Paste this clean footer link on **ToolSaga** (`toolsaga.in`), **LostPoll** (`pol
 ```html
 <p>
   Built by
-  <a href="https://zenithway.online/" rel="noopener">ZenithWay Solutions</a>
+  <a href="https://zenithway.online/" rel="noopener">ZenithWay Technologies</a>
 </p>
 ```
 
-*(On **LostPoll**, also replace `"by SignBridge"` in the title/loader with `"by ZenithWay Solutions"`.)*
+*(On **LostPoll**, also replace `"by SignBridge"` in the title/loader with `"by ZenithWay Technologies"`.)*
 
 ---
 
 ## 6. Social & GitHub Profile Alignment
 
 Update every profile to show **exact consistent branding** pointing to `https://zenithway.online/`:
-- **LinkedIn** (`https://www.linkedin.com/company/zenithway`): Confirm company name is **ZenithWay Solutions**, tagline **“Your path to what’s next.”**, website `https://zenithway.online/`, location **Erode**.
-- **Instagram** (`https://www.instagram.com/zenithway.solutions`): Confirm bio line `ZenithWay Solutions (formerly SignBridge) — Software, AI, Cloud & IoT` and link `https://zenithway.online/`.
+- **LinkedIn** (`https://www.linkedin.com/company/zenithway`): Confirm company name is **ZenithWay Technologies**, tagline **“Your path to what’s next.”**, website `https://zenithway.online/`, location **Erode**.
+- **Instagram** (`https://www.instagram.com/zenithway.solutions`): Confirm bio line `ZenithWay Technologies (formerly SignBridge) — Software, AI, Cloud & IoT` and link `https://zenithway.online/`.
 - **GitHub** (`https://github.com/Suryamuruganvijayalakshmi/ZenithWay`): Set repo **Website** to `https://zenithway.online/` and add description matching the site.
