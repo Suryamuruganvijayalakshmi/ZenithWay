@@ -20,7 +20,7 @@ import SeoHead from '../components/SeoHead.jsx';
 import Navbar from '../components/Navbar.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
 import BuyCardModal from '../components/BuyCardModal.jsx';
-import { AmbientOrbitRing, KineticHeading, KineticRule, ParallaxFrame, SOFT, StudioReveal } from '../components/MotionPrimitives.jsx';
+import { AmbientOrbitRing, KineticHeading, KineticRule, ParallaxFrame, SOFT, SpotlightCard, StudioReveal } from '../components/MotionPrimitives.jsx';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import {
     PAGE_META,
@@ -134,12 +134,10 @@ export default function HomePage() {
                         {CAPABILITIES.map((cap, idx) => {
                             const Icon = CAP_ICONS[cap.id] || Terminal;
                             return (
-                                <StudioReveal
+                                <SpotlightCard
                                     key={cap.num}
                                     delay={idx * 0.06}
                                     className={`zw-card zw-card--accent-${cap.accent}`}
-                                    whileHover={{ y: -5 }}
-                                    transition={SOFT}
                                 >
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                         <span className="zw-step-number">{cap.num} // CORE</span>
@@ -154,7 +152,7 @@ export default function HomePage() {
                                             <span key={tag} className="zw-tag">{tag}</span>
                                         ))}
                                     </div>
-                                </StudioReveal>
+                                </SpotlightCard>
                             );
                         })}
                     </div>
@@ -278,7 +276,7 @@ export default function HomePage() {
 
                     <div className="zw-grid-2">
                         {RESEARCH_PROJECTS.map((proj, idx) => (
-                            <StudioReveal
+                            <SpotlightCard
                                 key={proj.id}
                                 delay={idx * 0.08}
                                 className={`zw-card zw-card--accent-${proj.accent}`}
@@ -341,7 +339,7 @@ export default function HomePage() {
                                         )}
                                     </div>
                                 </div>
-                            </StudioReveal>
+                            </SpotlightCard>
                         ))}
                     </div>
                 </div>
@@ -379,18 +377,29 @@ export default function HomePage() {
                         {APPROACH_STEPS.map((item, idx) => {
                             const isActive = idx === activeStep;
                             return (
-                                <button
+                                <motion.button
                                     key={item.step}
                                     type="button"
                                     onMouseEnter={() => setActiveStep(idx)}
+                                    onFocus={() => setActiveStep(idx)}
                                     onClick={() => setActiveStep(idx)}
                                     aria-pressed={isActive}
+                                    whileTap={{ scale: 0.98 }}
                                     className={`zw-step-card ${isActive ? 'is-active' : ''}`}
+                                    style={{ position: 'relative', overflow: 'hidden' }}
                                 >
-                                    <span className="zw-num-display" style={{ fontSize: '1.55rem' }}>{item.step}</span>
-                                    <h3 className="zw-h3">{item.title}</h3>
-                                    <p style={{ fontSize: '0.9rem', opacity: isActive ? 0.8 : 0.72 }}>{item.desc}</p>
-                                </button>
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="zw-active-step-bg"
+                                            className="zw-step-active-bg"
+                                            transition={SOFT}
+                                            aria-hidden="true"
+                                        />
+                                    )}
+                                    <span className="zw-num-display" style={{ fontSize: '1.55rem', position: 'relative', zIndex: 1 }}>{item.step}</span>
+                                    <h3 className="zw-h3" style={{ position: 'relative', zIndex: 1 }}>{item.title}</h3>
+                                    <p style={{ fontSize: '0.9rem', opacity: isActive ? 0.85 : 0.72, position: 'relative', zIndex: 1 }}>{item.desc}</p>
+                                </motion.button>
                             );
                         })}
                     </div>

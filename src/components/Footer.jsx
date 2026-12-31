@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/siteConfig.js';
+import { ParallaxWordmark } from './MotionPrimitives.jsx';
 
 export default function Footer({ onReplayIntro }) {
     const year = 2025;
@@ -97,7 +98,7 @@ export default function Footer({ onReplayIntro }) {
                     </div>
                 </div>
 
-                <p className="zw-footer-wordmark" aria-hidden="true">ZENITHWAY</p>
+                <ParallaxWordmark text="ZENITHWAY" className="zw-footer-wordmark" />
 
                 <div className="zw-footer__bottom">
                     <span>© {year} {SITE_CONFIG.name}. All rights reserved.</span>

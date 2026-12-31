@@ -61,17 +61,27 @@ export default function Navbar() {
                 </Link>
 
                 <nav className="zw-nav" aria-label="Primary navigation">
-                    {NAV_ITEMS.map((item) => (
-                        <NavLink
-                            key={item.to}
-                            to={item.to}
-                            className={({ isActive }) =>
-                                `zw-nav-link ${isActive ? 'is-active' : ''}`
-                            }
-                        >
-                            {item.label}
-                        </NavLink>
-                    ))}
+                    {NAV_ITEMS.map((item) => {
+                        const active = pathname === item.to || (item.to !== '/' && pathname.startsWith(item.to.replace(/\/$/, '')));
+                        return (
+                            <NavLink
+                                key={item.to}
+                                to={item.to}
+                                className={`zw-nav-link ${active ? 'is-active' : ''}`}
+                                style={{ position: 'relative' }}
+                            >
+                                {item.label}
+                                {active && (
+                                    <motion.span
+                                        layoutId="zw-nav-active-bar"
+                                        className="zw-nav-active-bar"
+                                        transition={SOFT}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                            </NavLink>
+                        );
+                    })}
                 </nav>
 
                 <div className="zw-header__actions">
@@ -114,7 +124,7 @@ export default function Navbar() {
                                 </NavLink>
                             ))}
                         </div>
-                        <Link to="/contact" className="zw-btn zw-btn--primary" style={{ width: '100%' }}>
+                        <Link to="/contact/" className="zw-btn zw-btn--primary" style={{ width: '100%' }}>
                             <span>Get in Touch</span>
                             <ArrowRight size={15} aria-hidden="true" />
                         </Link>

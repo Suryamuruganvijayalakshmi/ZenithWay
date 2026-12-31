@@ -1,12 +1,12 @@
 import React, { useState, useCallback } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import StudioPreloader from './StudioPreloader.jsx';
-import { FLUID, ScrollProgressBar } from './MotionPrimitives.jsx';
+import { FLUID, ROLL, ScrollProgressBar } from './MotionPrimitives.jsx';
 
 export default function Layout({ children }) {
     const { pathname } = useLocation();
@@ -50,7 +50,14 @@ export default function Layout({ children }) {
                 {!isHome && <Navbar />}
 
                 <main id="main-content" className="zw-main" tabIndex={-1}>
-                    {children}
+                    <motion.div
+                        key={pathname}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.34, ease: ROLL }}
+                    >
+                        {children}
+                    </motion.div>
                 </main>
 
                 <Footer onReplayIntro={handleReplayIntro} />

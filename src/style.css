@@ -21,14 +21,14 @@
   --zw-rule: rgba(24, 50, 77, 0.1);
   --zw-rule-strong: rgba(24, 50, 77, 0.2);
 
-  /* Approved ZenithWay Brand Accents */
-  --zw-navy: #18324D;
-  --zw-teal: #13A89E;
-  --zw-teal-text: #0C6F69;
-  --zw-blue: #2464C8;
-  --zw-blue-hover: #1B4F9E;
-  --zw-gold: #F0B84B;
-  --zw-gold-text: #7D5406;
+  /* Approved ZenithWay Technologies Brand Accents */
+  --zw-navy: #071A3E;
+  --zw-teal: #0080E6;
+  --zw-teal-text: #005BB5;
+  --zw-blue: #0066CC;
+  --zw-blue-hover: #0052A3;
+  --zw-gold: #F59E0B;
+  --zw-gold-text: #B45309;
 
   /* Kinetic Typography (loaded locally via src/components/originkit/fonts-local.css) */
   --font-display: "Funnel", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -373,7 +373,16 @@ a:hover {
 .zw-nav-link.is-active {
   color: var(--zw-ink);
   opacity: 1;
-  border-bottom-color: var(--zw-ink);
+}
+
+.zw-nav-active-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #071A3E 0%, #0066CC 70%, #F59E0B 100%);
 }
 
 .zw-header__actions {
@@ -427,6 +436,8 @@ a:hover {
 
 /* Tactile Pill & Brutalist Buttons */
 .zw-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -440,9 +451,35 @@ a:hover {
   text-transform: uppercase;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.zw-btn svg,
+.zw-text-link svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zw-btn:hover svg,
+.zw-text-link:hover svg {
+  transform: translate(2px, -1px);
+}
+
+.zw-btn--primary::after,
+.zw-btn--gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.zw-btn--primary:hover::after,
+.zw-btn--gold:hover::after {
+  transform: translateX(120%);
 }
 
 .zw-btn--primary,
@@ -1374,19 +1411,28 @@ a:hover {
   color: #586B7E;
 }
 
-/* Ambient Orbit Ring inside dark philosophy banner */
+/* Ambient Orbit Rings inside dark navy philosophy banner */
 .zw-ambient-orbit {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(360px, 52vw, 660px);
-  height: clamp(360px, 52vw, 660px);
-  margin-left: calc(clamp(360px, 52vw, 660px) / -2);
-  margin-top: calc(clamp(360px, 52vw, 660px) / -2);
+  width: clamp(380px, 54vw, 680px);
+  height: clamp(380px, 54vw, 680px);
+  margin-left: calc(clamp(380px, 54vw, 680px) / -2);
+  margin-top: calc(clamp(380px, 54vw, 680px) / -2);
   border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
   pointer-events: none;
   z-index: 1;
+}
+
+.zw-ambient-orbit--inner {
+  width: clamp(240px, 34vw, 440px);
+  height: clamp(240px, 34vw, 440px);
+  margin-left: calc(clamp(240px, 34vw, 440px) / -2);
+  margin-top: calc(clamp(240px, 34vw, 440px) / -2);
+  border-style: solid;
+  border-color: rgba(0, 153, 255, 0.12);
 }
 
 .zw-ambient-orbit__dot {
@@ -1396,24 +1442,69 @@ a:hover {
   border-radius: 50%;
 }
 
-.zw-ambient-orbit__dot--teal {
+.zw-ambient-orbit__dot--blue {
   top: -5px;
   left: 50%;
   margin-left: -5px;
-  background: #42C4B2;
-  box-shadow: 0 0 18px rgba(66, 196, 178, 0.75);
+  background: #38BDF8;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
 }
 
-.zw-ambient-orbit__dot--gold {
+.zw-ambient-orbit__dot--amber {
   bottom: -5px;
   left: 50%;
   margin-left: -5px;
-  background: #F0B84B;
-  box-shadow: 0 0 18px rgba(240, 184, 75, 0.75);
+  background: #F59E0B;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+}
+
+/* Cursor-tracking Executive Spotlight Card */
+.zw-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.zw-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(0, 102, 204, 0.08),
+    rgba(245, 158, 11, 0.03) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.zw-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Shared-element animated active panel on 8-step process cards */
+.zw-step-card.is-active {
+  background: transparent;
+  border-color: #071A3E;
+  color: #F4F7FA;
+}
+
+.zw-step-active-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #0E2A5C 0%, #071A3E 100%);
+  border-radius: inherit;
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zw-ambient-orbit {
+  .zw-ambient-orbit,
+  .zw-spotlight-card::before,
+  .zw-btn--primary::after,
+  .zw-btn--gold::after {
     display: none;
   }
 }
