@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import { ParallaxWordmark } from './MotionPrimitives.jsx';
 
-export default function Footer({ onReplayIntro }) {
+export default function Footer() {
     const year = 2025;
 
     return (
@@ -48,30 +48,22 @@ export default function Footer({ onReplayIntro }) {
                     </div>
 
                     <div>
-                        <h2 className="zw-footer__heading">Products &amp; Expertise</h2>
+                        <h2 className="zw-footer__heading">Products</h2>
                         <ul className="zw-footer__links">
                             <li><Link to="/products/">All Products</Link></li>
                             <li><Link to="/products/nfc-smart-card/">NFC Smart Card</Link></li>
                             <li><Link to="/products/farmcargo/">FarmCargo</Link></li>
                             <li><Link to="/products/toolsaga/">ToolSaga</Link></li>
                             <li><Link to="/products/lostpoll/">LostPoll</Link></li>
-                            <li><Link to="/#capabilities">Software &amp; AI</Link></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h2 className="zw-footer__heading">Social &amp; Policies</h2>
+                        <h2 className="zw-footer__heading">Company</h2>
                         <ul className="zw-footer__links">
-                            <li>
-                                <a href={SITE_CONFIG.socialLinks.instagram} target="_blank" rel="noopener noreferrer">
-                                    Instagram
-                                </a>
-                            </li>
-                            <li>
-                                <a href={SITE_CONFIG.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
-                                    LinkedIn
-                                </a>
-                            </li>
+                            <li><Link to="/solutions/">Solutions</Link></li>
+                            <li><Link to="/approach/">Our Process</Link></li>
+                            <li><Link to="/about/">About Us</Link></li>
                             <li><Link to="/privacy-policy/">Privacy Policy</Link></li>
                             <li><Link to="/terms-of-use/">Terms of Use</Link></li>
                             <li><Link to="/accessibility/">Accessibility</Link></li>
@@ -94,6 +86,11 @@ export default function Footer({ onReplayIntro }) {
                             <li style={{ color: '#C7D7E6', fontSize: '0.9rem', lineHeight: 1.5 }}>
                                 {SITE_CONFIG.contact.address}
                             </li>
+                            <li style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', paddingTop: '6px' }}>
+                                <a href={SITE_CONFIG.socialLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                                <a href={SITE_CONFIG.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                                <a href={SITE_CONFIG.socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -102,24 +99,6 @@ export default function Footer({ onReplayIntro }) {
 
                 <div className="zw-footer__bottom">
                     <span>© {year} {SITE_CONFIG.name}. All rights reserved.</span>
-                    {onReplayIntro && (
-                        <button
-                            type="button"
-                            onClick={onReplayIntro}
-                            style={{
-                                background: 'none',
-                                border: 'none',
-                                color: '#42C4B2',
-                                cursor: 'pointer',
-                                fontFamily: 'inherit',
-                                fontSize: '0.76rem',
-                                letterSpacing: '0.09em',
-                                textTransform: 'uppercase',
-                            }}
-                        >
-                            ↺ Replay Intro
-                        </button>
-                    )}
                     <span className="zw-footer__tagline">{SITE_CONFIG.tagline}</span>
                 </div>
             </div>

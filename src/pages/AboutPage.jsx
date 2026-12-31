@@ -77,7 +77,7 @@ export default function AboutPage() {
                 <div className="zw-container">
                     <StudioReveal className="zw-obsidian-card" style={{ maxWidth: '940px' }}>
                         <span className="zw-status-pill">
-                            <span className="zw-pulse-dot" style={{ color: '#F0B84B' }} aria-hidden="true" />
+                            <span className="zw-pulse-dot" style={{ color: '#F59E0B' }} aria-hidden="true" />
                             Transition Notice
                         </span>
                         <h2 id="rebrand-heading" className="zw-h2">
@@ -115,7 +115,7 @@ export default function AboutPage() {
                                         width: '64px',
                                         height: '64px',
                                         borderRadius: '18px',
-                                        background: 'linear-gradient(135deg, #18324D 0%, #13A89E 100%)',
+                                        background: 'linear-gradient(135deg, #071A3E 0%, #0066CC 100%)',
                                         color: '#FFFFFF',
                                         display: 'flex',
                                         alignItems: 'center',

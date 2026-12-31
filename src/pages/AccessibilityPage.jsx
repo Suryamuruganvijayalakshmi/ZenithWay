@@ -41,7 +41,7 @@ export default function AccessibilityPage() {
                         <section>
                             <h2>Continuous Review</h2>
                             <p>
-                                As placeholder content is replaced with finalized {SITE_CONFIG.name} copy, imagery, and forms, please review alt text, contrast, heading order, and keyboard interaction to keep the site accessible.
+                                We review alt text, contrast, heading order, and keyboard interaction as {SITE_CONFIG.name} adds new products, pages, and forms so the site remains accessible.
                             </p>
                         </section>
 

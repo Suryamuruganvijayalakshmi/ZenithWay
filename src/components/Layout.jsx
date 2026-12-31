@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -11,18 +11,10 @@ import { FLUID, ROLL, ScrollProgressBar } from './MotionPrimitives.jsx';
 export default function Layout({ children }) {
     const { pathname } = useLocation();
     const isHome = pathname === '/';
-    const [replayKey, setReplayKey] = useState(0);
-
-    const handleReplayIntro = useCallback(() => {
-        setReplayKey((k) => k + 1);
-    }, []);
 
     return (
         <MotionConfig reducedMotion="user" transition={FLUID}>
-            <StudioPreloader
-                key={replayKey}
-                forceShow={replayKey > 0}
-            />
+            <StudioPreloader />
 
             <div className="zw-shell">
                 <ScrollProgressBar />
@@ -39,7 +31,7 @@ export default function Layout({ children }) {
                                 <strong>{SITE_CONFIG.name}</strong>, formerly {SITE_CONFIG.formerName} — now at{' '}
                                 <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{SITE_CONFIG.domain}</span>.
                             </span>
-                            <Link to="/about#rebrand" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                            <Link to="/about/#rebrand" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                 <span>About the update</span>
                                 <ArrowRight size={13} aria-hidden="true" />
                             </Link>
@@ -60,7 +52,7 @@ export default function Layout({ children }) {
                     </motion.div>
                 </main>
 
-                <Footer onReplayIntro={handleReplayIntro} />
+                <Footer />
             </div>
         </MotionConfig>
     );

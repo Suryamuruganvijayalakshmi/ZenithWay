@@ -27,7 +27,7 @@ export default function SolutionsPage() {
                     <Breadcrumb current="Solutions" />
                     <div className="zw-page-hero__content">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#2464C8' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#0066CC' }} aria-hidden="true" />
                             Capabilities &amp; Solutions
                         </span>
                         <KineticHeading as="h1" text="Full-stack engineering for modern startups." className="zw-h1" />

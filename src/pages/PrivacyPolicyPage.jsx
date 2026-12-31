@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
                         <section>
                             <h2>2. Information You Provide</h2>
                             <p>
-                                When using the contact form or contacting us directly, you may provide your name, email address, phone number, organization, inquiry topic, and message. If <code>VITE_CONTACT_ENDPOINT</code> is not configured, the form prepares a message for you to send from your own email app rather than storing data on a backend server.
+                                When using the contact form or contacting us directly, you may provide your name, email address, phone number, organization, inquiry topic, and message. Where an online submission backend is not active, the form prepares a message for you to send from your own email app rather than storing data on a backend server.
                             </p>
                         </section>
 
@@ -53,9 +53,9 @@ export default function PrivacyPolicyPage() {
                         </section>
 
                         <section>
-                            <h2>4. Cookies &amp; Analytics</h2>
+                            <h2>4. Cookies, Analytics &amp; Checkout</h2>
                             <p>
-                                [Document clearly whether analytics, cookies, or tracking scripts are enabled. No third-party marketing trackers or payment scripts are bundled in this base build.]
+                                No third-party marketing trackers are bundled in this website. When you choose to order an NFC Smart Card, Razorpay’s standard checkout script is loaded solely to process that payment. [Confirm whether any additional analytics or cookies are enabled.]
                             </p>
                         </section>
 

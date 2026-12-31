@@ -24,7 +24,6 @@ import { AmbientOrbitRing, KineticHeading, KineticRule, ParallaxFrame, SOFT, Spo
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import {
     PAGE_META,
-    DISCIPLINES,
     CAPABILITIES,
     RESEARCH_PROJECTS,
     APPROACH_STEPS,
@@ -43,10 +42,10 @@ const CAP_ICONS = {
 };
 
 const ACCENT_HEX = {
-    teal: '#13A89E',
-    blue: '#2464C8',
-    gold: '#F0B84B',
-    navy: '#18324D',
+    teal: '#0080E6',
+    blue: '#0066CC',
+    gold: '#D97706',
+    navy: '#071A3E',
 };
 
 export default function HomePage() {
@@ -66,63 +65,150 @@ export default function HomePage() {
             {/* Sticky minimalist navigation directly below hero */}
             <Navbar />
 
-            {/* Disciplines Infinite Marquee */}
-            <section className="zw-marquee" aria-label="Technology disciplines">
-                <div className="zw-marquee-track">
-                    {DISCIPLINES.concat(DISCIPLINES).map((item, idx) => (
-                        <React.Fragment key={`${item}-${idx}`}>
-                            <span className="zw-marquee-item">{item}</span>
-                            <span className="zw-marquee-dot" aria-hidden="true">✳</span>
-                        </React.Fragment>
-                    ))}
-                </div>
-            </section>
-
-            {/* Concise Rebrand Notice */}
-            <section className="zw-section" style={{ paddingBlock: 'clamp(44px, 6vw, 72px)' }} aria-labelledby="transition-heading">
+            {/* Compact Rebrand & Direct Contact Strip */}
+            <section style={{ paddingBlock: 'clamp(28px, 4vw, 44px)' }} aria-labelledby="transition-heading">
                 <div className="zw-container">
-                    <StudioReveal className="zw-obsidian-card">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-                            <span className="zw-status-pill">
-                                <motion.span
-                                    className="zw-pulse-dot"
-                                    style={{ color: '#42C4B2' }}
-                                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-                                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                                />
-                                {SITE_CONFIG.domain} · Formerly {SITE_CONFIG.formerName}
-                            </span>
-                            <span style={{ fontSize: '0.74rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.55)' }}>
-                                {SITE_CONFIG.tagline}
-                            </span>
+                    <StudioReveal className="zw-transition-strip">
+                        <div style={{ maxWidth: '66ch' }}>
+                            <p id="transition-heading" style={{ fontSize: '0.96rem', color: 'var(--zw-body)', margin: 0 }}>
+                                <strong style={{ color: 'var(--zw-navy)' }}>{SITE_CONFIG.name}</strong>, formerly{' '}
+                                <strong>{SITE_CONFIG.formerName}</strong> — {SITE_CONFIG.tagline} Now at{' '}
+                                <strong>{SITE_CONFIG.domain}</strong>.
+                            </p>
+                            <p style={{ fontSize: '0.86rem', color: 'var(--zw-muted)', margin: '6px 0 0' }}>
+                                Direct: <a href="tel:9715915555">9715915555</a> · <a href="tel:9842253267">9842253267</a> ·{' '}
+                                <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
+                            </p>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '24px' }}>
-                            <div style={{ maxWidth: '66ch' }}>
-                                <h2 id="transition-heading" className="zw-h2" style={{ color: '#FFFFFF', marginBottom: '12px' }}>
-                                    {SITE_CONFIG.name}, formerly {SITE_CONFIG.formerName}.
-                                </h2>
-                                <p style={{ color: 'rgba(243,241,236,0.78)', fontSize: '0.98rem' }}>
-                                    {SITE_CONFIG.studioSummary} Contact us directly at{' '}
-                                    <a href="tel:9715915555">9715915555</a>, <a href="tel:9842253267">9842253267</a>, or{' '}
-                                    <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>.
-                                </p>
-                            </div>
-                            <Link to="/contact/" className="zw-btn zw-btn--gold">
-                                <span>Start a Project</span>
-                                <ArrowUpRight size={15} aria-hidden="true" />
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                            <Link to="/products/" className="zw-btn zw-btn--primary zw-btn--sm">
+                                <span>Browse Products</span>
+                                <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
+                            <Link to="/contact/" className="zw-btn zw-btn--secondary zw-btn--sm">
+                                <span>Contact Us</span>
                             </Link>
                         </div>
                     </StudioReveal>
                 </div>
             </section>
 
-            {/* 01 // Capabilities & Stack */}
+            {/* 01 // Products & Platforms (front and center for immediate clarity) */}
+            <section className="zw-section" id="products" aria-labelledby="products-heading">
+                <div className="zw-container">
+                    <div className="zw-section-header">
+                        <span className="zw-eyebrow">
+                            <span className="zw-eyebrow-dot" style={{ background: '#F59E0B' }} aria-hidden="true" />
+                            Products &amp; Platforms
+                        </span>
+                        <KineticHeading id="products-heading" text="Built for real-world scale." className="zw-h2" />
+                        <p className="zw-lead">
+                            Explore {SITE_CONFIG.name} products across contactless NFC digital identity, agricultural procurement intelligence, browser-private Indian daily utilities, and classroom polling.
+                        </p>
+                    </div>
+
+                    <div className="zw-feature-stack">
+                        {PRODUCTS_DATA.map((product, index) => {
+                            const isReverse = index % 2 === 1;
+                            return (
+                                <div key={product.id}>
+                                    <article className={`zw-split ${isReverse ? 'zw-split--reverse' : ''}`}>
+                                        <StudioReveal className="zw-split__body">
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                                                <span className="zw-num-display" style={{ color: ACCENT_HEX[product.accent] }}>
+                                                    {product.number}
+                                                </span>
+                                                <span className="zw-badge">{product.family}</span>
+                                                <span className={`zw-badge ${product.hasCheckout ? 'zw-badge--gold' : 'zw-badge--blue'}`}>
+                                                    {product.statusLabel}
+                                                </span>
+                                            </div>
+                                            <h3 className="zw-h2" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
+                                                {product.name}
+                                            </h3>
+                                            <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: 'var(--zw-navy)' }}>
+                                                {product.tagline}
+                                            </p>
+                                            <p style={{ color: 'var(--zw-body)', fontSize: '0.98rem' }}>
+                                                {product.shortDescription}
+                                            </p>
+                                            <ul className="zw-check-list">
+                                                {product.highlightedFeatures.map((feat) => (
+                                                    <li key={feat}>
+                                                        <CheckCircle2 size={16} aria-hidden="true" />
+                                                        <span>{feat}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                            {product.hasCheckout && (
+                                                <p style={{ fontSize: '0.92rem', color: 'var(--zw-navy)', fontWeight: 600 }}>
+                                                    Starting at ₹{product.startingPrice} · Packs: ₹199 / ₹349 / ₹499
+                                                </p>
+                                            )}
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '6px' }}>
+                                                {product.hasCheckout ? (
+                                                    <button
+                                                        type="button"
+                                                        className="zw-btn zw-btn--primary"
+                                                        onClick={() => setCheckoutOpen(true)}
+                                                    >
+                                                        <ShoppingBag size={15} aria-hidden="true" />
+                                                        <span>Buy Card — ₹{product.startingPrice}</span>
+                                                    </button>
+                                                ) : product.externalUrl ? (
+                                                    <a
+                                                        href={product.externalUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="zw-btn zw-btn--primary"
+                                                    >
+                                                        <span>{product.ctaLabel}</span>
+                                                        <ArrowUpRight size={15} aria-hidden="true" />
+                                                    </a>
+                                                ) : (
+                                                    <Link to="/contact/" className="zw-btn zw-btn--primary">
+                                                        <span>{product.ctaLabel}</span>
+                                                        <ArrowRight size={15} aria-hidden="true" />
+                                                    </Link>
+                                                )}
+                                                <Link to={`/products/${product.slug}/`} className="zw-btn zw-btn--secondary">
+                                                    <span>View Details</span>
+                                                    <ArrowRight size={15} aria-hidden="true" />
+                                                </Link>
+                                            </div>
+                                        </StudioReveal>
+
+                                        <ParallaxFrame className="zw-split__media" offset={18}>
+                                            <img
+                                                src={product.image}
+                                                alt={product.imageAlt}
+                                                width="960"
+                                                height="720"
+                                                loading="lazy"
+                                                decoding="async"
+                                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                            />
+                                        </ParallaxFrame>
+                                    </article>
+                                    {index < PRODUCTS_DATA.length - 1 && (
+                                        <div style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+                                            <KineticRule />
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            {/* 02 // Capabilities & Stack */}
             <section className="zw-section zw-section--alt" id="capabilities" aria-labelledby="capabilities-heading">
                 <div className="zw-container">
                     <div className="zw-section-header">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#2464C8' }} aria-hidden="true" />
-                            Capabilities &amp; Journey
+                            <span className="zw-eyebrow-dot" style={{ background: '#0066CC' }} aria-hidden="true" />
+                            Capabilities &amp; Engineering
                         </span>
                         <KineticHeading id="capabilities-heading" text="Technology that builds what’s next." className="zw-h2" />
                         <p className="zw-lead">
@@ -159,118 +245,17 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* 02 // Products & Platforms */}
-            <section className="zw-section" id="products" aria-labelledby="products-heading">
-                <div className="zw-container">
-                    <div className="zw-section-header">
-                        <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#F0B84B' }} aria-hidden="true" />
-                            Products &amp; Platforms
-                        </span>
-                        <KineticHeading id="products-heading" text="Built for real-world scale." className="zw-h2" />
-                        <p className="zw-lead">
-                            Focused {SITE_CONFIG.name} products engineered across contactless NFC digital identity, agricultural procurement intelligence, and browser-private Indian daily utilities.
-                        </p>
-                    </div>
-
-                    <div className="zw-feature-stack">
-                        {PRODUCTS_DATA.map((product, index) => {
-                            const isReverse = index % 2 === 1;
-                            return (
-                                <div key={product.id}>
-                                    <article className={`zw-split ${isReverse ? 'zw-split--reverse' : ''}`}>
-                                        <StudioReveal className="zw-split__body">
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                                                <span className="zw-num-display" style={{ color: ACCENT_HEX[product.accent] }}>
-                                                    {product.number}
-                                                </span>
-                                                <span className="zw-placeholder-badge">{product.family}</span>
-                                            </div>
-                                            <h3 className="zw-h2" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
-                                                {product.name}
-                                            </h3>
-                                            <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--zw-navy)' }}>
-                                                {product.tagline}
-                                            </p>
-                                            <p style={{ color: 'var(--zw-body)', fontSize: '1rem' }}>
-                                                {product.shortDescription}
-                                            </p>
-                                            <ul className="zw-check-list">
-                                                {product.highlightedFeatures.map((feat) => (
-                                                    <li key={feat}>
-                                                        <CheckCircle2 size={16} aria-hidden="true" />
-                                                        <span>{feat}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '10px' }}>
-                                                {product.hasCheckout ? (
-                                                    <button
-                                                        type="button"
-                                                        className="zw-btn zw-btn--primary"
-                                                        onClick={() => setCheckoutOpen(true)}
-                                                    >
-                                                        <ShoppingBag size={15} aria-hidden="true" />
-                                                        <span>Buy Card — ₹{product.startingPrice}</span>
-                                                    </button>
-                                                ) : product.externalUrl ? (
-                                                    <a
-                                                        href={product.externalUrl}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="zw-btn zw-btn--primary"
-                                                    >
-                                                        <span>{product.ctaLabel}</span>
-                                                        <ArrowUpRight size={15} aria-hidden="true" />
-                                                    </a>
-                                                ) : (
-                                                    <Link to="/contact/" className="zw-btn zw-btn--primary">
-                                                        <span>{product.ctaLabel}</span>
-                                                        <ArrowRight size={15} aria-hidden="true" />
-                                                    </Link>
-                                                )}
-                                                <Link to={`/products/${product.slug}/`} className="zw-btn zw-btn--secondary">
-                                                    <span>View Specifications</span>
-                                                    <ArrowRight size={15} aria-hidden="true" />
-                                                </Link>
-                                            </div>
-                                        </StudioReveal>
-
-                                        <ParallaxFrame className="zw-split__media" offset={22}>
-                                            <img
-                                                src={product.image}
-                                                alt={product.imageAlt}
-                                                width="960"
-                                                height="720"
-                                                loading="lazy"
-                                                decoding="async"
-                                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                            />
-                                        </ParallaxFrame>
-                                    </article>
-                                    {index < PRODUCTS_DATA.length - 1 && (
-                                        <div style={{ marginTop: 'clamp(44px, 6vw, 72px)' }}>
-                                            <KineticRule />
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
-
             {/* 03 // R&D Lab */}
-            <section className="zw-section zw-section--alt" id="research" aria-labelledby="research-heading">
+            <section className="zw-section" id="research" aria-labelledby="research-heading">
                 <div className="zw-container">
                     <div className="zw-section-header">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#13A89E' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#0080E6' }} aria-hidden="true" />
                             R&amp;D Lab
                         </span>
                         <KineticHeading id="research-heading" text="Exploring what comes next." className="zw-h2" />
                         <p className="zw-lead">
-                            Our R&amp;D work explores the intersection of software engineering, artificial intelligence, IoT, edge computing, and emerging spatial technologies.
+                            Our R&amp;D work explores software engineering, artificial intelligence, IoT, edge computing, and emerging spatial technologies.
                         </p>
                     </div>
 
@@ -346,11 +331,11 @@ export default function HomePage() {
             </section>
 
             {/* 04 // 8-Step Process Timeline */}
-            <section className="zw-section" id="process" aria-labelledby="process-heading">
+            <section className="zw-section zw-section--alt" id="process" aria-labelledby="process-heading">
                 <div className="zw-container">
                     <div className="zw-section-header">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#18324D' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#071A3E' }} aria-hidden="true" />
                             Our Process
                         </span>
                         <KineticHeading id="process-heading" text="From idea to deployment." className="zw-h2" />
@@ -364,10 +349,10 @@ export default function HomePage() {
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: 1 }}
                         viewport={{ once: true, amount: 0.4 }}
-                        transition={{ duration: 1.05, ease: [0.65, 0, 0.25, 1] }}
+                        transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
                         style={{
                             height: '2px',
-                            background: 'linear-gradient(90deg, #13A89E, #2464C8, #18324D, #F0B84B)',
+                            background: 'linear-gradient(90deg, #071A3E, #0066CC, #0080E6, #F59E0B)',
                             transformOrigin: 'left center',
                             marginBottom: '26px',
                         }}
@@ -411,7 +396,7 @@ export default function HomePage() {
                 <AmbientOrbitRing />
                 <div className="zw-container" style={{ textAlign: 'center', maxWidth: '940px', position: 'relative', zIndex: 2 }}>
                     <span className="zw-eyebrow zw-eyebrow--light" style={{ justifyContent: 'center' }}>
-                        <span className="zw-eyebrow-dot" style={{ background: '#F0B84B' }} aria-hidden="true" />
+                        <span className="zw-eyebrow-dot" style={{ background: '#F59E0B' }} aria-hidden="true" />
                         Engineering Philosophy
                     </span>
                     <KineticHeading
@@ -419,7 +404,7 @@ export default function HomePage() {
                         text="Technology should not just work. It should build what’s next."
                         className="zw-h2"
                     />
-                    <p style={{ color: 'rgba(243,241,236,0.72)', fontSize: '1.08rem', maxWidth: '64ch', margin: '24px auto 0' }}>
+                    <p style={{ color: 'rgba(244,247,251,0.74)', fontSize: '1.08rem', maxWidth: '64ch', margin: '24px auto 0' }}>
                         From low-level micro-telemetry and custom firmware to real-time machine intelligence, we engineer resilient systems that turn complex technical challenges into frictionless digital experiences.
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', marginTop: '32px' }}>
@@ -433,7 +418,7 @@ export default function HomePage() {
                                     fontSize: '0.78rem',
                                     letterSpacing: '0.07em',
                                     textTransform: 'uppercase',
-                                    color: '#F3F1EC',
+                                    color: '#F4F7FB',
                                 }}
                             >
                                 {pillar}
@@ -448,7 +433,7 @@ export default function HomePage() {
                 <div className="zw-container">
                     <div className="zw-section-header">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#2464C8' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#0066CC' }} aria-hidden="true" />
                             Frequently Asked Questions
                         </span>
                         <KineticHeading id="faq-heading" text="Good to know." className="zw-h2" />
@@ -519,7 +504,7 @@ export default function HomePage() {
                                     width: '58px',
                                     height: '58px',
                                     borderRadius: '16px',
-                                    background: 'linear-gradient(135deg, #18324D 0%, #13A89E 100%)',
+                                    background: 'linear-gradient(135deg, #071A3E 0%, #0066CC 100%)',
                                     color: '#FFFFFF',
                                     display: 'flex',
                                     alignItems: 'center',

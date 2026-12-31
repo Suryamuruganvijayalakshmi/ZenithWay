@@ -22,7 +22,7 @@ export default function ProductsPage() {
                     <Breadcrumb current="Products" />
                     <div className="zw-page-hero__content">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#2464C8' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#0066CC' }} aria-hidden="true" />
                             Products &amp; Platforms
                         </span>
                         <KineticHeading as="h1" text="Built for real-world use." className="zw-h1" />
@@ -42,9 +42,12 @@ export default function ProductsPage() {
                                 className={`zw-split ${idx % 2 === 1 ? 'zw-split--reverse' : ''}`}
                             >
                                 <StudioReveal className="zw-split__body">
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                                         <span className="zw-num-display">{product.number}</span>
-                                        <span className="zw-placeholder-badge">{product.family}</span>
+                                        <span className="zw-badge">{product.family}</span>
+                                        <span className={`zw-badge ${product.hasCheckout ? 'zw-badge--gold' : 'zw-badge--blue'}`}>
+                                            {product.statusLabel}
+                                        </span>
                                     </div>
                                     <h2 className="zw-h2">{product.name}</h2>
                                     <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--zw-navy)' }}>
@@ -60,7 +63,13 @@ export default function ProductsPage() {
                                         ))}
                                     </ul>
 
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', color: 'var(--zw-muted)', marginTop: '4px' }}>
+                                    {product.hasCheckout && (
+                                        <p style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--zw-navy)' }}>
+                                            Starting at ₹{product.startingPrice} · Packs: ₹199 / ₹349 / ₹499
+                                        </p>
+                                    )}
+
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', color: 'var(--zw-muted)', marginTop: '2px' }}>
                                         <Info size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
                                         <span>{product.availabilityNote}</span>
                                     </div>

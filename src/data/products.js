@@ -50,8 +50,9 @@ export const PRODUCTS_DATA = [
         name: 'NFC Smart Card',
         category: 'Digital Identity Solutions | Business & Personal',
         tagline: 'One tap. Every connection.',
+        statusLabel: 'Order Online',
         availabilityNote:
-            'Flagged for owner confirmation: migrated data lists both "Coming Soon / Waitlist" and direct Razorpay packs (₹199 / ₹349 / ₹499).',
+            'Available in Single (₹199), Duo (₹349), and Team (₹499) packs via Razorpay checkout. Shipping terms are confirmed with your order.',
         startingPrice: 199,
         currency: 'INR',
         shortDescription:
@@ -125,7 +126,8 @@ export const PRODUCTS_DATA = [
         name: 'FarmCargo',
         category: 'Agricultural Technology | Procurement Intelligence',
         tagline: 'Predict. Plan. Procure.',
-        availabilityNote: 'Demo / inquiry-based platform. No public price was listed on the former site.',
+        statusLabel: 'Demo / Inquiry',
+        availabilityNote: 'Demo / inquiry-based platform. Contact us for onboarding and pricing details.',
         startingPrice: null,
         currency: null,
         shortDescription:
@@ -205,6 +207,7 @@ export const PRODUCTS_DATA = [
         name: 'ToolSaga',
         category: 'Consumer Web Utilities | Browser-Private Tools',
         tagline: 'Fast, Private Indian Daily Utility Hub.',
+        statusLabel: 'Free · Live',
         availabilityNote: 'Live free web platform at toolsaga.in — no sign-ups and no watermarks.',
         startingPrice: null,
         currency: null,
@@ -279,6 +282,7 @@ export const PRODUCTS_DATA = [
         name: 'LostPoll',
         category: 'Education & Campus Utilities | Polling & Reports',
         tagline: 'Classroom polls with complete attendance clarity.',
+        statusLabel: 'Live Workspace',
         availabilityNote: 'Live web workspace at poll.signbridge.click.',
         startingPrice: null,
         currency: null,

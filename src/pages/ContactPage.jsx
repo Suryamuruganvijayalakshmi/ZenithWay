@@ -144,7 +144,7 @@ export default function ContactPage() {
                     <Breadcrumb current="Contact" />
                     <div className="zw-page-hero__content">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#13A89E' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#0066CC' }} aria-hidden="true" />
                             Contact
                         </span>
                         <KineticHeading as="h1" text="Start a conversation." className="zw-h1" />
@@ -199,6 +199,8 @@ export default function ContactPage() {
                                     <label className="zw-label" htmlFor="zw-topic">Topic</label>
                                     <select id="zw-topic" name="topic" className="zw-select" value={topic} onChange={(e) => setTopic(e.target.value)}>
                                         <option value="General Inquiry">General Inquiry</option>
+                                        <option value="NFC Smart Card Order">NFC Smart Card Order</option>
+                                        <option value="FarmCargo Demo">FarmCargo Demo</option>
                                         <option value="Solutions Information">Solutions Information</option>
                                         <option value="Partnership">Partnership</option>
                                         <option value="Accessibility Feedback">Accessibility Feedback</option>
@@ -251,7 +253,7 @@ export default function ContactPage() {
 
                         <StudioReveal delay={0.1} className="zw-obsidian-card">
                             <span className="zw-status-pill">
-                                <span className="zw-pulse-dot" style={{ color: '#42C4B2' }} aria-hidden="true" />
+                                <span className="zw-pulse-dot" style={{ color: '#38BDF8' }} aria-hidden="true" />
                                 Verified Business Contact
                             </span>
                             <h2 className="zw-h2" style={{ fontSize: '1.7rem' }}>Direct lines</h2>
@@ -273,7 +275,7 @@ export default function ContactPage() {
                                         width: '44px',
                                         height: '44px',
                                         borderRadius: '12px',
-                                        background: 'linear-gradient(135deg, #13A89E 0%, #2464C8 100%)',
+                                        background: 'linear-gradient(135deg, #0066CC 0%, #38BDF8 100%)',
                                         color: '#FFFFFF',
                                         display: 'flex',
                                         alignItems: 'center',
@@ -290,7 +292,7 @@ export default function ContactPage() {
                                     <div style={{ color: '#FFFFFF', fontWeight: 600, fontSize: '1rem' }}>
                                         {SITE_CONFIG.founder.name}
                                     </div>
-                                    <div style={{ color: '#42C4B2', fontSize: '0.74rem', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
+                                    <div style={{ color: '#38BDF8', fontSize: '0.74rem', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
                                         {SITE_CONFIG.founder.role} · {SITE_CONFIG.name}
                                     </div>
                                 </div>
@@ -334,7 +336,7 @@ export default function ContactPage() {
                                 </div>
 
                                 <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                                    <div className="zw-icon-chip" style={{ background: 'rgba(255,255,255,0.1)', color: '#F3F1EC' }} aria-hidden="true"><Clock size={17} /></div>
+                                    <div className="zw-icon-chip" style={{ background: 'rgba(255,255,255,0.1)', color: '#F4F7FB' }} aria-hidden="true"><Clock size={17} /></div>
                                     <div>
                                         <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(243,241,236,0.5)' }}>Business Hours</div>
                                         <span style={{ color: hasVerifiedHours ? '#FFFFFF' : 'rgba(243,241,236,0.65)', fontSize: '0.94rem' }}>{SITE_CONFIG.contact.businessHours}</span>

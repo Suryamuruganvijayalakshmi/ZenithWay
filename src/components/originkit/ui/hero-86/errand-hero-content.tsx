@@ -53,12 +53,12 @@ export default function ErrandHero() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Gentle wordmark roll between ZENITHWAY and SOLUTIONS every ~6s
+  // Gentle wordmark roll between ZENITHWAY and TECH. every ~6.5s
   useEffect(() => {
     timerRef.current = window.setInterval(() => {
       setRolled(true);
       setWordIdx((prev) => (prev + 1) % WORD_CYCLE.length);
-    }, 6200);
+    }, 6500);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
@@ -125,9 +125,9 @@ export default function ErrandHero() {
           <ClayRobot
             clear
             neutral
-            background={{ top: "#F6F8FA", bottom: "#EAEFF4", shadow: "#18324D", shadowDepth: 36 }}
-            colors={{ clay: "#F7F8FA", visor: "#18324D", eyes: "#42C4B2" }}
-            scale={narrow ? 148 : 96}
+            background={{ top: "#F6F8FB", bottom: "#E6EDF5", shadow: "#071A3E", shadowDepth: 32 }}
+            colors={{ clay: "#FFFFFF", visor: "#071A3E", eyes: "#38BDF8" }}
+            scale={narrow ? 144 : 96}
             placement={narrow ? { x: 0, y: 6, angle: 0, tilt: 0 } : { x: 0, y: -4, angle: 0, tilt: 0 }}
             animate
             delay={0.75}
@@ -150,9 +150,9 @@ export default function ErrandHero() {
           transition={{ ...SOFT, delay: 0.1 }}
         >
           <nav aria-label="Hero primary links">
-            <Link to="/#capabilities">Capabilities</Link>
             <Link to="/products/">Products</Link>
-            <Link to="/#research">R&amp;D Lab</Link>
+            <Link to="/solutions/">Solutions</Link>
+            <Link to="/approach/">Approach</Link>
             <Link to="/about/">About</Link>
           </nav>
           <Link
@@ -169,7 +169,6 @@ export default function ErrandHero() {
             />
           </Link>
           <nav className="er-nav-end" aria-label="Hero contact links">
-            <a href="tel:9715915555">9715915555</a>
             <Link to="/contact/">Contact</Link>
           </nav>
         </motion.header>
@@ -177,23 +176,19 @@ export default function ErrandHero() {
         <motion.p
           className="er-label"
           initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { ...SOFT, delay: 1.2 } }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { ...SOFT, delay: 1.0 } }}
         >
-          ZenithWay Technologies
-          <br />
-          Formerly SignBridge
+          {SITE_CONFIG.name} · Formerly {SITE_CONFIG.formerName}
           <br />
           {SITE_CONFIG.tagline}
-          <br />
-          {SITE_CONFIG.domain}
         </motion.p>
 
         <motion.a
-          href="#capabilities"
+          href="#products"
           className="er-scroll-cue"
           initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0, transition: { ...SOFT, delay: 1.35 } }}
-          aria-label="Scroll to explore ZenithWay Technologies"
+          animate={{ opacity: 1, y: 0, transition: { ...SOFT, delay: 1.15 } }}
+          aria-label="Scroll to ZenithWay Technologies products"
           style={{
             position: "absolute",
             right: "40px",
@@ -203,16 +198,16 @@ export default function ErrandHero() {
             alignItems: "center",
             gap: "8px",
             paddingBottom: "14px",
-            borderBottom: "1px solid #0C0D10",
+            borderBottom: "1px solid #071A3E",
             fontSize: "12px",
             fontWeight: 500,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: "#0C0D10",
+            color: "#071A3E",
             textDecoration: "none",
           }}
         >
-          <span>Explore Studio</span>
+          <span>Explore Products</span>
           <ArrowDown size={14} aria-hidden="true" />
         </motion.a>
       </div>

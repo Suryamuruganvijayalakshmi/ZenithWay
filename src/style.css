@@ -14,12 +14,12 @@
   --zw-wall: #FAFBFC;
   --zw-floor: #EEF2F6;
   --zw-paper: #FFFFFF;
-  --zw-obsidian: #0F2134;
-  --zw-ink: #12263B;
+  --zw-obsidian: #071A3E;
+  --zw-ink: #0B1F3A;
   --zw-body: #32465A;
-  --zw-muted: #586B7E;
-  --zw-rule: rgba(24, 50, 77, 0.1);
-  --zw-rule-strong: rgba(24, 50, 77, 0.2);
+  --zw-muted: #51657A;
+  --zw-rule: rgba(7, 26, 62, 0.1);
+  --zw-rule-strong: rgba(7, 26, 62, 0.18);
 
   /* Approved ZenithWay Technologies Brand Accents */
   --zw-navy: #071A3E;
@@ -45,22 +45,22 @@
 
 /* Harmonize hero-86 studio cyclorama cleanly into the executive white/navy surface */
 .er {
-  --wall: #f6f8fa !important;
-  --floor: #eaeff4 !important;
-  --ink: #12263b !important;
-  --mid: #586b7e !important;
-  --rule: rgba(24, 50, 77, 0.14) !important;
+  --wall: #f6f8fb !important;
+  --floor: #e6edf5 !important;
+  --ink: #071a3e !important;
+  --mid: #4a6078 !important;
+  --rule: rgba(7, 26, 62, 0.14) !important;
 }
 .er-grain {
-  opacity: 0.06 !important;
+  opacity: 0.03 !important;
 }
 .er-label {
-  border-bottom-color: rgba(24, 50, 77, 0.3) !important;
+  border-bottom-color: rgba(7, 26, 62, 0.28) !important;
   color: #32465a !important;
 }
 .er-scroll-cue {
-  border-bottom-color: rgba(24, 50, 77, 0.3) !important;
-  color: #18324d !important;
+  border-bottom-color: rgba(7, 26, 62, 0.32) !important;
+  color: #071a3e !important;
 }
 
 *, *::before, *::after {
@@ -80,7 +80,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--zw-wall) 0%, #E5E3DE 60%, var(--zw-floor) 100%);
+  background: linear-gradient(180deg, var(--zw-wall) 0%, #F1F5F9 60%, var(--zw-floor) 100%);
   color: var(--zw-body);
   line-height: 1.6;
   overflow-x: hidden;
@@ -518,14 +518,14 @@ a:hover {
 
 .zw-btn--ghost-light {
   background: transparent;
-  color: #F3F1EC;
-  border-color: rgba(243, 241, 236, 0.24);
+  color: #F4F7FB;
+  border-color: rgba(244, 247, 251, 0.28);
 }
 
 .zw-btn--ghost-light:hover {
-  background: #F3F1EC;
-  color: #0B0B0D;
-  border-color: #F3F1EC;
+  background: #FFFFFF;
+  color: var(--zw-navy);
+  border-color: #FFFFFF;
 }
 
 .zw-btn--sm {
@@ -551,20 +551,46 @@ a:hover {
   border-bottom-color: var(--zw-blue);
 }
 
-/* Editable Placeholder Chip */
-.zw-placeholder-badge {
+/* Clean Metadata / Status Badge */
+.zw-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 2px;
+  border-radius: 999px;
   border: 1px solid var(--zw-rule-strong);
-  font-size: 0.69rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--zw-muted);
-  background: rgba(255, 255, 255, 0.35);
+  color: var(--zw-navy);
+  background: #F1F5F9;
+}
+
+.zw-badge--blue {
+  background: rgba(0, 102, 204, 0.08);
+  border-color: rgba(0, 102, 204, 0.22);
+  color: var(--zw-teal-text);
+}
+
+.zw-badge--gold {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--zw-gold-text);
+}
+
+/* Compact light brand transition strip */
+.zw-transition-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 20px 26px;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--zw-rule);
+  box-shadow: 0 2px 10px rgba(7, 26, 62, 0.04);
 }
 
 /* Inner Page Hero */
@@ -791,13 +817,13 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #0B0B0D;
-  color: #F3F1EC;
+  background: var(--zw-navy);
+  color: #FFFFFF;
 }
 
-.zw-icon-chip--teal { background: var(--zw-teal); color: #0B0B0D; }
-.zw-icon-chip--blue { background: var(--zw-blue); color: #FFFFFF; }
-.zw-icon-chip--gold { background: var(--zw-gold); color: #0B0B0D; }
+.zw-icon-chip--teal { background: rgba(0, 128, 230, 0.12); color: var(--zw-teal-text); }
+.zw-icon-chip--blue { background: rgba(0, 102, 204, 0.12); color: var(--zw-blue); }
+.zw-icon-chip--gold { background: rgba(245, 158, 11, 0.16); color: var(--zw-gold-text); }
 .zw-icon-chip--navy { background: var(--zw-navy); color: #FFFFFF; }
 
 /* FAQ Accordion */
@@ -1177,8 +1203,8 @@ a:hover {
 }
 
 .zw-pack-card.is-selected {
-  background: #18324D;
-  border-color: #18324D;
+  background: var(--zw-navy);
+  border-color: var(--zw-navy);
   color: #FFFFFF;
 }
 
@@ -1202,11 +1228,11 @@ a:hover {
 
 /* Disciplines Marquee */
 .zw-marquee {
-  background: #18324D;
+  background: var(--zw-navy);
   color: #F4F7FA;
   border-block: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  padding-block: 15px;
+  padding-block: 13px;
 }
 
 .zw-marquee-track {
@@ -1293,11 +1319,11 @@ a:hover {
 }
 
 .zw-rd-graphic--teal {
-  background: linear-gradient(135deg, #0D2D2B 0%, #13A89E 100%);
+  background: linear-gradient(135deg, #071A3E 0%, #0066CC 100%);
 }
 
 .zw-rd-graphic--navy {
-  background: linear-gradient(135deg, #0B1623 0%, #18324D 55%, #2464C8 100%);
+  background: linear-gradient(135deg, #041129 0%, #071A3E 55%, #0052A3 100%);
 }
 
 /* Interactive 8-Step Process Card */
@@ -1323,8 +1349,8 @@ a:hover {
 }
 
 .zw-step-card.is-active {
-  background: #18324D;
-  border-color: #18324D;
+  background: transparent;
+  border-color: var(--zw-navy);
   color: #F4F7FA;
 }
 
@@ -1380,9 +1406,10 @@ a:hover {
 }
 
 .zw-preloader__logo {
-  width: clamp(180px, 48vw, 224px);
-  height: auto;
-  aspect-ratio: 4 / 1;
+  width: 140px;
+  height: 140px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
 }
 
 .zw-preloader__track {
@@ -1397,7 +1424,7 @@ a:hover {
 .zw-preloader__bar {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #18324D 0%, #13A89E 60%, #2464C8 100%);
+  background: linear-gradient(90deg, #071A3E 0%, #0066CC 65%, #F59E0B 100%);
   transform-origin: left center;
 }
 

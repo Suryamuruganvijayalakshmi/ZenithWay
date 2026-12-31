@@ -91,7 +91,7 @@ export default function ProductDetailPage() {
                         <div className="zw-split__body">
                             <span className="zw-eyebrow">
                                 <span className="zw-eyebrow-dot" aria-hidden="true" />
-                                Product {product.number} · {product.category}
+                                Product {product.number} · {product.statusLabel}
                             </span>
                             <KineticHeading as="h1" text={product.name} className="zw-h1" />
                             <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: 'var(--zw-navy)' }}>
@@ -155,7 +155,7 @@ export default function ProductDetailPage() {
                             <span className="zw-eyebrow">Pricing Options</span>
                             <KineticHeading id="packs-heading" text="Choose your pack." className="zw-h2" />
                             <p className="zw-lead">
-                                Original INR pricing migrated directly from the previous site. Checkout runs through Razorpay when Worker secrets are configured.
+                                Choose a pack below. Orders are processed securely through Razorpay (UPI, cards, and netbanking).
                             </p>
                         </div>
 
@@ -165,7 +165,7 @@ export default function ProductDetailPage() {
                                     key={pack.id}
                                     className={`zw-card ${pack.popular ? 'zw-card--accent-teal' : 'zw-card--accent-blue'}`}
                                 >
-                                    <span className="zw-placeholder-badge" style={{ width: 'fit-content' }}>
+                                    <span className={`zw-badge ${pack.popular ? 'zw-badge--gold' : 'zw-badge--blue'}`} style={{ width: 'fit-content' }}>
                                         {pack.badge}
                                     </span>
                                     <h3 className="zw-h3">{pack.label}</h3>
@@ -280,38 +280,45 @@ export default function ProductDetailPage() {
                 </section>
             )}
 
-            {/* Target Audience & Related */}
+            {/* Target Audience & Related Products */}
             <section className="zw-section zw-section--alt">
-                <div className="zw-container">
-                    <div className="zw-grid-2" style={{ alignItems: 'start' }}>
-                        <StudioReveal className="zw-card zw-card--static">
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <Users size={18} aria-hidden="true" style={{ color: 'var(--zw-navy)' }} />
-                                <h2 className="zw-h3">Ideal for</h2>
-                            </div>
-                            <ul className="zw-check-list">
-                                {product.targetAudience.map((aud) => (
-                                    <li key={aud}>
-                                        <CheckCircle2 size={16} aria-hidden="true" />
-                                        <span>{aud}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </StudioReveal>
+                <div className="zw-container" style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+                    <StudioReveal className="zw-card zw-card--static zw-card--accent-navy">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                            <Users size={18} aria-hidden="true" style={{ color: 'var(--zw-navy)' }} />
+                            <h2 className="zw-h3">Ideal for</h2>
+                        </div>
+                        <div className="zw-tag-row">
+                            {product.targetAudience.map((aud) => (
+                                <span key={aud} className="zw-tag" style={{ padding: '8px 14px', fontSize: '0.84rem' }}>
+                                    {aud}
+                                </span>
+                            ))}
+                        </div>
+                    </StudioReveal>
 
-                        {otherProducts.map((other) => (
-                            <StudioReveal key={other.id} delay={0.08} className="zw-obsidian-card">
-                                <span className="zw-status-pill">Also from {SITE_CONFIG.name}</span>
-                                <h2 className="zw-h3" style={{ fontSize: '1.6rem' }}>{other.name}</h2>
-                                <p style={{ color: 'rgba(243,241,236,0.75)', fontSize: '0.94rem' }}>{other.shortDescription}</p>
-                                <div>
-                                    <Link to={`/products/${other.slug}/`} className="zw-btn zw-btn--gold zw-btn--sm">
-                                        <span>Explore {other.name}</span>
-                                        <ArrowRight size={14} aria-hidden="true" />
-                                    </Link>
-                                </div>
-                            </StudioReveal>
-                        ))}
+                    <div>
+                        <span className="zw-eyebrow">More from {SITE_CONFIG.name}</span>
+                        <h2 className="zw-h2" style={{ marginBottom: '22px', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+                            Explore other products.
+                        </h2>
+                        <div className="zw-grid-3">
+                            {otherProducts.map((other, idx) => (
+                                <StudioReveal key={other.id} delay={idx * 0.06} className={`zw-card zw-card--accent-${other.accent}`}>
+                                    <span className={`zw-badge ${other.hasCheckout ? 'zw-badge--gold' : 'zw-badge--blue'}`} style={{ width: 'fit-content' }}>
+                                        {other.statusLabel}
+                                    </span>
+                                    <h3 className="zw-h3">{other.name}</h3>
+                                    <p style={{ color: 'var(--zw-muted)', fontSize: '0.92rem' }}>{other.tagline}</p>
+                                    <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
+                                        <Link to={`/products/${other.slug}/`} className="zw-text-link">
+                                            <span>Explore {other.name}</span>
+                                            <ArrowRight size={14} aria-hidden="true" />
+                                        </Link>
+                                    </div>
+                                </StudioReveal>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>

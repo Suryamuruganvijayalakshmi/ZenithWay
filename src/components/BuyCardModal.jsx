@@ -20,6 +20,14 @@ export default function BuyCardModal({ isOpen, onClose, initialPackId = 'single'
     const [errorMsg, setErrorMsg] = useState('');
     const [receipt, setReceipt] = useState(null);
 
+    // Keep selected pack in sync when opened from Duo / Team buttons on ProductDetailPage
+    useEffect(() => {
+        if (!isOpen) return;
+        const nextPack = NFC_PACK_OPTIONS.find((p) => p.id === initialPackId) || NFC_PACK_OPTIONS[0];
+        setSelectedPack(nextPack);
+        setErrorMsg('');
+    }, [isOpen, initialPackId]);
+
     useEffect(() => {
         if (!isOpen) return;
         const onKey = (e) => {
@@ -249,7 +257,7 @@ export default function BuyCardModal({ isOpen, onClose, initialPackId = 'single'
                                 )}
 
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid var(--zw-rule)', fontSize: '0.94rem' }}>
-                                    <span>Total (All inclusive + Free Shipping)</span>
+                                    <span>Total (INR) · {selectedPack.label}</span>
                                     <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: 'var(--zw-ink)' }}>
                                         ₹{selectedPack.price}.00
                                     </strong>
@@ -275,7 +283,7 @@ export default function BuyCardModal({ isOpen, onClose, initialPackId = 'single'
                                         <ShieldCheck size={14} aria-hidden="true" style={{ color: 'var(--zw-teal-text)' }} />
                                         Secured by Razorpay · UPI · Cards · NetBanking
                                     </span>
-                                    <span>No secret keys exposed client-side</span>
+                                    <span>Shipping confirmed on order</span>
                                 </div>
                             </form>
                         )}

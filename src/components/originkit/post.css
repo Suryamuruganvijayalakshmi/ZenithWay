@@ -451,14 +451,18 @@
     grid-template-columns: auto 1fr;
   }
   .er-layer {
-    top: 36%;
+    top: 38%;
   }
   .er[data-call="true"] .er-pitch {
     opacity: 0;
     pointer-events: none;
   }
   .er-label {
-    display: none;
+    left: 16px;
+    right: 16px;
+    bottom: 24px;
+    padding-bottom: 10px;
+    font-size: 11px;
   }
   .er-call {
     left: 16px;

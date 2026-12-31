@@ -20,7 +20,7 @@ export default function ApproachPage() {
                     <Breadcrumb current="Our Process" />
                     <div className="zw-page-hero__content">
                         <span className="zw-eyebrow">
-                            <span className="zw-eyebrow-dot" style={{ background: '#F0B84B' }} aria-hidden="true" />
+                            <span className="zw-eyebrow-dot" style={{ background: '#F59E0B' }} aria-hidden="true" />
                             Our Process
                         </span>
                         <KineticHeading as="h1" text="From idea to deployment." className="zw-h1" />

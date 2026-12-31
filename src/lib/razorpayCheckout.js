@@ -86,7 +86,7 @@ export async function initiateRazorpayCheckout({
                 contact: customer.phone || '',
             },
             theme: {
-                color: '#18324D',
+                color: '#071A3E',
             },
             modal: {
                 ondismiss: () => {

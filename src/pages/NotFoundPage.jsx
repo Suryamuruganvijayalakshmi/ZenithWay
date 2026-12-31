@@ -14,7 +14,7 @@ export default function NotFoundPage() {
             <section className="zw-section" style={{ paddingBlock: 'clamp(90px, 14vw, 160px)' }}>
                 <div className="zw-container" style={{ maxWidth: '720px', textAlign: 'center' }}>
                     <span className="zw-eyebrow" style={{ justifyContent: 'center' }}>
-                        <span className="zw-eyebrow-dot" style={{ background: '#F0B84B' }} aria-hidden="true" />
+                        <span className="zw-eyebrow-dot" style={{ background: '#F59E0B' }} aria-hidden="true" />
                         404 · Not Found
                     </span>
                     <KineticHeading as="h1" text="Page not found." className="zw-h1" />
