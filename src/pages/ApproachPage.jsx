@@ -4,8 +4,9 @@ import { ChevronDown } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
-import { KineticHeading, SOFT, StudioReveal } from '../components/MotionPrimitives.jsx';
-import { PAGE_META, APPROACH_STEPS, APPROACH_FAQS } from '../data/contentData.js';
+import JourneyTimeline from '../components/JourneyTimeline.jsx';
+import { KineticHeading, SOFT } from '../components/MotionPrimitives.jsx';
+import { PAGE_META, APPROACH_FAQS } from '../data/contentData.js';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export default function ApproachPage() {
@@ -33,15 +34,7 @@ export default function ApproachPage() {
 
             <section className="zw-section" aria-labelledby="steps-heading">
                 <div className="zw-container">
-                    <div className="zw-grid-4">
-                        {APPROACH_STEPS.map((item, idx) => (
-                            <StudioReveal key={item.step} delay={idx * 0.05} className="zw-card">
-                                <span className="zw-num-display" style={{ fontSize: '1.5rem' }}>{item.step}</span>
-                                <h2 className="zw-h3">{item.title}</h2>
-                                <p style={{ fontSize: '0.92rem', color: 'var(--zw-muted)' }}>{item.desc}</p>
-                            </StudioReveal>
-                        ))}
-                    </div>
+                    <JourneyTimeline />
                 </div>
             </section>
 

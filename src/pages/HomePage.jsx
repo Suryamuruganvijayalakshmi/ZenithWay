@@ -5,12 +5,7 @@ import {
     ArrowRight,
     ArrowUpRight,
     CheckCircle2,
-    Terminal,
-    Cpu,
-    Cloud,
-    Radio,
     Activity,
-    Rocket,
     Satellite,
     ShoppingBag,
     ChevronDown,
@@ -20,26 +15,17 @@ import SeoHead from '../components/SeoHead.jsx';
 import Navbar from '../components/Navbar.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
 import BuyCardModal from '../components/BuyCardModal.jsx';
+import CapabilitiesShowcase from '../components/CapabilitiesShowcase.jsx';
+import JourneyTimeline from '../components/JourneyTimeline.jsx';
 import { AmbientOrbitRing, KineticHeading, KineticRule, ParallaxFrame, SOFT, SpotlightCard, StudioReveal } from '../components/MotionPrimitives.jsx';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 import {
     PAGE_META,
-    CAPABILITIES,
     RESEARCH_PROJECTS,
-    APPROACH_STEPS,
     PHILOSOPHY_PILLARS,
     APPROACH_FAQS,
 } from '../data/contentData.js';
 import { PRODUCTS_DATA } from '../data/products.js';
-
-const CAP_ICONS = {
-    software: Terminal,
-    ai: Cpu,
-    cloud: Cloud,
-    iot: Radio,
-    data: Activity,
-    product: Rocket,
-};
 
 const ACCENT_HEX = {
     teal: '#0080E6',
@@ -49,7 +35,6 @@ const ACCENT_HEX = {
 };
 
 export default function HomePage() {
-    const [activeStep, setActiveStep] = useState(0);
     const [openFaq, setOpenFaq] = useState(0);
     const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -216,32 +201,7 @@ export default function HomePage() {
                         </p>
                     </div>
 
-                    <div className="zw-grid-3">
-                        {CAPABILITIES.map((cap, idx) => {
-                            const Icon = CAP_ICONS[cap.id] || Terminal;
-                            return (
-                                <SpotlightCard
-                                    key={cap.num}
-                                    delay={idx * 0.06}
-                                    className={`zw-card zw-card--accent-${cap.accent}`}
-                                >
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                        <span className="zw-step-number">{cap.num} // CORE</span>
-                                        <div className={`zw-icon-chip zw-icon-chip--${cap.accent}`} aria-hidden="true">
-                                            <Icon size={18} />
-                                        </div>
-                                    </div>
-                                    <h3 className="zw-h3">{cap.title}</h3>
-                                    <p style={{ fontSize: '0.94rem', color: 'var(--zw-muted)' }}>{cap.desc}</p>
-                                    <div className="zw-tag-row" style={{ marginTop: 'auto', paddingTop: '8px' }}>
-                                        {cap.tags.map((tag) => (
-                                            <span key={tag} className="zw-tag">{tag}</span>
-                                        ))}
-                                    </div>
-                                </SpotlightCard>
-                            );
-                        })}
-                    </div>
+                    <CapabilitiesShowcase />
                 </div>
             </section>
 
@@ -344,50 +304,7 @@ export default function HomePage() {
                         </p>
                     </div>
 
-                    <motion.div
-                        aria-hidden="true"
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true, amount: 0.4 }}
-                        transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-                        style={{
-                            height: '2px',
-                            background: 'linear-gradient(90deg, #071A3E, #0066CC, #0080E6, #F59E0B)',
-                            transformOrigin: 'left center',
-                            marginBottom: '26px',
-                        }}
-                    />
-
-                    <div className="zw-grid-4">
-                        {APPROACH_STEPS.map((item, idx) => {
-                            const isActive = idx === activeStep;
-                            return (
-                                <motion.button
-                                    key={item.step}
-                                    type="button"
-                                    onMouseEnter={() => setActiveStep(idx)}
-                                    onFocus={() => setActiveStep(idx)}
-                                    onClick={() => setActiveStep(idx)}
-                                    aria-pressed={isActive}
-                                    whileTap={{ scale: 0.98 }}
-                                    className={`zw-step-card ${isActive ? 'is-active' : ''}`}
-                                    style={{ position: 'relative', overflow: 'hidden' }}
-                                >
-                                    {isActive && (
-                                        <motion.span
-                                            layoutId="zw-active-step-bg"
-                                            className="zw-step-active-bg"
-                                            transition={SOFT}
-                                            aria-hidden="true"
-                                        />
-                                    )}
-                                    <span className="zw-num-display" style={{ fontSize: '1.55rem', position: 'relative', zIndex: 1 }}>{item.step}</span>
-                                    <h3 className="zw-h3" style={{ position: 'relative', zIndex: 1 }}>{item.title}</h3>
-                                    <p style={{ fontSize: '0.9rem', opacity: isActive ? 0.85 : 0.72, position: 'relative', zIndex: 1 }}>{item.desc}</p>
-                                </motion.button>
-                            );
-                        })}
-                    </div>
+                    <JourneyTimeline />
                 </div>
             </section>
 
